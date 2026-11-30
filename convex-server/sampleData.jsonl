@@ -1,3 +1,3 @@
-{"text": "Buy groceries", "isCompleted": true}
-{"text": "Go for a swim", "isCompleted": true}
-{"text": "Integrate Convex", "isCompleted": false}
+{"logId":"sample-run-1","message":"Webhook verified and repository queued for RAG v2 ingest","stage":"webhook","ingestStatus":"pending","deliveryMode":"pull-request","createdAt":1764490000000}
+{"logId":"sample-run-1","message":"Hybrid retrieval fused vector, BM25, exact manifests, and 1-hop symbol graph","stage":"retrieve","ingestStatus":"ready","deliveryMode":"pull-request","createdAt":1764490001500}
+{"logId":"sample-run-1","message":"Fact sheet rendered and verification gates passed; PR opened on pushdoc/readme","stage":"deliver","ingestStatus":"ready","deliveryMode":"pull-request","createdAt":1764490003000}
