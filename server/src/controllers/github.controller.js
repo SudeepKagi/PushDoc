@@ -102,11 +102,9 @@ export const addRepoActivity = async (req, res) => {
     }
     if (process.env.OWN_REPOS_ONLY === "true" && user.githubUsername) {
       if (repoOwner.toLowerCase() !== user.githubUsername.toLowerCase()) {
-        return res
-          .status(403)
-          .json({
-            message: "Only repositories owned by your account can be activated",
-          });
+        return res.status(403).json({
+          message: "Only repositories owned by your account can be activated",
+        });
       }
     }
 

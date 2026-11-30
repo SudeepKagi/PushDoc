@@ -99,13 +99,11 @@ describe("createRetriever", () => {
       embedder: { embedQuery: vi.fn().mockRejectedValue(new Error("offline")) },
       qdrant: { vectorSearch: vi.fn() },
       searchBm25,
-      getOneHopNeighbors: vi
-        .fn()
-        .mockResolvedValue({
-          consumers: [],
-          dependencies: [],
-          allNeighbors: [],
-        }),
+      getOneHopNeighbors: vi.fn().mockResolvedValue({
+        consumers: [],
+        dependencies: [],
+        allNeighbors: [],
+      }),
       ChunkModel: {
         find: vi.fn(() => ({
           sort: () => ({
