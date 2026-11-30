@@ -89,11 +89,11 @@ const ProviderPriorityControl = () => {
       });
       setUser(data.user);
       setOrder(data.llmProviderPriority);
-      toast.success("AI provider priority updated");
+      toast.success("Legacy fallback priority updated");
     } catch (error) {
       toast.error(
         error.response?.data?.message ||
-          "Could not update provider priority. Please try again.",
+          "Could not update fallback priority. Please try again.",
       );
       throw error;
     }
@@ -107,9 +107,9 @@ const ProviderPriorityControl = () => {
       triggerIcon={
         <Layers size={16} className="text-muted-foreground shrink-0" />
       }
-      label="AI Priority"
-      eyebrow="AI Provider Priority"
-      description="Drag to rank — top is primary, the ones below are fallbacks in order."
+      label="Legacy Fallback"
+      eyebrow="Legacy Fallback Order"
+      description="Used only before a repository finishes indexing — indexed repos use RAG v2."
       note={
         order.some((id) => LOW_CONTEXT_PROVIDERS.has(id)) ? (
           <span className="flex items-start gap-1.5">

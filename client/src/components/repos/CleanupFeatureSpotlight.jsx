@@ -102,10 +102,13 @@ const CleanupFeatureSpotlight = ({ open, onDismiss }) => {
               </h2>
 
               <p className="mb-5 text-sm leading-relaxed text-slate-500">
-                Tap the brush icon on any repo card. PushDoc uses AI to
-                restructure cluttered READMEs — merge duplicate sections, trim
-                noise, and keep what matters — then commits to your default
-                branch with{" "}
+                Tap the brush icon on any repo card. PushDoc restructures
+                cluttered READMEs — merging duplicate sections and trimming
+                noise — then delivers the update via pull request (
+                <span className="font-mono text-xs text-slate-600">
+                  pushdoc/readme
+                </span>
+                ) or your configured delivery mode with{" "}
                 <span className="font-mono text-xs text-slate-600">
                   [skip ci]
                 </span>

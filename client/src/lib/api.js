@@ -29,4 +29,5 @@ export const ENDPOINTS = {
   ADMIN_ANALYTICS: "/api/github/admin/analytics",
   ADMIN_USERS: "/api/github/admin/users",
   CLEAN_UP_README: "/api/github/cleanUpReadme",
+  REINDEX_REPO: (repoId) => `/api/github/repos/${repoId}/reindex`,
 };

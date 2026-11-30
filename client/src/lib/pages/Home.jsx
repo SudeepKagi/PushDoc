@@ -2,7 +2,7 @@ import React, { useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import RepoCard from "@/components/repos/RepoCard";
 import RepoCardSkeleton from "@/components/repos/RepoCardSkeleton";
-import { RefreshCw, Search, X } from "lucide-react";
+import { RefreshCw, Search, X, GitPullRequest } from "lucide-react";
 import { useRequireAuth } from "../../hooks/useRequireAuth";
 import { useRepos } from "../../hooks/useRepos";
 import { usePostHog } from "@posthog/react";
@@ -159,8 +159,8 @@ const Home = () => {
                     Repositories
                   </h1>
                   <p className="max-w-2xl text-sm font-medium tracking-tight text-slate-500 sm:text-base">
-                    Manage AI-powered README updates for your GitHub
-                    repositories
+                    Manage RAG v2 indexing, verification-gated README updates,
+                    and PR delivery for your GitHub repositories
                   </p>
                 </div>
                 <div className="rounded-panel shadow-raised sm:rounded-panel-lg w-full border border-slate-200 bg-white/80 p-2 backdrop-blur-sm sm:w-auto">
@@ -292,6 +292,31 @@ const Home = () => {
               {/* AI provider priority */}
               <ProviderPriorityControl />
             </motion.div>
+
+            {/* PR Delivery Mode Note */}
+            <div className="rounded-tile mb-6 flex items-start gap-3 border border-blue-100 bg-blue-50/60 px-4 py-3 text-xs text-slate-600">
+              <GitPullRequest
+                size={16}
+                className="mt-0.5 shrink-0 text-blue-600"
+              />
+              <div>
+                <span className="font-bold text-slate-800">
+                  How updates are delivered:
+                </span>{" "}
+                Verified README changes open as pull requests on branch{" "}
+                <span className="font-mono text-[11px] text-slate-700">
+                  pushdoc/readme
+                </span>{" "}
+                tagged{" "}
+                <span className="font-mono text-[11px] text-slate-700">
+                  [skip ci]
+                </span>{" "}
+                (enforced in production PR mode) so you can review diffs before
+                merging to your default branch. Open{" "}
+                <span className="font-semibold text-slate-800">Details</span> on
+                any card to inspect index telemetry or queue a reindex.
+              </div>
+            </div>
 
             {/* Content */}
             {loading ? (
