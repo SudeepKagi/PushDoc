@@ -262,7 +262,7 @@ function reanchorSection(name, content, originalContent) {
   return original.line + body.slice(replacement.line.length);
 }
 
-function validatePatchedReadme(readme, orderedKeys) {
+export function validatePatchedReadme(readme, orderedKeys) {
   if (typeof readme !== "string") {
     throw new Error("Patched README is not a string");
   }
@@ -304,6 +304,7 @@ export async function patchReadme({
   sharedLogId,
   provider,
   fallBackProvider,
+  maxPromptTokens,
 }) {
   if (!existingReadme || !existingReadme.trim()) {
     throw new Error("PATCH mode requires an existing README");
@@ -334,9 +335,12 @@ export async function patchReadme({
   }
 
   let patchContext = context;
+  const contextBudget = Number.isFinite(maxPromptTokens)
+    ? Math.min(MAX_CONTEXT_TOKENS, maxPromptTokens)
+    : MAX_CONTEXT_TOKENS;
 
-  if (validation.estimatedTokens > MAX_CONTEXT_TOKENS) {
-    patchContext = optimizePatchContext(context, MAX_CONTEXT_TOKENS);
+  if (validation.estimatedTokens > contextBudget) {
+    patchContext = optimizePatchContext(context, contextBudget);
   }
 
   log.info("Patchable sections identified", { sections: editableKeys.length });
@@ -354,6 +358,7 @@ export async function patchReadme({
     optimize: optimizePatchContext,
     sharedLogId,
     logger: log,
+    maxPromptTokens,
   });
 
   let response;
@@ -379,6 +384,7 @@ export async function patchReadme({
       optimize: optimizePatchContext,
       sharedLogId,
       logger: log,
+      maxPromptTokens,
     });
     response = await fallBackProvider.generate(fallback.prompt);
   }

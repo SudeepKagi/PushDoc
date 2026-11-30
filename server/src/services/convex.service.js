@@ -6,11 +6,13 @@ if (!process.env.CONVEX_URL) {
   log.warn("CONVEX_URL is not set — live updates will fail");
 }
 
-const client = new ConvexHttpClient(process.env.CONVEX_URL);
+const client = process.env.CONVEX_URL
+  ? new ConvexHttpClient(process.env.CONVEX_URL)
+  : null;
 const logsAddMessage = makeFunctionReference("logs:addLogMessage");
 
 export function liveUpdate(sharedLogId, message) {
-  if (!sharedLogId) return;
+  if (!sharedLogId || !client) return;
   client
     .mutation(logsAddMessage, { logId: sharedLogId, message })
     .catch((err) =>

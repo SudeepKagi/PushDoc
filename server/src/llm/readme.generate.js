@@ -1,82 +1,14 @@
 import { liveUpdate } from "../services/convex.service.js";
 import { buildFullReadmePrompt } from "./prompts/full.generate.prompt.js";
 import { aiLog } from "../utils/logger.js";
+import { formatCommitDiff, truncateText } from "../utils/text.format.js";
+
+export { formatCommitDiff, truncateText };
 
 const log = aiLog.child({ pipeline: "full" });
 
-// Exported so the patch pipeline renders commit diffs identically to full mode.
-export function formatCommitDiff(commitData) {
-  let diff = "";
-
-  if (commitData.message) {
-    diff += `Commit Message: ${commitData.message}\n\n`;
-  }
-
-  if (commitData.files && commitData.files.length > 0) {
-    diff += `Files Changed: ${commitData.files.length}\n\n`;
-
-    const added = commitData.files.filter((f) => f.status === "added");
-    const modified = commitData.files.filter((f) => f.status === "modified");
-    const removed = commitData.files.filter((f) => f.status === "removed");
-    const renamed = commitData.files.filter((f) => f.status === "renamed");
-
-    if (added.length > 0) {
-      diff += `Added (${added.length}):\n`;
-      added.forEach((f) => {
-        diff += `  + ${f.filename} (+${f.additions} lines)\n`;
-      });
-      diff += "\n";
-    }
-
-    if (modified.length > 0) {
-      diff += `Modified (${modified.length}):\n`;
-      modified.forEach((f) => {
-        diff += `  ~ ${f.filename} (+${f.additions}/-${f.deletions} lines)\n`;
-      });
-      diff += "\n";
-    }
-
-    if (removed.length > 0) {
-      diff += `Removed (${removed.length}):\n`;
-      removed.forEach((f) => {
-        diff += `  - ${f.filename}\n`;
-      });
-      diff += "\n";
-    }
-
-    if (renamed.length > 0) {
-      diff += `Renamed (${renamed.length}):\n`;
-      renamed.forEach((f) => {
-        diff += `  → ${f.previous_filename} → ${f.filename}\n`;
-      });
-      diff += "\n";
-    }
-
-    if (commitData.stats) {
-      diff += `Total Changes: +${commitData.stats.additions} -${commitData.stats.deletions}\n`;
-    }
-  }
-
-  return diff.trim();
-}
-
 function estimateContextSize(context) {
   return JSON.stringify(context).length;
-}
-
-export function truncateText(text, maxLines) {
-  if (!text) return text;
-
-  const lines = text.split("\n");
-
-  if (lines.length <= maxLines) {
-    return text;
-  }
-
-  return (
-    lines.slice(0, maxLines).join("\n") +
-    `\n\n... (truncated ${lines.length - maxLines} lines)`
-  );
 }
 
 function buildReadmeContext({
@@ -261,8 +193,12 @@ export function buildProviderPrompt({
   optimize,
   sharedLogId,
   logger,
+  maxPromptTokens,
 }) {
-  const limit = provider.getContextTokenLimit?.() ?? Infinity;
+  const providerLimit = provider.getContextTokenLimit?.() ?? Infinity;
+  const limit = Number.isFinite(maxPromptTokens)
+    ? Math.min(providerLimit, maxPromptTokens)
+    : providerLimit;
   const fullPrompt = buildPrompt(context);
   const estimatedTokens = Math.ceil(fullPrompt.length / 4);
 
@@ -361,6 +297,7 @@ export async function generateReadme({
   sharedLogId,
   provider,
   fallBackProvider,
+  maxPromptTokens,
 }) {
   log.info("Building generation context", { repo: `${repoOwner}/${repoName}` });
   liveUpdate(sharedLogId, "Preparing the repository context");
@@ -413,13 +350,17 @@ export async function generateReadme({
     );
   }
 
-  if (validation.estimatedTokens > 180000) {
+  const contextBudget = Number.isFinite(maxPromptTokens)
+    ? Math.min(180000, maxPromptTokens)
+    : 180000;
+
+  if (validation.estimatedTokens > contextBudget) {
     log.info("Trimming oversized context", {
       estimatedTokens: validation.estimatedTokens,
-      limit: 180000,
+      limit: contextBudget,
     });
     liveUpdate(sharedLogId, "Trimming the context to fit the model window");
-    context = optimizeContext(context, 180000);
+    context = optimizeContext(context, contextBudget);
   }
 
   // Each provider gets its own prompt: a low-context provider (Sarvam) is
@@ -432,6 +373,7 @@ export async function generateReadme({
     optimize: optimizeContext,
     sharedLogId,
     logger: log,
+    maxPromptTokens,
   });
 
   let readme;
@@ -456,6 +398,7 @@ export async function generateReadme({
       optimize: optimizeContext,
       sharedLogId,
       logger: log,
+      maxPromptTokens,
     });
     readme = await fallBackProvider.generate(fallback.prompt);
   }

@@ -24,6 +24,7 @@ export class LlmService {
     commitData,
     sharedLogId,
     providersPriority,
+    maxPromptTokens,
   }) {
     let providers = await createProvidersInstances(
       providersPriority,
@@ -68,6 +69,7 @@ export class LlmService {
         sharedLogId,
         provider: providers[0],
         fallBackProvider: providers[1],
+        maxPromptTokens,
       });
 
       return { skipped: false, readme, mode };
@@ -88,6 +90,7 @@ export class LlmService {
         sharedLogId,
         provider: providers[0],
         fallBackProvider: providers[1],
+        maxPromptTokens,
       });
 
       return { ...patchResult, mode };

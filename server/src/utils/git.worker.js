@@ -21,6 +21,21 @@ import UserLogModel from "../schema/userLog.schema.js";
 import { liveUpdate } from "../services/convex.service.js";
 import { githubLog, queueLog, workerLog } from "./logger.js";
 import { emailQueue } from "../services/email.queue.js";
+import {
+  budgetGovernor,
+  BudgetExhaustedError,
+  CircuitOpenError,
+} from "../rag/budget.governor.js";
+import { contextBuilder } from "../rag/context.builder.js";
+import { runRagPipeline, selectRagMode } from "../rag/pipeline.js";
+import {
+  sanitizeOutput,
+  assertNoSecretsInOutput,
+} from "../rag/output.sanitizer.js";
+import { runIncrementalIngest } from "../jobs/ingest.worker.js";
+import { enqueueFullIngest } from "../jobs/ingest.queue.js";
+
+const LEGACY_MAX_PROMPT_TOKENS = 20_000;
 
 const generationLog = workerLog.child({ job: "readme-generation" });
 const cleanupLog = workerLog.child({ job: "readme-cleanup" });
@@ -104,9 +119,33 @@ const aihandler = async (data) => {
     repoFullName,
     repoOwner,
     defaultBranch,
-    commitSha,
     sharedLogId,
+    isCooldownFlush,
   } = data;
+
+  let commitSha = data.commitSha;
+
+  if (process.env.LLM_ENABLED === "false") {
+    generationLog.info("LLM disabled — skipping README generation", {
+      repo: repoFullName,
+    });
+    liveUpdate(sharedLogId, "Skipped — LLM generation is disabled");
+    await updateLogStatus(
+      data.logId,
+      "README_GENERATION_SKIPPED",
+      "skipped",
+      null,
+    );
+    return { skipped: true, reason: "LLM_ENABLED=false" };
+  }
+
+  if (isCooldownFlush) {
+    const latestSha = await redis.get(`cooldown:latest:${repoId}`);
+    if (latestSha) {
+      commitSha = latestSha;
+      await redis.del(`cooldown:latest:${repoId}`);
+    }
+  }
 
   const repo_limits = REPOSITORY_LIMITS;
 
@@ -122,6 +161,11 @@ const aihandler = async (data) => {
   let user;
 
   try {
+    if (await budgetGovernor.isCircuitOpen()) {
+      throw new CircuitOpenError();
+    }
+    await budgetGovernor.reserveRepoGeneration(repoId);
+
     user = await User.findById(userId);
     if (!user || !user.githubAccessToken) {
       throw new Error("GitHub access token not found for user");
@@ -227,55 +271,154 @@ const aihandler = async (data) => {
       sharedLogId,
     );
 
-    let fullCodebase = [];
-    try {
-      fullCodebase = await fetchFilesFromTree(
+    const repoTreePaths = (repoTree?.tree || [])
+      .filter((item) => item.type === "blob")
+      .map((item) => item.path);
+
+    const ragReady =
+      activeRepo.ingestStatus === "ready" &&
+      activeRepo.ragEnabled !== false &&
+      process.env.RAG_ENABLED !== "false";
+
+    let result;
+
+    if (ragReady) {
+      liveUpdate(sharedLogId, "Updating repository index for commit");
+      try {
+        await runIncrementalIngest({
+          userId,
+          repoId,
+          repoName,
+          repoFullName,
+          repoOwner,
+          defaultBranch,
+          accessToken,
+          commitFiles: commitData.files || [],
+          commitSha,
+        });
+      } catch (incErr) {
+        generationLog.warn(
+          "Incremental ingest failed — proceeding with existing index",
+          {
+            repo: repoFullName,
+            detail: incErr.message,
+          },
+        );
+      }
+
+      const changedFilesContent = await fetchChangedFiles(
         accessToken,
         repoOwner,
         repoName,
         defaultBranch,
-        repoTree,
-        repo_limits.maxFilesFullScan,
-        repo_limits.maxLinesPerFile,
+        commitData.files,
+        repo_limits.maxChangedFiles,
+        repo_limits.maxChangedFileLines,
       );
-      githubLog.info("Repository scan complete", {
+
+      const { mode, reason } = selectRagMode(existingReadme);
+      generationLog.info("RAG generation mode selected", {
         repo: repoFullName,
-        files: fullCodebase.length,
+        mode,
+        reason,
       });
-      liveUpdate(sharedLogId, `Scanned ${fullCodebase.length} important files`);
-    } catch (error) {
-      githubLog.error("Repository scan failed", {
-        repo: repoFullName,
-        detail: error.message,
+
+      liveUpdate(sharedLogId, "Retrieving relevant code context (RAG)");
+      const ragContext = await contextBuilder.build({
+        repoId,
+        repoName,
+        repoOwner,
+        repoStructure,
+        existingReadme,
+        commitData,
+        changedFilesContent,
+        mode,
+        runId: sharedLogId,
+      });
+
+      liveUpdate(
+        sharedLogId,
+        `RAG strategy: ${mode === "patch" ? "targeted update" : "full generation"} — ${reason}`,
+      );
+
+      result = await runRagPipeline({
+        mode,
+        ragContext,
+        existingReadme,
+        repoTreePaths,
+        runId: sharedLogId,
+      });
+    } else {
+      // Queue background ingest if repo hasn't been indexed yet so future runs use RAG
+      if (
+        process.env.RAG_ENABLED !== "false" &&
+        activeRepo.ingestStatus === "pending"
+      ) {
+        enqueueFullIngest({
+          userId,
+          repoId,
+          repoName,
+          repoFullName,
+          repoOwner,
+          defaultBranch,
+          reason: "lazy",
+        }).catch(() => {});
+      }
+
+      let fullCodebase = [];
+      try {
+        fullCodebase = await fetchFilesFromTree(
+          accessToken,
+          repoOwner,
+          repoName,
+          defaultBranch,
+          repoTree,
+          repo_limits.maxFilesFullScan,
+          repo_limits.maxLinesPerFile,
+        );
+        githubLog.info("Repository scan complete", {
+          repo: repoFullName,
+          files: fullCodebase.length,
+        });
+        liveUpdate(
+          sharedLogId,
+          `Scanned ${fullCodebase.length} important files`,
+        );
+      } catch (error) {
+        githubLog.error("Repository scan failed", {
+          repo: repoFullName,
+          detail: error.message,
+        });
+      }
+
+      const fullCodebasePathSet = new Set(fullCodebase.map((f) => f.path));
+      const changedFilesContent = await fetchChangedFiles(
+        accessToken,
+        repoOwner,
+        repoName,
+        defaultBranch,
+        commitData.files,
+        repo_limits.maxChangedFiles,
+        repo_limits.maxChangedFileLines,
+        fullCodebasePathSet,
+      );
+
+      const llm = new LlmService();
+
+      result = await llm.generate({
+        repoName,
+        repoOwner,
+        repoStructure,
+        existingReadme,
+        existingReadmeSha,
+        changedFilesContent,
+        fullCodebase,
+        commitData,
+        sharedLogId,
+        providersPriority,
+        maxPromptTokens: LEGACY_MAX_PROMPT_TOKENS,
       });
     }
-
-    const fullCodebasePathSet = new Set(fullCodebase.map((f) => f.path));
-    const changedFilesContent = await fetchChangedFiles(
-      accessToken,
-      repoOwner,
-      repoName,
-      defaultBranch,
-      commitData.files,
-      repo_limits.maxChangedFiles,
-      repo_limits.maxChangedFileLines,
-      fullCodebasePathSet,
-    );
-
-    let llm = new LlmService();
-
-    const result = await llm.generate({
-      repoName,
-      repoOwner,
-      repoStructure,
-      existingReadme,
-      existingReadmeSha,
-      changedFilesContent,
-      fullCodebase,
-      commitData,
-      sharedLogId,
-      providersPriority,
-    });
 
     // Nothing worth documenting changed — this is a normal outcome, not a
     // failure, so settle the log as skipped and commit nothing.
@@ -299,13 +442,18 @@ const aihandler = async (data) => {
       return { skipped: true, reason: result.reason };
     }
 
-    const readme = result.readme;
+    const readme = sanitizeOutput(result.readme);
+    assertNoSecretsInOutput(readme);
     const repoUrl = `https://github.com/${repoOwner}/${repoName}`;
+    const effectiveCommitType =
+      process.env.FORCE_PR_MODE === "true"
+        ? "pull-request"
+        : preferredCommitType;
 
     let commitResult;
 
     try {
-      if (preferredCommitType === "pull-request") {
+      if (effectiveCommitType === "pull-request") {
         commitResult = await raisePr(
           accessToken,
           repoOwner,
@@ -384,6 +532,25 @@ const aihandler = async (data) => {
       }
     }
   } catch (error) {
+    if (
+      error instanceof BudgetExhaustedError ||
+      error instanceof CircuitOpenError
+    ) {
+      generationLog.warn("Generation skipped by budget/circuit guardrail", {
+        repo: repoFullName,
+        commit: commitSha,
+        reason: error.message,
+      });
+      liveUpdate(sharedLogId, `Skipped — ${error.message}`);
+      await updateLogStatus(
+        data.logId,
+        "README_GENERATION_SKIPPED",
+        "skipped",
+        null,
+      );
+      return { skipped: true, reason: error.message };
+    }
+
     generationLog.error("README generation failed", {
       repo: repoFullName,
       commit: commitSha,
@@ -562,6 +729,16 @@ async function cleanupHandler(job) {
     repoName,
     repoOwner,
   });
+
+  if (process.env.LLM_ENABLED === "false") {
+    liveUpdate(sharedLogId, "Skipped — LLM generation is disabled");
+    await UserLogModel.findByIdAndUpdate(
+      userLog._id,
+      { action: "README_CLEANUP_SKIPPED", status: "skipped" },
+      { new: true, runValidators: true },
+    );
+    return { skipped: true, reason: "LLM_ENABLED=false" };
+  }
 
   try {
     const accessToken = decrypt(encryptedAccessToken);
