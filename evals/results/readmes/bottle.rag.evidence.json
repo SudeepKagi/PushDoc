@@ -1,0 +1,63 @@
+{
+  "repoName": "bottle",
+  "arm": "rag",
+  "generatedAt": "2026-11-30T03:50:48.108Z",
+  "projectType": "web-app",
+  "features": [],
+  "entryPoints": [
+    {
+      "command": "bottle",
+      "scriptKey": "bottle",
+      "evidence": "pyproject.toml:53-54"
+    },
+    {
+      "command": "make test",
+      "scriptKey": null,
+      "evidence": "Makefile:4-6"
+    },
+    {
+      "command": "make coverage",
+      "scriptKey": null,
+      "evidence": "Makefile:8-10"
+    },
+    {
+      "command": "make build",
+      "scriptKey": null,
+      "evidence": "Makefile:12-14"
+    },
+    {
+      "command": "make docs",
+      "scriptKey": null,
+      "evidence": "Makefile:16-18"
+    },
+    {
+      "command": "make watchdocs",
+      "scriptKey": null,
+      "evidence": "Makefile:20-23"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Python",
+      "role": "implementation language",
+      "evidence": "pyproject.toml:8"
+    },
+    {
+      "name": "WSGI",
+      "role": "web application interface",
+      "evidence": "pyproject.toml:10"
+    },
+    {
+      "name": "Flit",
+      "role": "build backend",
+      "evidence": "pyproject.toml:1-3"
+    },
+    {
+      "name": "pytest",
+      "role": "test runner",
+      "evidence": ".github/workflows/run_tests.yml:25-26"
+    }
+  ],
+  "envVars": [],
+  "apiRoutes": []
+}

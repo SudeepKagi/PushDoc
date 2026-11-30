@@ -1,0 +1,3180 @@
+{
+  "generatedAt": "2026-11-28T11:06:24.789Z",
+  "offline": true,
+  "repo": {
+    "repoId": "real-pushdoc",
+    "repoName": "PushDoc",
+    "size": "large",
+    "source": "https://github.com/SudeepKagi/PushDoc",
+    "commitSha": "04c36ffa881b9b1e7f8075f4814c9ac991497cb8",
+    "totalFiles": 243,
+    "totalTokens": 339937
+  },
+  "retrievalStrategy": "section-aware-rrf",
+  "retrievalQueries": [
+    {
+      "section": "overview",
+      "query": "project overview purpose summary architecture main domain features core module"
+    },
+    {
+      "section": "installRun",
+      "query": "package.json scripts install build dev start test pyproject.toml requirements Dockerfile"
+    },
+    {
+      "section": "architecture",
+      "query": "architecture modules services workers queue pipeline server index entry point imports"
+    },
+    {
+      "section": "configEnv",
+      "query": "configuration environment variables env dotenv process.env os.getenv settings defaults"
+    },
+    {
+      "section": "apiRoutes",
+      "query": "api routes router endpoints express app get post put delete controller handler"
+    }
+  ],
+  "hasCommitDiff": false,
+  "retrievedFiles": [
+    {
+      "chunkId": "real-pushdoc:.github/workflows/ci.yml:0",
+      "filePath": ".github/workflows/ci.yml",
+      "startLine": 1,
+      "endLine": 92,
+      "tokens": 562,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:.github/workflows/dependabot-auto-merge.yml:0",
+      "filePath": ".github/workflows/dependabot-auto-merge.yml",
+      "startLine": 1,
+      "endLine": 30,
+      "tokens": 208,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:client/package.json:0",
+      "filePath": "client/package.json",
+      "startLine": 1,
+      "endLine": 48,
+      "tokens": 315,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/package.json:0",
+      "filePath": "convex-server/package.json",
+      "startLine": 1,
+      "endLine": 25,
+      "tokens": 125,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:docker-compose.devlopment-setup.yml:0",
+      "filePath": "docker-compose.devlopment-setup.yml",
+      "startLine": 1,
+      "endLine": 79,
+      "tokens": 536,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:package.json:0",
+      "filePath": "package.json",
+      "startLine": 1,
+      "endLine": 42,
+      "tokens": 324,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:pnpm-workspace.yaml:0",
+      "filePath": "pnpm-workspace.yaml",
+      "startLine": 1,
+      "endLine": 14,
+      "tokens": 54,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:server/Dockerfile:0",
+      "filePath": "server/Dockerfile",
+      "startLine": 1,
+      "endLine": 18,
+      "tokens": 61,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:server/docker-compose.api-server.yml:0",
+      "filePath": "server/docker-compose.api-server.yml",
+      "startLine": 1,
+      "endLine": 55,
+      "tokens": 277,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:server/docker-compose.local.yml:0",
+      "filePath": "server/docker-compose.local.yml",
+      "startLine": 1,
+      "endLine": 51,
+      "tokens": 247,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:server/package.json:0",
+      "filePath": "server/package.json",
+      "startLine": 1,
+      "endLine": 47,
+      "tokens": 301,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/App.jsx:0",
+      "filePath": "client/src/App.jsx",
+      "startLine": 1,
+      "endLine": 42,
+      "tokens": 319,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/main.jsx:0",
+      "filePath": "client/src/main.jsx",
+      "startLine": 1,
+      "endLine": 70,
+      "tokens": 536,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/convex/_generated/server.js:0",
+      "filePath": "convex-server/convex/_generated/server.js",
+      "startLine": 1,
+      "endLine": 94,
+      "tokens": 948,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/index.js:0",
+      "filePath": "server/src/index.js",
+      "startLine": 1,
+      "endLine": 121,
+      "tokens": 836,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/scripts/set-admin.js:0",
+      "filePath": "server/src/scripts/set-admin.js",
+      "startLine": 1,
+      "endLine": 6,
+      "tokens": 47,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/logger.js:0",
+      "filePath": "server/src/utils/logger.js",
+      "startLine": 1,
+      "endLine": 26,
+      "tokens": 212,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/context/auth-context.js:0",
+      "filePath": "client/src/context/auth-context.js",
+      "startLine": 1,
+      "endLine": 12,
+      "tokens": 75,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/api.js:0",
+      "filePath": "client/src/lib/api.js",
+      "startLine": 1,
+      "endLine": 33,
+      "tokens": 250,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/convex.service.js:0",
+      "filePath": "server/src/services/convex.service.js",
+      "startLine": 1,
+      "endLine": 25,
+      "tokens": 184,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "anchor"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/prompts/cleanup.prompt.js:2",
+      "filePath": "server/src/llm/prompts/cleanup.prompt.js",
+      "startLine": 220,
+      "endLine": 328,
+      "tokens": 1260,
+      "section": "overview",
+      "bm25Score": 14.6446,
+      "semanticScore": 0,
+      "rrfScore": 0.016129,
+      "reason": "section:overview"
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/convex/tsconfig.json:0",
+      "filePath": "convex-server/convex/tsconfig.json",
+      "startLine": 1,
+      "endLine": 26,
+      "tokens": 197,
+      "section": "overview",
+      "bm25Score": 9.3912,
+      "semanticScore": 0,
+      "rrfScore": 0.013889,
+      "reason": "section:overview"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/scan.filters.js:0",
+      "filePath": "server/src/utils/scan.filters.js",
+      "startLine": 1,
+      "endLine": 134,
+      "tokens": 802,
+      "section": "installRun",
+      "bm25Score": 37.4156,
+      "semanticScore": 0,
+      "rrfScore": 0.016393,
+      "reason": "section:installRun"
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-create-component/references/packaged-components.md:0",
+      "filePath": "convex-server/.agents/skills/convex-create-component/references/packaged-components.md",
+      "startLine": 1,
+      "endLine": 55,
+      "tokens": 470,
+      "section": "installRun",
+      "bm25Score": 19.3156,
+      "semanticScore": 0,
+      "rrfScore": 0.015152,
+      "reason": "section:installRun"
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-design/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-design/SKILL.md",
+      "startLine": 1,
+      "endLine": 31,
+      "tokens": 921,
+      "section": "architecture",
+      "bm25Score": 16.6139,
+      "semanticScore": 0,
+      "rrfScore": 0.016129,
+      "reason": "section:architecture"
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-quickstart/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-quickstart/SKILL.md",
+      "startLine": 1,
+      "endLine": 30,
+      "tokens": 1031,
+      "section": "architecture",
+      "bm25Score": 12.9041,
+      "semanticScore": 0,
+      "rrfScore": 0.015152,
+      "reason": "section:architecture"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/email/email.js:0",
+      "filePath": "server/src/email/email.js",
+      "startLine": 1,
+      "endLine": 57,
+      "tokens": 289,
+      "section": "configEnv",
+      "bm25Score": 14.0396,
+      "semanticScore": 0,
+      "rrfScore": 0.015385,
+      "reason": "section:configEnv"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/scripts/set-admin.js:1",
+      "filePath": "server/src/scripts/set-admin.js",
+      "startLine": 7,
+      "endLine": 113,
+      "tokens": 778,
+      "section": "configEnv",
+      "bm25Score": 13.1928,
+      "semanticScore": 0,
+      "rrfScore": 0.014925,
+      "reason": "section:configEnv"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/oauthcontroller.js:1",
+      "filePath": "server/src/controllers/oauthcontroller.js",
+      "startLine": 20,
+      "endLine": 43,
+      "tokens": 200,
+      "section": "configEnv",
+      "bm25Score": 11.9269,
+      "semanticScore": 0,
+      "rrfScore": 0.013889,
+      "reason": "section:configEnv"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/redis.js:0",
+      "filePath": "server/src/utils/redis.js",
+      "startLine": 1,
+      "endLine": 26,
+      "tokens": 186,
+      "section": "configEnv",
+      "bm25Score": 9.358,
+      "semanticScore": 0,
+      "rrfScore": 0.013333,
+      "reason": "section:configEnv"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/routes/auth.routes.js:0",
+      "filePath": "server/src/routes/auth.routes.js",
+      "startLine": 1,
+      "endLine": 33,
+      "tokens": 276,
+      "section": "apiRoutes",
+      "bm25Score": 31.7702,
+      "semanticScore": 0,
+      "rrfScore": 0.016393,
+      "reason": "section:apiRoutes"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/routes/email.routes.js:0",
+      "filePath": "server/src/routes/email.routes.js",
+      "startLine": 1,
+      "endLine": 13,
+      "tokens": 112,
+      "section": "apiRoutes",
+      "bm25Score": 28.7686,
+      "semanticScore": 0,
+      "rrfScore": 0.016129,
+      "reason": "section:apiRoutes"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/routes/github.routes.js:0",
+      "filePath": "server/src/routes/github.routes.js",
+      "startLine": 1,
+      "endLine": 23,
+      "tokens": 213,
+      "section": "apiRoutes",
+      "bm25Score": 28.2086,
+      "semanticScore": 0,
+      "rrfScore": 0.015873,
+      "reason": "section:apiRoutes"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/routes/convex.routes.js:0",
+      "filePath": "server/src/routes/convex.routes.js",
+      "startLine": 1,
+      "endLine": 13,
+      "tokens": 66,
+      "section": "apiRoutes",
+      "bm25Score": 25.4025,
+      "semanticScore": 0,
+      "rrfScore": 0.015385,
+      "reason": "section:apiRoutes"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/__tests__/github.controller.test.js:0",
+      "filePath": "server/src/controllers/__tests__/github.controller.test.js",
+      "startLine": 1,
+      "endLine": 57,
+      "tokens": 431,
+      "section": "apiRoutes",
+      "bm25Score": 20.9132,
+      "semanticScore": 0,
+      "rrfScore": 0.015152,
+      "reason": "section:apiRoutes"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/githubApiClient.js:0",
+      "filePath": "server/src/utils/githubApiClient.js",
+      "startLine": 1,
+      "endLine": 28,
+      "tokens": 197,
+      "section": "apiRoutes",
+      "bm25Score": 20.908,
+      "semanticScore": 0,
+      "rrfScore": 0.014925,
+      "reason": "section:apiRoutes"
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/convex/http.ts:0",
+      "filePath": "convex-server/convex/http.ts",
+      "startLine": 1,
+      "endLine": 21,
+      "tokens": 120,
+      "section": "apiRoutes",
+      "bm25Score": 13.7879,
+      "semanticScore": 0,
+      "rrfScore": 0.0125,
+      "reason": "section:apiRoutes"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/prompts/full.generate.prompt.js:1",
+      "filePath": "server/src/llm/prompts/full.generate.prompt.js",
+      "startLine": 80,
+      "endLine": 279,
+      "tokens": 2356,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0.047131,
+      "reason": "global-rrf"
+    },
+    {
+      "chunkId": "real-pushdoc:docs/pushdoc-plan.md:2",
+      "filePath": "docs/pushdoc-plan.md",
+      "startLine": 301,
+      "endLine": 500,
+      "tokens": 1692,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0.044064,
+      "reason": "global-rrf"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/github.service.js:7",
+      "filePath": "server/src/services/github.service.js",
+      "startLine": 281,
+      "endLine": 333,
+      "tokens": 358,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0.014706,
+      "reason": "global-rrf"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.generate.js:0",
+      "filePath": "server/src/llm/readme.generate.js",
+      "startLine": 1,
+      "endLine": 7,
+      "tokens": 79,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0.013699,
+      "reason": "global-rrf"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/oauthcontroller.js:8",
+      "filePath": "server/src/controllers/oauthcontroller.js",
+      "startLine": 299,
+      "endLine": 302,
+      "tokens": 29,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "global-rrf"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/providers/gemini.provider.js:2",
+      "filePath": "server/src/llm/providers/gemini.provider.js",
+      "startLine": 30,
+      "endLine": 34,
+      "tokens": 41,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "global-rrf"
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.generate.js:2",
+      "filePath": "server/src/llm/readme.generate.js",
+      "startLine": 63,
+      "endLine": 66,
+      "tokens": 22,
+      "section": null,
+      "bm25Score": 0,
+      "semanticScore": 0,
+      "rrfScore": 0,
+      "reason": "global-rrf"
+    }
+  ],
+  "droppedFiles": [
+    {
+      "chunkId": "real-pushdoc:.agents/skills/12-principles-of-animation/SKILL.md:0",
+      "filePath": ".agents/skills/12-principles-of-animation/SKILL.md",
+      "tokens": 811
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/12-principles-of-animation/SKILL.md:1",
+      "filePath": ".agents/skills/12-principles-of-animation/SKILL.md",
+      "tokens": 764
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/apple-design/SKILL.md:0",
+      "filePath": ".agents/skills/apple-design/SKILL.md",
+      "tokens": 3621
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/apple-design/SKILL.md:1",
+      "filePath": ".agents/skills/apple-design/SKILL.md",
+      "tokens": 3370
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/better-ui/SKILL.md:0",
+      "filePath": ".agents/skills/better-ui/SKILL.md",
+      "tokens": 3261
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/better-ui/agents/openai.yaml:0",
+      "filePath": ".agents/skills/better-ui/agents/openai.yaml",
+      "tokens": 29
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/better-ui/animations.md:0",
+      "filePath": ".agents/skills/better-ui/animations.md",
+      "tokens": 1329
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/better-ui/enter-exit.md:0",
+      "filePath": ".agents/skills/better-ui/enter-exit.md",
+      "tokens": 945
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/better-ui/icon-transitions.md:0",
+      "filePath": ".agents/skills/better-ui/icon-transitions.md",
+      "tokens": 752
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/better-ui/icons.md:0",
+      "filePath": ".agents/skills/better-ui/icons.md",
+      "tokens": 1187
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/better-ui/performance.md:0",
+      "filePath": ".agents/skills/better-ui/performance.md",
+      "tokens": 728
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/better-ui/surfaces.md:0",
+      "filePath": ".agents/skills/better-ui/surfaces.md",
+      "tokens": 938
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/emil-design-eng/SKILL.md:0",
+      "filePath": ".agents/skills/emil-design-eng/SKILL.md",
+      "tokens": 2493
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/emil-design-eng/SKILL.md:1",
+      "filePath": ".agents/skills/emil-design-eng/SKILL.md",
+      "tokens": 1515
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/emil-design-eng/SKILL.md:2",
+      "filePath": ".agents/skills/emil-design-eng/SKILL.md",
+      "tokens": 1597
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/emil-design-eng/SKILL.md:3",
+      "filePath": ".agents/skills/emil-design-eng/SKILL.md",
+      "tokens": 2002
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/emil-design-eng/SKILL.md:4",
+      "filePath": ".agents/skills/emil-design-eng/SKILL.md",
+      "tokens": 1032
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/product-social-images/SKILL.md:0",
+      "filePath": ".agents/skills/product-social-images/SKILL.md",
+      "tokens": 2855
+    },
+    {
+      "chunkId": "real-pushdoc:.agents/skills/the-nuclear-code-review/SKILL.md:0",
+      "filePath": ".agents/skills/the-nuclear-code-review/SKILL.md",
+      "tokens": 3158
+    },
+    {
+      "chunkId": "real-pushdoc:.cursor/settings.json:0",
+      "filePath": ".cursor/settings.json",
+      "tokens": 19
+    },
+    {
+      "chunkId": "real-pushdoc:.github/dependabot.yml:0",
+      "filePath": ".github/dependabot.yml",
+      "tokens": 304
+    },
+    {
+      "chunkId": "real-pushdoc:.lintstagedrc.js:0",
+      "filePath": ".lintstagedrc.js",
+      "tokens": 163
+    },
+    {
+      "chunkId": "real-pushdoc:LICENSE:0",
+      "filePath": "LICENSE",
+      "tokens": 2542
+    },
+    {
+      "chunkId": "real-pushdoc:LICENSE:1",
+      "filePath": "LICENSE",
+      "tokens": 2729
+    },
+    {
+      "chunkId": "real-pushdoc:LICENSE:2",
+      "filePath": "LICENSE",
+      "tokens": 2692
+    },
+    {
+      "chunkId": "real-pushdoc:LICENSE:3",
+      "filePath": "LICENSE",
+      "tokens": 2721
+    },
+    {
+      "chunkId": "real-pushdoc:LICENSE:4",
+      "filePath": "LICENSE",
+      "tokens": 800
+    },
+    {
+      "chunkId": "real-pushdoc:client/components.json:0",
+      "filePath": "client/components.json",
+      "tokens": 181
+    },
+    {
+      "chunkId": "real-pushdoc:client/eslint.config.js:0",
+      "filePath": "client/eslint.config.js",
+      "tokens": 371
+    },
+    {
+      "chunkId": "real-pushdoc:client/jsconfig.json:0",
+      "filePath": "client/jsconfig.json",
+      "tokens": 27
+    },
+    {
+      "chunkId": "real-pushdoc:client/posthog-setup-report.md:0",
+      "filePath": "client/posthog-setup-report.md",
+      "tokens": 1215
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/admin/AdminAnalyticsSection.jsx:0",
+      "filePath": "client/src/components/admin/AdminAnalyticsSection.jsx",
+      "tokens": 1913
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/admin/AdminAnalyticsSection.jsx:1",
+      "filePath": "client/src/components/admin/AdminAnalyticsSection.jsx",
+      "tokens": 2286
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/admin/AdminAnalyticsSection.jsx:2",
+      "filePath": "client/src/components/admin/AdminAnalyticsSection.jsx",
+      "tokens": 2511
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/admin/AdminAnalyticsSection.jsx:3",
+      "filePath": "client/src/components/admin/AdminAnalyticsSection.jsx",
+      "tokens": 756
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/admin/AdminBroadcastSection.jsx:0",
+      "filePath": "client/src/components/admin/AdminBroadcastSection.jsx",
+      "tokens": 807
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/admin/AdminHero.jsx:0",
+      "filePath": "client/src/components/admin/AdminHero.jsx",
+      "tokens": 323
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/admin/AdminUsersSection.jsx:0",
+      "filePath": "client/src/components/admin/AdminUsersSection.jsx",
+      "tokens": 2202
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/admin/AdminUsersSection.jsx:1",
+      "filePath": "client/src/components/admin/AdminUsersSection.jsx",
+      "tokens": 1149
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/admin/ConfirmBroadcastModal.jsx:0",
+      "filePath": "client/src/components/admin/ConfirmBroadcastModal.jsx",
+      "tokens": 882
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/admin/CountUpNumber.jsx:0",
+      "filePath": "client/src/components/admin/CountUpNumber.jsx",
+      "tokens": 286
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/admin/EmailComposerModal.jsx:0",
+      "filePath": "client/src/components/admin/EmailComposerModal.jsx",
+      "tokens": 2249
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/admin/EmailComposerModal.jsx:1",
+      "filePath": "client/src/components/admin/EmailComposerModal.jsx",
+      "tokens": 2722
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/admin/EmailComposerModal.jsx:2",
+      "filePath": "client/src/components/admin/EmailComposerModal.jsx",
+      "tokens": 2418
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/admin/adminUtils.js:0",
+      "filePath": "client/src/components/admin/adminUtils.js",
+      "tokens": 109
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/activity.jsx:0",
+      "filePath": "client/src/components/animate-ui/icons/activity.jsx",
+      "tokens": 392
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/activity.jsx:1",
+      "filePath": "client/src/components/animate-ui/icons/activity.jsx",
+      "tokens": 180
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/activity.jsx:2",
+      "filePath": "client/src/components/animate-ui/icons/activity.jsx",
+      "tokens": 35
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/clipboard-check.jsx:0",
+      "filePath": "client/src/components/animate-ui/icons/clipboard-check.jsx",
+      "tokens": 255
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/clipboard-check.jsx:1",
+      "filePath": "client/src/components/animate-ui/icons/clipboard-check.jsx",
+      "tokens": 260
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/clipboard-check.jsx:2",
+      "filePath": "client/src/components/animate-ui/icons/clipboard-check.jsx",
+      "tokens": 41
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/disc-3.jsx:0",
+      "filePath": "client/src/components/animate-ui/icons/disc-3.jsx",
+      "tokens": 495
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/hammer.jsx:0",
+      "filePath": "client/src/components/animate-ui/icons/hammer.jsx",
+      "tokens": 456
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/icon-context.js:0",
+      "filePath": "client/src/components/animate-ui/icons/icon-context.js",
+      "tokens": 420
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/icon.jsx:0",
+      "filePath": "client/src/components/animate-ui/icons/icon.jsx",
+      "tokens": 88
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/icon.jsx:1",
+      "filePath": "client/src/components/animate-ui/icons/icon.jsx",
+      "tokens": 31
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/icon.jsx:2",
+      "filePath": "client/src/components/animate-ui/icons/icon.jsx",
+      "tokens": 1433
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/icon.jsx:3",
+      "filePath": "client/src/components/animate-ui/icons/icon.jsx",
+      "tokens": 1133
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/icon.jsx:4",
+      "filePath": "client/src/components/animate-ui/icons/icon.jsx",
+      "tokens": 1157
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/key.jsx:0",
+      "filePath": "client/src/components/animate-ui/icons/key.jsx",
+      "tokens": 263
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/key.jsx:1",
+      "filePath": "client/src/components/animate-ui/icons/key.jsx",
+      "tokens": 281
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/key.jsx:2",
+      "filePath": "client/src/components/animate-ui/icons/key.jsx",
+      "tokens": 30
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/layers.jsx:0",
+      "filePath": "client/src/components/animate-ui/icons/layers.jsx",
+      "tokens": 299
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/layers.jsx:1",
+      "filePath": "client/src/components/animate-ui/icons/layers.jsx",
+      "tokens": 281
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/layers.jsx:2",
+      "filePath": "client/src/components/animate-ui/icons/layers.jsx",
+      "tokens": 33
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/plug-zap.jsx:0",
+      "filePath": "client/src/components/animate-ui/icons/plug-zap.jsx",
+      "tokens": 516
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/search.jsx:0",
+      "filePath": "client/src/components/animate-ui/icons/search.jsx",
+      "tokens": 468
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/unplug.jsx:0",
+      "filePath": "client/src/components/animate-ui/icons/unplug.jsx",
+      "tokens": 967
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/unplug.jsx:1",
+      "filePath": "client/src/components/animate-ui/icons/unplug.jsx",
+      "tokens": 364
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/icons/unplug.jsx:2",
+      "filePath": "client/src/components/animate-ui/icons/unplug.jsx",
+      "tokens": 33
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/animate-ui/primitives/animate/slot.jsx:0",
+      "filePath": "client/src/components/animate-ui/primitives/animate/slot.jsx",
+      "tokens": 361
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/auth/VerifyCard.jsx:0",
+      "filePath": "client/src/components/auth/VerifyCard.jsx",
+      "tokens": 399
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/common/AuthNavigation.jsx:0",
+      "filePath": "client/src/components/common/AuthNavigation.jsx",
+      "tokens": 2158
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/common/AuthNavigation.jsx:1",
+      "filePath": "client/src/components/common/AuthNavigation.jsx",
+      "tokens": 1553
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/common/DashboardLayout.jsx:0",
+      "filePath": "client/src/components/common/DashboardLayout.jsx",
+      "tokens": 209
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/common/LogRowSkeleton.jsx:0",
+      "filePath": "client/src/components/common/LogRowSkeleton.jsx",
+      "tokens": 358
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/doku/Doku.jsx:0",
+      "filePath": "client/src/components/doku/Doku.jsx",
+      "tokens": 274
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/doku/Doku.jsx:1",
+      "filePath": "client/src/components/doku/Doku.jsx",
+      "tokens": 231
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/doku/Doku.jsx:2",
+      "filePath": "client/src/components/doku/Doku.jsx",
+      "tokens": 272
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/doku/DokuState.jsx:0",
+      "filePath": "client/src/components/doku/DokuState.jsx",
+      "tokens": 761
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/doku/dokuStates.js:0",
+      "filePath": "client/src/components/doku/dokuStates.js",
+      "tokens": 605
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/onboarding/OnboardingChecklist.jsx:0",
+      "filePath": "client/src/components/onboarding/OnboardingChecklist.jsx",
+      "tokens": 1578
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/onboarding/OnboardingChecklist.jsx:1",
+      "filePath": "client/src/components/onboarding/OnboardingChecklist.jsx",
+      "tokens": 1830
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/onboarding/OnboardingChecklist.jsx:2",
+      "filePath": "client/src/components/onboarding/OnboardingChecklist.jsx",
+      "tokens": 1606
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/onboarding/OnboardingChecklist.jsx:3",
+      "filePath": "client/src/components/onboarding/OnboardingChecklist.jsx",
+      "tokens": 1645
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/onboarding/OnboardingChecklist.jsx:4",
+      "filePath": "client/src/components/onboarding/OnboardingChecklist.jsx",
+      "tokens": 1603
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/onboarding/OnboardingChecklist.jsx:5",
+      "filePath": "client/src/components/onboarding/OnboardingChecklist.jsx",
+      "tokens": 1551
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/profile/DeleteAccountModal.jsx:0",
+      "filePath": "client/src/components/profile/DeleteAccountModal.jsx",
+      "tokens": 1090
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/repos/CleanupFeatureSpotlight.jsx:0",
+      "filePath": "client/src/components/repos/CleanupFeatureSpotlight.jsx",
+      "tokens": 1471
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/repos/CommitTypeToggle.jsx:0",
+      "filePath": "client/src/components/repos/CommitTypeToggle.jsx",
+      "tokens": 599
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/repos/ProviderPriorityControl.jsx:0",
+      "filePath": "client/src/components/repos/ProviderPriorityControl.jsx",
+      "tokens": 1087
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/repos/RepoCard.jsx:0",
+      "filePath": "client/src/components/repos/RepoCard.jsx",
+      "tokens": 1697
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/repos/RepoCard.jsx:1",
+      "filePath": "client/src/components/repos/RepoCard.jsx",
+      "tokens": 2079
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/repos/RepoCard.jsx:2",
+      "filePath": "client/src/components/repos/RepoCard.jsx",
+      "tokens": 804
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/repos/RepoCardSkeleton.jsx:0",
+      "filePath": "client/src/components/repos/RepoCardSkeleton.jsx",
+      "tokens": 426
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/animated-testimonials.jsx:0",
+      "filePath": "client/src/components/ui/animated-testimonials.jsx",
+      "tokens": 50
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/animated-testimonials.jsx:1",
+      "filePath": "client/src/components/ui/animated-testimonials.jsx",
+      "tokens": 1350
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/button.jsx:0",
+      "filePath": "client/src/components/ui/button.jsx",
+      "tokens": 787
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/candy-button.jsx:0",
+      "filePath": "client/src/components/ui/candy-button.jsx",
+      "tokens": 409
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/sortable-dropdown.jsx:0",
+      "filePath": "client/src/components/ui/sortable-dropdown.jsx",
+      "tokens": 1944
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/sortable-dropdown.jsx:1",
+      "filePath": "client/src/components/ui/sortable-dropdown.jsx",
+      "tokens": 1474
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/sortable-dropdown.jsx:2",
+      "filePath": "client/src/components/ui/sortable-dropdown.jsx",
+      "tokens": 1686
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/sortable-dropdown.jsx:3",
+      "filePath": "client/src/components/ui/sortable-dropdown.jsx",
+      "tokens": 1719
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/sortable-dropdown.jsx:4",
+      "filePath": "client/src/components/ui/sortable-dropdown.jsx",
+      "tokens": 1399
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/thinking-orb.jsx:0",
+      "filePath": "client/src/components/ui/thinking-orb.jsx",
+      "tokens": 2014
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/thinking-orb.jsx:1",
+      "filePath": "client/src/components/ui/thinking-orb.jsx",
+      "tokens": 1892
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/thinking-orb.jsx:2",
+      "filePath": "client/src/components/ui/thinking-orb.jsx",
+      "tokens": 1636
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/thinking-orb.jsx:3",
+      "filePath": "client/src/components/ui/thinking-orb.jsx",
+      "tokens": 2021
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/thinking-orb.jsx:4",
+      "filePath": "client/src/components/ui/thinking-orb.jsx",
+      "tokens": 1670
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/thinking-orb.jsx:5",
+      "filePath": "client/src/components/ui/thinking-orb.jsx",
+      "tokens": 1454
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/components/ui/thinking-orb.jsx:6",
+      "filePath": "client/src/components/ui/thinking-orb.jsx",
+      "tokens": 658
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/context/AuthContext.jsx:0",
+      "filePath": "client/src/context/AuthContext.jsx",
+      "tokens": 498
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/context/OnboardingContext.jsx:0",
+      "filePath": "client/src/context/OnboardingContext.jsx",
+      "tokens": 147
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/context/OnboardingContext.jsx:1",
+      "filePath": "client/src/context/OnboardingContext.jsx",
+      "tokens": 872
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/context/onboarding-context.js:0",
+      "filePath": "client/src/context/onboarding-context.js",
+      "tokens": 80
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/hooks/use-is-in-view.jsx:0",
+      "filePath": "client/src/hooks/use-is-in-view.jsx",
+      "tokens": 128
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/hooks/useCommitType.js:0",
+      "filePath": "client/src/hooks/useCommitType.js",
+      "tokens": 454
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/hooks/useDialog.js:0",
+      "filePath": "client/src/hooks/useDialog.js",
+      "tokens": 237
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/hooks/useRepos.js:0",
+      "filePath": "client/src/hooks/useRepos.js",
+      "tokens": 195
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/hooks/useRequireAuth.js:0",
+      "filePath": "client/src/hooks/useRequireAuth.js",
+      "tokens": 118
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/cleanupProgressToast.jsx:0",
+      "filePath": "client/src/lib/cleanupProgressToast.jsx",
+      "tokens": 688
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/convexApi.js:0",
+      "filePath": "client/src/lib/convexApi.js",
+      "tokens": 20
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/motion.js:0",
+      "filePath": "client/src/lib/motion.js",
+      "tokens": 473
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Admin.jsx:0",
+      "filePath": "client/src/lib/pages/Admin.jsx",
+      "tokens": 1630
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Admin.jsx:1",
+      "filePath": "client/src/lib/pages/Admin.jsx",
+      "tokens": 1395
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Admin.jsx:2",
+      "filePath": "client/src/lib/pages/Admin.jsx",
+      "tokens": 1269
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Home.jsx:0",
+      "filePath": "client/src/lib/pages/Home.jsx",
+      "tokens": 2165
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Home.jsx:1",
+      "filePath": "client/src/lib/pages/Home.jsx",
+      "tokens": 2471
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Home.jsx:2",
+      "filePath": "client/src/lib/pages/Home.jsx",
+      "tokens": 1489
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Landing.jsx:0",
+      "filePath": "client/src/lib/pages/Landing.jsx",
+      "tokens": 1436
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Landing.jsx:1",
+      "filePath": "client/src/lib/pages/Landing.jsx",
+      "tokens": 1188
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Landing.jsx:2",
+      "filePath": "client/src/lib/pages/Landing.jsx",
+      "tokens": 1650
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Landing.jsx:3",
+      "filePath": "client/src/lib/pages/Landing.jsx",
+      "tokens": 2299
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Landing.jsx:4",
+      "filePath": "client/src/lib/pages/Landing.jsx",
+      "tokens": 2509
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Landing.jsx:5",
+      "filePath": "client/src/lib/pages/Landing.jsx",
+      "tokens": 2666
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Landing.jsx:6",
+      "filePath": "client/src/lib/pages/Landing.jsx",
+      "tokens": 2561
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Landing.jsx:7",
+      "filePath": "client/src/lib/pages/Landing.jsx",
+      "tokens": 1467
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Login.jsx:0",
+      "filePath": "client/src/lib/pages/Login.jsx",
+      "tokens": 2089
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Login.jsx:1",
+      "filePath": "client/src/lib/pages/Login.jsx",
+      "tokens": 930
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Logs.jsx:0",
+      "filePath": "client/src/lib/pages/Logs.jsx",
+      "tokens": 1718
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Logs.jsx:1",
+      "filePath": "client/src/lib/pages/Logs.jsx",
+      "tokens": 2078
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Logs.jsx:2",
+      "filePath": "client/src/lib/pages/Logs.jsx",
+      "tokens": 1776
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Logs.jsx:3",
+      "filePath": "client/src/lib/pages/Logs.jsx",
+      "tokens": 492
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/OauthVerify.jsx:0",
+      "filePath": "client/src/lib/pages/OauthVerify.jsx",
+      "tokens": 568
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Profile.jsx:0",
+      "filePath": "client/src/lib/pages/Profile.jsx",
+      "tokens": 2025
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Profile.jsx:1",
+      "filePath": "client/src/lib/pages/Profile.jsx",
+      "tokens": 2257
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/pages/Profile.jsx:2",
+      "filePath": "client/src/lib/pages/Profile.jsx",
+      "tokens": 2020
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/urls.js:0",
+      "filePath": "client/src/lib/urls.js",
+      "tokens": 26
+    },
+    {
+      "chunkId": "real-pushdoc:client/src/lib/utils.js:0",
+      "filePath": "client/src/lib/utils.js",
+      "tokens": 36
+    },
+    {
+      "chunkId": "real-pushdoc:client/vercel.json:0",
+      "filePath": "client/vercel.json",
+      "tokens": 19
+    },
+    {
+      "chunkId": "real-pushdoc:client/vite.config.js:0",
+      "filePath": "client/vite.config.js",
+      "tokens": 128
+    },
+    {
+      "chunkId": "real-pushdoc:commitlint.config.js:0",
+      "filePath": "commitlint.config.js",
+      "tokens": 17
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-add/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-add/SKILL.md",
+      "tokens": 528
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-advisor/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-advisor/SKILL.md",
+      "tokens": 1104
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-agent/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-agent/SKILL.md",
+      "tokens": 231
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-auth/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-auth/SKILL.md",
+      "tokens": 756
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-authz/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-authz/SKILL.md",
+      "tokens": 2292
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-backup/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-backup/SKILL.md",
+      "tokens": 1044
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-billing/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-billing/SKILL.md",
+      "tokens": 1064
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-cost/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-cost/SKILL.md",
+      "tokens": 1012
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-create-component/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-create-component/SKILL.md",
+      "tokens": 1699
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-create-component/SKILL.md:1",
+      "filePath": "convex-server/.agents/skills/convex-create-component/SKILL.md",
+      "tokens": 1399
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-create-component/agents/openai.yaml:0",
+      "filePath": "convex-server/.agents/skills/convex-create-component/agents/openai.yaml",
+      "tokens": 129
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-create-component/references/advanced-patterns.md:0",
+      "filePath": "convex-server/.agents/skills/convex-create-component/references/advanced-patterns.md",
+      "tokens": 946
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-create-component/references/hybrid-components.md:0",
+      "filePath": "convex-server/.agents/skills/convex-create-component/references/hybrid-components.md",
+      "tokens": 265
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-create-component/references/local-components.md:0",
+      "filePath": "convex-server/.agents/skills/convex-create-component/references/local-components.md",
+      "tokens": 285
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-crons/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-crons/SKILL.md",
+      "tokens": 195
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-deploy-guard/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-deploy-guard/SKILL.md",
+      "tokens": 892
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-docs/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-docs/SKILL.md",
+      "tokens": 844
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-domains/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-domains/SKILL.md",
+      "tokens": 613
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-env/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-env/SKILL.md",
+      "tokens": 202
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-expert/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-expert/SKILL.md",
+      "tokens": 1065
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-explain-app/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-explain-app/SKILL.md",
+      "tokens": 1040
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-improve-convex-plugin/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-improve-convex-plugin/SKILL.md",
+      "tokens": 453
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-insights/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-insights/SKILL.md",
+      "tokens": 1139
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-launch-readiness/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-launch-readiness/SKILL.md",
+      "tokens": 1205
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-migrate-rehearse/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-migrate-rehearse/SKILL.md",
+      "tokens": 1201
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-migrate/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-migrate/SKILL.md",
+      "tokens": 260
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-migration-helper/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-migration-helper/SKILL.md",
+      "tokens": 1490
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-migration-helper/agents/openai.yaml:0",
+      "filePath": "convex-server/.agents/skills/convex-migration-helper/agents/openai.yaml",
+      "tokens": 122
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-migration-helper/references/migration-patterns.md:0",
+      "filePath": "convex-server/.agents/skills/convex-migration-helper/references/migration-patterns.md",
+      "tokens": 1369
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-migration-helper/references/migration-patterns.md:1",
+      "filePath": "convex-server/.agents/skills/convex-migration-helper/references/migration-patterns.md",
+      "tokens": 608
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-migration-helper/references/migrations-component.md:0",
+      "filePath": "convex-server/.agents/skills/convex-migration-helper/references/migrations-component.md",
+      "tokens": 1076
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-monitor/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-monitor/SKILL.md",
+      "tokens": 281
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-optimize/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-optimize/SKILL.md",
+      "tokens": 516
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-performance-audit/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-performance-audit/SKILL.md",
+      "tokens": 1945
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-performance-audit/agents/openai.yaml:0",
+      "filePath": "convex-server/.agents/skills/convex-performance-audit/agents/openai.yaml",
+      "tokens": 132
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-performance-audit/references/function-budget.md:0",
+      "filePath": "convex-server/.agents/skills/convex-performance-audit/references/function-budget.md",
+      "tokens": 1640
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-performance-audit/references/function-budget.md:1",
+      "filePath": "convex-server/.agents/skills/convex-performance-audit/references/function-budget.md",
+      "tokens": 780
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-performance-audit/references/hot-path-rules.md:0",
+      "filePath": "convex-server/.agents/skills/convex-performance-audit/references/hot-path-rules.md",
+      "tokens": 1471
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-performance-audit/references/hot-path-rules.md:1",
+      "filePath": "convex-server/.agents/skills/convex-performance-audit/references/hot-path-rules.md",
+      "tokens": 1360
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-performance-audit/references/hot-path-rules.md:2",
+      "filePath": "convex-server/.agents/skills/convex-performance-audit/references/hot-path-rules.md",
+      "tokens": 675
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-performance-audit/references/occ-conflicts.md:0",
+      "filePath": "convex-server/.agents/skills/convex-performance-audit/references/occ-conflicts.md",
+      "tokens": 1171
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-performance-audit/references/subscription-cost.md:0",
+      "filePath": "convex-server/.agents/skills/convex-performance-audit/references/subscription-cost.md",
+      "tokens": 1612
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-performance-audit/references/subscription-cost.md:1",
+      "filePath": "convex-server/.agents/skills/convex-performance-audit/references/subscription-cost.md",
+      "tokens": 1269
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-quickstart/agents/openai.yaml:0",
+      "filePath": "convex-server/.agents/skills/convex-quickstart/agents/openai.yaml",
+      "tokens": 122
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-reviewer/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-reviewer/SKILL.md",
+      "tokens": 443
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-seed/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-seed/SKILL.md",
+      "tokens": 197
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-self-heal/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-self-heal/SKILL.md",
+      "tokens": 1402
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-sentinel/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-sentinel/SKILL.md",
+      "tokens": 368
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-setup-auth/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-setup-auth/SKILL.md",
+      "tokens": 1819
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-setup-auth/agents/openai.yaml:0",
+      "filePath": "convex-server/.agents/skills/convex-setup-auth/agents/openai.yaml",
+      "tokens": 124
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-setup-auth/references/auth0.md:0",
+      "filePath": "convex-server/.agents/skills/convex-setup-auth/references/auth0.md",
+      "tokens": 1925
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-setup-auth/references/clerk.md:0",
+      "filePath": "convex-server/.agents/skills/convex-setup-auth/references/clerk.md",
+      "tokens": 1621
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-setup-auth/references/convex-auth.md:0",
+      "filePath": "convex-server/.agents/skills/convex-setup-auth/references/convex-auth.md",
+      "tokens": 2147
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-setup-auth/references/workos-authkit.md:0",
+      "filePath": "convex-server/.agents/skills/convex-setup-auth/references/workos-authkit.md",
+      "tokens": 1617
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-suggest/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-suggest/SKILL.md",
+      "tokens": 632
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-test/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-test/SKILL.md",
+      "tokens": 208
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-verify/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex-verify/SKILL.md",
+      "tokens": 1239
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/.agents/skills/convex/SKILL.md:0",
+      "filePath": "convex-server/.agents/skills/convex/SKILL.md",
+      "tokens": 2385
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/AGENTS.md:0",
+      "filePath": "convex-server/AGENTS.md",
+      "tokens": 121
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/convex/_generated/ai/ai-files.state.json:0",
+      "filePath": "convex-server/convex/_generated/ai/ai-files.state.json",
+      "tokens": 85
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/convex/_generated/ai/guidelines.md:0",
+      "filePath": "convex-server/convex/_generated/ai/guidelines.md",
+      "tokens": 3256
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/convex/_generated/ai/guidelines.md:1",
+      "filePath": "convex-server/convex/_generated/ai/guidelines.md",
+      "tokens": 4279
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/convex/_generated/ai/guidelines.md:2",
+      "filePath": "convex-server/convex/_generated/ai/guidelines.md",
+      "tokens": 3257
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/convex/_generated/api.d.ts:0",
+      "filePath": "convex-server/convex/_generated/api.d.ts",
+      "tokens": 260
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/convex/_generated/api.js:0",
+      "filePath": "convex-server/convex/_generated/api.js",
+      "tokens": 126
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/convex/_generated/dataModel.d.ts:0",
+      "filePath": "convex-server/convex/_generated/dataModel.d.ts",
+      "tokens": 449
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/convex/_generated/server.d.ts:0",
+      "filePath": "convex-server/convex/_generated/server.d.ts",
+      "tokens": 1436
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/convex/logs.ts:0",
+      "filePath": "convex-server/convex/logs.ts",
+      "tokens": 166
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/convex/schema.ts:0",
+      "filePath": "convex-server/convex/schema.ts",
+      "tokens": 70
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/eslint.config.js:0",
+      "filePath": "convex-server/eslint.config.js",
+      "tokens": 125
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/skills-lock.json:0",
+      "filePath": "convex-server/skills-lock.json",
+      "tokens": 2108
+    },
+    {
+      "chunkId": "real-pushdoc:convex-server/skills-lock.json:1",
+      "filePath": "convex-server/skills-lock.json",
+      "tokens": 740
+    },
+    {
+      "chunkId": "real-pushdoc:docs/ai-context.md:0",
+      "filePath": "docs/ai-context.md",
+      "tokens": 918
+    },
+    {
+      "chunkId": "real-pushdoc:docs/convex-live-log-architecture.md:0",
+      "filePath": "docs/convex-live-log-architecture.md",
+      "tokens": 1533
+    },
+    {
+      "chunkId": "real-pushdoc:docs/convex-live-log-architecture.md:1",
+      "filePath": "docs/convex-live-log-architecture.md",
+      "tokens": 433
+    },
+    {
+      "chunkId": "real-pushdoc:docs/pushdoc-plan.md:0",
+      "filePath": "docs/pushdoc-plan.md",
+      "tokens": 2946
+    },
+    {
+      "chunkId": "real-pushdoc:docs/pushdoc-plan.md:1",
+      "filePath": "docs/pushdoc-plan.md",
+      "tokens": 2040
+    },
+    {
+      "chunkId": "real-pushdoc:docs/pushdoc-plan.md:3",
+      "filePath": "docs/pushdoc-plan.md",
+      "tokens": 1734
+    },
+    {
+      "chunkId": "real-pushdoc:prettier.config.js:0",
+      "filePath": "prettier.config.js",
+      "tokens": 28
+    },
+    {
+      "chunkId": "real-pushdoc:server/eslint.config.js:0",
+      "filePath": "server/eslint.config.js",
+      "tokens": 99
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/__tests__/github.controller.test.js:1",
+      "filePath": "server/src/controllers/__tests__/github.controller.test.js",
+      "tokens": 49
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/__tests__/github.controller.test.js:2",
+      "filePath": "server/src/controllers/__tests__/github.controller.test.js",
+      "tokens": 1459
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/__tests__/github.controller.test.js:3",
+      "filePath": "server/src/controllers/__tests__/github.controller.test.js",
+      "tokens": 854
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/__tests__/onboarding.controller.test.js:0",
+      "filePath": "server/src/controllers/__tests__/onboarding.controller.test.js",
+      "tokens": 190
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/__tests__/onboarding.controller.test.js:1",
+      "filePath": "server/src/controllers/__tests__/onboarding.controller.test.js",
+      "tokens": 1022
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/convex.controller.js:0",
+      "filePath": "server/src/controllers/convex.controller.js",
+      "tokens": 117
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/email.controller.js:0",
+      "filePath": "server/src/controllers/email.controller.js",
+      "tokens": 558
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/github.controller.js:0",
+      "filePath": "server/src/controllers/github.controller.js",
+      "tokens": 1591
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/github.controller.js:1",
+      "filePath": "server/src/controllers/github.controller.js",
+      "tokens": 1463
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/github.controller.js:2",
+      "filePath": "server/src/controllers/github.controller.js",
+      "tokens": 1459
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/github.controller.js:3",
+      "filePath": "server/src/controllers/github.controller.js",
+      "tokens": 1255
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/github.controller.js:4",
+      "filePath": "server/src/controllers/github.controller.js",
+      "tokens": 1068
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/oauthcontroller.js:0",
+      "filePath": "server/src/controllers/oauthcontroller.js",
+      "tokens": 177
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/oauthcontroller.js:2",
+      "filePath": "server/src/controllers/oauthcontroller.js",
+      "tokens": 666
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/oauthcontroller.js:3",
+      "filePath": "server/src/controllers/oauthcontroller.js",
+      "tokens": 307
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/oauthcontroller.js:4",
+      "filePath": "server/src/controllers/oauthcontroller.js",
+      "tokens": 120
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/oauthcontroller.js:5",
+      "filePath": "server/src/controllers/oauthcontroller.js",
+      "tokens": 106
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/oauthcontroller.js:6",
+      "filePath": "server/src/controllers/oauthcontroller.js",
+      "tokens": 419
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/oauthcontroller.js:7",
+      "filePath": "server/src/controllers/oauthcontroller.js",
+      "tokens": 240
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/oauthcontroller.js:9",
+      "filePath": "server/src/controllers/oauthcontroller.js",
+      "tokens": 332
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/oauthcontroller.js:10",
+      "filePath": "server/src/controllers/oauthcontroller.js",
+      "tokens": 290
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/controllers/onboarding.controller.js:0",
+      "filePath": "server/src/controllers/onboarding.controller.js",
+      "tokens": 654
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/db/connectDB.js:0",
+      "filePath": "server/src/db/connectDB.js",
+      "tokens": 121
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/email/get-template.email.js:0",
+      "filePath": "server/src/email/get-template.email.js",
+      "tokens": 66
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/email/template.fallback.js:0",
+      "filePath": "server/src/email/template.fallback.js",
+      "tokens": 756
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/email/template.renderer.js:0",
+      "filePath": "server/src/email/template.renderer.js",
+      "tokens": 609
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/email/template.validation.js:0",
+      "filePath": "server/src/email/template.validation.js",
+      "tokens": 142
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/__tests__/llm.service.test.js:0",
+      "filePath": "server/src/llm/__tests__/llm.service.test.js",
+      "tokens": 127
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/__tests__/llm.service.test.js:1",
+      "filePath": "server/src/llm/__tests__/llm.service.test.js",
+      "tokens": 1049
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/__tests__/readme.generate.test.js:0",
+      "filePath": "server/src/llm/__tests__/readme.generate.test.js",
+      "tokens": 83
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/__tests__/readme.generate.test.js:1",
+      "filePath": "server/src/llm/__tests__/readme.generate.test.js",
+      "tokens": 1697
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/__tests__/readme.generate.test.js:2",
+      "filePath": "server/src/llm/__tests__/readme.generate.test.js",
+      "tokens": 912
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/__tests__/readme.patch.test.js:0",
+      "filePath": "server/src/llm/__tests__/readme.patch.test.js",
+      "tokens": 70
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/__tests__/readme.patch.test.js:1",
+      "filePath": "server/src/llm/__tests__/readme.patch.test.js",
+      "tokens": 1526
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/__tests__/readme.patch.test.js:2",
+      "filePath": "server/src/llm/__tests__/readme.patch.test.js",
+      "tokens": 684
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/ai.sdk.js:0",
+      "filePath": "server/src/llm/ai.sdk.js",
+      "tokens": 151
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/llm.service.js:0",
+      "filePath": "server/src/llm/llm.service.js",
+      "tokens": 113
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/llm.service.js:1",
+      "filePath": "server/src/llm/llm.service.js",
+      "tokens": 985
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/prompts/cleanup.prompt.js:0",
+      "filePath": "server/src/llm/prompts/cleanup.prompt.js",
+      "tokens": 814
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/prompts/cleanup.prompt.js:1",
+      "filePath": "server/src/llm/prompts/cleanup.prompt.js",
+      "tokens": 2335
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/prompts/detect.prompt.js:0",
+      "filePath": "server/src/llm/prompts/detect.prompt.js",
+      "tokens": 382
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/prompts/full.generate.prompt.js:0",
+      "filePath": "server/src/llm/prompts/full.generate.prompt.js",
+      "tokens": 983
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/prompts/full.generate.prompt.js:2",
+      "filePath": "server/src/llm/prompts/full.generate.prompt.js",
+      "tokens": 1790
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/prompts/patch.generate.prompt.js:0",
+      "filePath": "server/src/llm/prompts/patch.generate.prompt.js",
+      "tokens": 533
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/prompts/patch.generate.prompt.js:1",
+      "filePath": "server/src/llm/prompts/patch.generate.prompt.js",
+      "tokens": 1658
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/providers/__tests__/gemini.provider.test.js:0",
+      "filePath": "server/src/llm/providers/__tests__/gemini.provider.test.js",
+      "tokens": 105
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/providers/__tests__/gemini.provider.test.js:1",
+      "filePath": "server/src/llm/providers/__tests__/gemini.provider.test.js",
+      "tokens": 940
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/providers/__tests__/sarvam.provider.test.js:0",
+      "filePath": "server/src/llm/providers/__tests__/sarvam.provider.test.js",
+      "tokens": 732
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/providers/gemini.provider.js:0",
+      "filePath": "server/src/llm/providers/gemini.provider.js",
+      "tokens": 144
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/providers/gemini.provider.js:1",
+      "filePath": "server/src/llm/providers/gemini.provider.js",
+      "tokens": 183
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/providers/gemini.provider.js:3",
+      "filePath": "server/src/llm/providers/gemini.provider.js",
+      "tokens": 126
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/providers/gemini.provider.js:4",
+      "filePath": "server/src/llm/providers/gemini.provider.js",
+      "tokens": 80
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/providers/gemini.provider.js:5",
+      "filePath": "server/src/llm/providers/gemini.provider.js",
+      "tokens": 802
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/providers/sarvam.provider.js:0",
+      "filePath": "server/src/llm/providers/sarvam.provider.js",
+      "tokens": 381
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/providers/sarvam.provider.js:1",
+      "filePath": "server/src/llm/providers/sarvam.provider.js",
+      "tokens": 132
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/providers/sarvam.provider.js:2",
+      "filePath": "server/src/llm/providers/sarvam.provider.js",
+      "tokens": 101
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/providers/sarvam.provider.js:3",
+      "filePath": "server/src/llm/providers/sarvam.provider.js",
+      "tokens": 478
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.generate.js:1",
+      "filePath": "server/src/llm/readme.generate.js",
+      "tokens": 404
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.generate.js:3",
+      "filePath": "server/src/llm/readme.generate.js",
+      "tokens": 75
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.generate.js:4",
+      "filePath": "server/src/llm/readme.generate.js",
+      "tokens": 143
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.generate.js:5",
+      "filePath": "server/src/llm/readme.generate.js",
+      "tokens": 318
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.generate.js:6",
+      "filePath": "server/src/llm/readme.generate.js",
+      "tokens": 815
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.generate.js:7",
+      "filePath": "server/src/llm/readme.generate.js",
+      "tokens": 288
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.generate.js:8",
+      "filePath": "server/src/llm/readme.generate.js",
+      "tokens": 102
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.generate.js:9",
+      "filePath": "server/src/llm/readme.generate.js",
+      "tokens": 265
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.generate.js:10",
+      "filePath": "server/src/llm/readme.generate.js",
+      "tokens": 917
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.patch.js:0",
+      "filePath": "server/src/llm/readme.patch.js",
+      "tokens": 197
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.patch.js:1",
+      "filePath": "server/src/llm/readme.patch.js",
+      "tokens": 61
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.patch.js:2",
+      "filePath": "server/src/llm/readme.patch.js",
+      "tokens": 71
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.patch.js:3",
+      "filePath": "server/src/llm/readme.patch.js",
+      "tokens": 233
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.patch.js:4",
+      "filePath": "server/src/llm/readme.patch.js",
+      "tokens": 287
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.patch.js:5",
+      "filePath": "server/src/llm/readme.patch.js",
+      "tokens": 463
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.patch.js:6",
+      "filePath": "server/src/llm/readme.patch.js",
+      "tokens": 517
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.patch.js:7",
+      "filePath": "server/src/llm/readme.patch.js",
+      "tokens": 175
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.patch.js:8",
+      "filePath": "server/src/llm/readme.patch.js",
+      "tokens": 235
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/readme.patch.js:9",
+      "filePath": "server/src/llm/readme.patch.js",
+      "tokens": 1041
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/utils/__tests__/object-creator.test.js:0",
+      "filePath": "server/src/llm/utils/__tests__/object-creator.test.js",
+      "tokens": 448
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/utils/__tests__/response.test.js:0",
+      "filePath": "server/src/llm/utils/__tests__/response.test.js",
+      "tokens": 202
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/utils/object-creator.js:0",
+      "filePath": "server/src/llm/utils/object-creator.js",
+      "tokens": 169
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/llm/utils/response.js:0",
+      "filePath": "server/src/llm/utils/response.js",
+      "tokens": 52
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/middlewares/__tests__/auth.middleware.test.js:0",
+      "filePath": "server/src/middlewares/__tests__/auth.middleware.test.js",
+      "tokens": 83
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/middlewares/__tests__/auth.middleware.test.js:1",
+      "filePath": "server/src/middlewares/__tests__/auth.middleware.test.js",
+      "tokens": 38
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/middlewares/__tests__/auth.middleware.test.js:2",
+      "filePath": "server/src/middlewares/__tests__/auth.middleware.test.js",
+      "tokens": 1042
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/middlewares/auth.middleware.js:0",
+      "filePath": "server/src/middlewares/auth.middleware.js",
+      "tokens": 392
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/schema/activeRepo.js:0",
+      "filePath": "server/src/schema/activeRepo.js",
+      "tokens": 276
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/schema/provider.schema.js:0",
+      "filePath": "server/src/schema/provider.schema.js",
+      "tokens": 191
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/schema/user.schema.js:0",
+      "filePath": "server/src/schema/user.schema.js",
+      "tokens": 448
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/schema/userLog.schema.js:0",
+      "filePath": "server/src/schema/userLog.schema.js",
+      "tokens": 308
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/__tests__/github.service.test.js:0",
+      "filePath": "server/src/services/__tests__/github.service.test.js",
+      "tokens": 1473
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/__tests__/github.service.test.js:1",
+      "filePath": "server/src/services/__tests__/github.service.test.js",
+      "tokens": 497
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/__tests__/onboarding.service.test.js:0",
+      "filePath": "server/src/services/__tests__/onboarding.service.test.js",
+      "tokens": 1085
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/cron.service.js:0",
+      "filePath": "server/src/services/cron.service.js",
+      "tokens": 210
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/email.queue.js:0",
+      "filePath": "server/src/services/email.queue.js",
+      "tokens": 560
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/email.queue.js:1",
+      "filePath": "server/src/services/email.queue.js",
+      "tokens": 230
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/email.queue.js:2",
+      "filePath": "server/src/services/email.queue.js",
+      "tokens": 417
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/email.queue.js:3",
+      "filePath": "server/src/services/email.queue.js",
+      "tokens": 117
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/email.service.js:0",
+      "filePath": "server/src/services/email.service.js",
+      "tokens": 233
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/github.service.js:0",
+      "filePath": "server/src/services/github.service.js",
+      "tokens": 160
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/github.service.js:1",
+      "filePath": "server/src/services/github.service.js",
+      "tokens": 236
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/github.service.js:2",
+      "filePath": "server/src/services/github.service.js",
+      "tokens": 233
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/github.service.js:3",
+      "filePath": "server/src/services/github.service.js",
+      "tokens": 293
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/github.service.js:4",
+      "filePath": "server/src/services/github.service.js",
+      "tokens": 338
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/github.service.js:5",
+      "filePath": "server/src/services/github.service.js",
+      "tokens": 390
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/github.service.js:6",
+      "filePath": "server/src/services/github.service.js",
+      "tokens": 446
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/github.service.js:8",
+      "filePath": "server/src/services/github.service.js",
+      "tokens": 67
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/github.service.js:9",
+      "filePath": "server/src/services/github.service.js",
+      "tokens": 168
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/github.service.js:10",
+      "filePath": "server/src/services/github.service.js",
+      "tokens": 76
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/logRecovery.service.js:0",
+      "filePath": "server/src/services/logRecovery.service.js",
+      "tokens": 426
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/onboarding.service.js:0",
+      "filePath": "server/src/services/onboarding.service.js",
+      "tokens": 628
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/services/staleLog.queue.js:0",
+      "filePath": "server/src/services/staleLog.queue.js",
+      "tokens": 739
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/__tests__/crypto.test.js:0",
+      "filePath": "server/src/utils/__tests__/crypto.test.js",
+      "tokens": 265
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/__tests__/langMap.test.js:0",
+      "filePath": "server/src/utils/__tests__/langMap.test.js",
+      "tokens": 208
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/__tests__/readme.parser.test.js:0",
+      "filePath": "server/src/utils/__tests__/readme.parser.test.js",
+      "tokens": 760
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/__tests__/readme.validator.test.js:0",
+      "filePath": "server/src/utils/__tests__/readme.validator.test.js",
+      "tokens": 489
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/__tests__/scan.filters.test.js:0",
+      "filePath": "server/src/utils/__tests__/scan.filters.test.js",
+      "tokens": 885
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/crypto.js:0",
+      "filePath": "server/src/utils/crypto.js",
+      "tokens": 231
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/git.worker.js:0",
+      "filePath": "server/src/utils/git.worker.js",
+      "tokens": 1396
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/git.worker.js:1",
+      "filePath": "server/src/utils/git.worker.js",
+      "tokens": 1361
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/git.worker.js:2",
+      "filePath": "server/src/utils/git.worker.js",
+      "tokens": 1402
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/git.worker.js:3",
+      "filePath": "server/src/utils/git.worker.js",
+      "tokens": 1408
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/git.worker.js:4",
+      "filePath": "server/src/utils/git.worker.js",
+      "tokens": 793
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/langMap.js:0",
+      "filePath": "server/src/utils/langMap.js",
+      "tokens": 180
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/logger.js:1",
+      "filePath": "server/src/utils/logger.js",
+      "tokens": 515
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/logger.js:2",
+      "filePath": "server/src/utils/logger.js",
+      "tokens": 190
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/logger.js:3",
+      "filePath": "server/src/utils/logger.js",
+      "tokens": 66
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/logger.js:4",
+      "filePath": "server/src/utils/logger.js",
+      "tokens": 109
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/readme.parser.js:0",
+      "filePath": "server/src/utils/readme.parser.js",
+      "tokens": 516
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/readme.validator.js:0",
+      "filePath": "server/src/utils/readme.validator.js",
+      "tokens": 598
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/repo.limits.js:0",
+      "filePath": "server/src/utils/repo.limits.js",
+      "tokens": 133
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/scan.filters.js:1",
+      "filePath": "server/src/utils/scan.filters.js",
+      "tokens": 21
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/scan.filters.js:2",
+      "filePath": "server/src/utils/scan.filters.js",
+      "tokens": 61
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/scan.filters.js:3",
+      "filePath": "server/src/utils/scan.filters.js",
+      "tokens": 31
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/scan.filters.js:4",
+      "filePath": "server/src/utils/scan.filters.js",
+      "tokens": 29
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/scan.filters.js:5",
+      "filePath": "server/src/utils/scan.filters.js",
+      "tokens": 21
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/scan.filters.js:6",
+      "filePath": "server/src/utils/scan.filters.js",
+      "tokens": 49
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/scan.filters.js:7",
+      "filePath": "server/src/utils/scan.filters.js",
+      "tokens": 187
+    },
+    {
+      "chunkId": "real-pushdoc:server/src/utils/scan.filters.js:8",
+      "filePath": "server/src/utils/scan.filters.js",
+      "tokens": 438
+    },
+    {
+      "chunkId": "real-pushdoc:server/vitest.config.js:0",
+      "filePath": "server/vitest.config.js",
+      "tokens": 119
+    },
+    {
+      "chunkId": "real-pushdoc:skills-lock.json:0",
+      "filePath": "skills-lock.json",
+      "tokens": 262
+    }
+  ],
+  "budget": {
+    "maxTokens": 20000,
+    "usedTokens": 19993,
+    "remainingTokens": 7
+  },
+  "anchors": {
+    "expectedManifests": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/dependabot-auto-merge.yml",
+      "client/package.json",
+      "convex-server/package.json",
+      "docker-compose.devlopment-setup.yml",
+      "package.json",
+      "pnpm-workspace.yaml",
+      "server/Dockerfile",
+      "server/docker-compose.api-server.yml",
+      "server/docker-compose.local.yml",
+      "server/package.json"
+    ],
+    "expectedEntryPoints": [
+      "client/src/App.jsx",
+      "client/src/main.jsx",
+      "convex-server/convex/_generated/server.js",
+      "server/src/index.js",
+      "server/src/scripts/set-admin.js"
+    ],
+    "centralByInDegree": [
+      {
+        "filePath": "server/src/utils/logger.js",
+        "inDegree": 19
+      },
+      {
+        "filePath": "client/src/context/auth-context.js",
+        "inDegree": 9
+      },
+      {
+        "filePath": "client/src/lib/api.js",
+        "inDegree": 8
+      },
+      {
+        "filePath": "server/src/schema/user.schema.js",
+        "inDegree": 8
+      },
+      {
+        "filePath": "server/src/services/convex.service.js",
+        "inDegree": 8
+      },
+      {
+        "filePath": "server/src/schema/userLog.schema.js",
+        "inDegree": 6
+      }
+    ],
+    "includedAnchors": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/dependabot-auto-merge.yml",
+      "client/package.json",
+      "convex-server/package.json",
+      "docker-compose.devlopment-setup.yml",
+      "package.json",
+      "pnpm-workspace.yaml",
+      "server/Dockerfile",
+      "server/docker-compose.api-server.yml",
+      "server/docker-compose.local.yml",
+      "server/package.json",
+      "client/src/App.jsx",
+      "client/src/main.jsx",
+      "convex-server/convex/_generated/server.js",
+      "server/src/index.js",
+      "server/src/scripts/set-admin.js",
+      "server/src/utils/logger.js",
+      "client/src/context/auth-context.js",
+      "client/src/lib/api.js",
+      "server/src/services/convex.service.js"
+    ],
+    "missingAnchors": [
+      "server/src/schema/user.schema.js",
+      "server/src/schema/userLog.schema.js"
+    ]
+  },
+  "fullModeWithoutCommitDiff": {
+    "retrievalStrategy": "section-aware-rrf",
+    "retrievalQueries": [
+      {
+        "section": "overview",
+        "query": "project overview purpose summary architecture main domain features core module"
+      },
+      {
+        "section": "installRun",
+        "query": "package.json scripts install build dev start test pyproject.toml requirements Dockerfile"
+      },
+      {
+        "section": "architecture",
+        "query": "architecture modules services workers queue pipeline server index entry point imports"
+      },
+      {
+        "section": "configEnv",
+        "query": "configuration environment variables env dotenv process.env os.getenv settings defaults"
+      },
+      {
+        "section": "apiRoutes",
+        "query": "api routes router endpoints express app get post put delete controller handler"
+      }
+    ],
+    "retrievedFiles": [
+      {
+        "chunkId": "real-pushdoc:.github/workflows/ci.yml:0",
+        "filePath": ".github/workflows/ci.yml",
+        "startLine": 1,
+        "endLine": 92,
+        "tokens": 562,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:.github/workflows/dependabot-auto-merge.yml:0",
+        "filePath": ".github/workflows/dependabot-auto-merge.yml",
+        "startLine": 1,
+        "endLine": 30,
+        "tokens": 208,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:client/package.json:0",
+        "filePath": "client/package.json",
+        "startLine": 1,
+        "endLine": 48,
+        "tokens": 315,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:convex-server/package.json:0",
+        "filePath": "convex-server/package.json",
+        "startLine": 1,
+        "endLine": 25,
+        "tokens": 125,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:docker-compose.devlopment-setup.yml:0",
+        "filePath": "docker-compose.devlopment-setup.yml",
+        "startLine": 1,
+        "endLine": 79,
+        "tokens": 536,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:package.json:0",
+        "filePath": "package.json",
+        "startLine": 1,
+        "endLine": 42,
+        "tokens": 324,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:pnpm-workspace.yaml:0",
+        "filePath": "pnpm-workspace.yaml",
+        "startLine": 1,
+        "endLine": 14,
+        "tokens": 54,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:server/Dockerfile:0",
+        "filePath": "server/Dockerfile",
+        "startLine": 1,
+        "endLine": 18,
+        "tokens": 61,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:server/docker-compose.api-server.yml:0",
+        "filePath": "server/docker-compose.api-server.yml",
+        "startLine": 1,
+        "endLine": 55,
+        "tokens": 277,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:server/docker-compose.local.yml:0",
+        "filePath": "server/docker-compose.local.yml",
+        "startLine": 1,
+        "endLine": 51,
+        "tokens": 247,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:server/package.json:0",
+        "filePath": "server/package.json",
+        "startLine": 1,
+        "endLine": 47,
+        "tokens": 301,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:client/src/App.jsx:0",
+        "filePath": "client/src/App.jsx",
+        "startLine": 1,
+        "endLine": 42,
+        "tokens": 319,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:client/src/main.jsx:0",
+        "filePath": "client/src/main.jsx",
+        "startLine": 1,
+        "endLine": 70,
+        "tokens": 536,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:convex-server/convex/_generated/server.js:0",
+        "filePath": "convex-server/convex/_generated/server.js",
+        "startLine": 1,
+        "endLine": 94,
+        "tokens": 948,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/index.js:0",
+        "filePath": "server/src/index.js",
+        "startLine": 1,
+        "endLine": 121,
+        "tokens": 836,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/scripts/set-admin.js:0",
+        "filePath": "server/src/scripts/set-admin.js",
+        "startLine": 1,
+        "endLine": 6,
+        "tokens": 47,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/utils/logger.js:0",
+        "filePath": "server/src/utils/logger.js",
+        "startLine": 1,
+        "endLine": 26,
+        "tokens": 212,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:client/src/context/auth-context.js:0",
+        "filePath": "client/src/context/auth-context.js",
+        "startLine": 1,
+        "endLine": 12,
+        "tokens": 75,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:client/src/lib/api.js:0",
+        "filePath": "client/src/lib/api.js",
+        "startLine": 1,
+        "endLine": 33,
+        "tokens": 250,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/services/convex.service.js:0",
+        "filePath": "server/src/services/convex.service.js",
+        "startLine": 1,
+        "endLine": 25,
+        "tokens": 184,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "anchor"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/llm/prompts/cleanup.prompt.js:2",
+        "filePath": "server/src/llm/prompts/cleanup.prompt.js",
+        "startLine": 220,
+        "endLine": 328,
+        "tokens": 1260,
+        "section": "overview",
+        "bm25Score": 14.6446,
+        "semanticScore": 0,
+        "rrfScore": 0.016129,
+        "reason": "section:overview"
+      },
+      {
+        "chunkId": "real-pushdoc:convex-server/convex/tsconfig.json:0",
+        "filePath": "convex-server/convex/tsconfig.json",
+        "startLine": 1,
+        "endLine": 26,
+        "tokens": 197,
+        "section": "overview",
+        "bm25Score": 9.3912,
+        "semanticScore": 0,
+        "rrfScore": 0.013889,
+        "reason": "section:overview"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/utils/scan.filters.js:0",
+        "filePath": "server/src/utils/scan.filters.js",
+        "startLine": 1,
+        "endLine": 134,
+        "tokens": 802,
+        "section": "installRun",
+        "bm25Score": 37.4156,
+        "semanticScore": 0,
+        "rrfScore": 0.016393,
+        "reason": "section:installRun"
+      },
+      {
+        "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-create-component/references/packaged-components.md:0",
+        "filePath": "convex-server/.agents/skills/convex-create-component/references/packaged-components.md",
+        "startLine": 1,
+        "endLine": 55,
+        "tokens": 470,
+        "section": "installRun",
+        "bm25Score": 19.3156,
+        "semanticScore": 0,
+        "rrfScore": 0.015152,
+        "reason": "section:installRun"
+      },
+      {
+        "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-design/SKILL.md:0",
+        "filePath": "convex-server/.agents/skills/convex-design/SKILL.md",
+        "startLine": 1,
+        "endLine": 31,
+        "tokens": 921,
+        "section": "architecture",
+        "bm25Score": 16.6139,
+        "semanticScore": 0,
+        "rrfScore": 0.016129,
+        "reason": "section:architecture"
+      },
+      {
+        "chunkId": "real-pushdoc:convex-server/.agents/skills/convex-quickstart/SKILL.md:0",
+        "filePath": "convex-server/.agents/skills/convex-quickstart/SKILL.md",
+        "startLine": 1,
+        "endLine": 30,
+        "tokens": 1031,
+        "section": "architecture",
+        "bm25Score": 12.9041,
+        "semanticScore": 0,
+        "rrfScore": 0.015152,
+        "reason": "section:architecture"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/email/email.js:0",
+        "filePath": "server/src/email/email.js",
+        "startLine": 1,
+        "endLine": 57,
+        "tokens": 289,
+        "section": "configEnv",
+        "bm25Score": 14.0396,
+        "semanticScore": 0,
+        "rrfScore": 0.015385,
+        "reason": "section:configEnv"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/scripts/set-admin.js:1",
+        "filePath": "server/src/scripts/set-admin.js",
+        "startLine": 7,
+        "endLine": 113,
+        "tokens": 778,
+        "section": "configEnv",
+        "bm25Score": 13.1928,
+        "semanticScore": 0,
+        "rrfScore": 0.014925,
+        "reason": "section:configEnv"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/controllers/oauthcontroller.js:1",
+        "filePath": "server/src/controllers/oauthcontroller.js",
+        "startLine": 20,
+        "endLine": 43,
+        "tokens": 200,
+        "section": "configEnv",
+        "bm25Score": 11.9269,
+        "semanticScore": 0,
+        "rrfScore": 0.013889,
+        "reason": "section:configEnv"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/utils/redis.js:0",
+        "filePath": "server/src/utils/redis.js",
+        "startLine": 1,
+        "endLine": 26,
+        "tokens": 186,
+        "section": "configEnv",
+        "bm25Score": 9.358,
+        "semanticScore": 0,
+        "rrfScore": 0.013333,
+        "reason": "section:configEnv"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/routes/auth.routes.js:0",
+        "filePath": "server/src/routes/auth.routes.js",
+        "startLine": 1,
+        "endLine": 33,
+        "tokens": 276,
+        "section": "apiRoutes",
+        "bm25Score": 31.7702,
+        "semanticScore": 0,
+        "rrfScore": 0.016393,
+        "reason": "section:apiRoutes"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/routes/email.routes.js:0",
+        "filePath": "server/src/routes/email.routes.js",
+        "startLine": 1,
+        "endLine": 13,
+        "tokens": 112,
+        "section": "apiRoutes",
+        "bm25Score": 28.7686,
+        "semanticScore": 0,
+        "rrfScore": 0.016129,
+        "reason": "section:apiRoutes"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/routes/github.routes.js:0",
+        "filePath": "server/src/routes/github.routes.js",
+        "startLine": 1,
+        "endLine": 23,
+        "tokens": 213,
+        "section": "apiRoutes",
+        "bm25Score": 28.2086,
+        "semanticScore": 0,
+        "rrfScore": 0.015873,
+        "reason": "section:apiRoutes"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/routes/convex.routes.js:0",
+        "filePath": "server/src/routes/convex.routes.js",
+        "startLine": 1,
+        "endLine": 13,
+        "tokens": 66,
+        "section": "apiRoutes",
+        "bm25Score": 25.4025,
+        "semanticScore": 0,
+        "rrfScore": 0.015385,
+        "reason": "section:apiRoutes"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/controllers/__tests__/github.controller.test.js:0",
+        "filePath": "server/src/controllers/__tests__/github.controller.test.js",
+        "startLine": 1,
+        "endLine": 57,
+        "tokens": 431,
+        "section": "apiRoutes",
+        "bm25Score": 20.9132,
+        "semanticScore": 0,
+        "rrfScore": 0.015152,
+        "reason": "section:apiRoutes"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/utils/githubApiClient.js:0",
+        "filePath": "server/src/utils/githubApiClient.js",
+        "startLine": 1,
+        "endLine": 28,
+        "tokens": 197,
+        "section": "apiRoutes",
+        "bm25Score": 20.908,
+        "semanticScore": 0,
+        "rrfScore": 0.014925,
+        "reason": "section:apiRoutes"
+      },
+      {
+        "chunkId": "real-pushdoc:convex-server/convex/http.ts:0",
+        "filePath": "convex-server/convex/http.ts",
+        "startLine": 1,
+        "endLine": 21,
+        "tokens": 120,
+        "section": "apiRoutes",
+        "bm25Score": 13.7879,
+        "semanticScore": 0,
+        "rrfScore": 0.0125,
+        "reason": "section:apiRoutes"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/llm/prompts/full.generate.prompt.js:1",
+        "filePath": "server/src/llm/prompts/full.generate.prompt.js",
+        "startLine": 80,
+        "endLine": 279,
+        "tokens": 2356,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0.047131,
+        "reason": "global-rrf"
+      },
+      {
+        "chunkId": "real-pushdoc:docs/pushdoc-plan.md:2",
+        "filePath": "docs/pushdoc-plan.md",
+        "startLine": 301,
+        "endLine": 500,
+        "tokens": 1692,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0.044064,
+        "reason": "global-rrf"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/services/github.service.js:7",
+        "filePath": "server/src/services/github.service.js",
+        "startLine": 281,
+        "endLine": 333,
+        "tokens": 358,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0.014706,
+        "reason": "global-rrf"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/llm/readme.generate.js:0",
+        "filePath": "server/src/llm/readme.generate.js",
+        "startLine": 1,
+        "endLine": 7,
+        "tokens": 79,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0.013699,
+        "reason": "global-rrf"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/controllers/oauthcontroller.js:8",
+        "filePath": "server/src/controllers/oauthcontroller.js",
+        "startLine": 299,
+        "endLine": 302,
+        "tokens": 29,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "global-rrf"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/llm/providers/gemini.provider.js:2",
+        "filePath": "server/src/llm/providers/gemini.provider.js",
+        "startLine": 30,
+        "endLine": 34,
+        "tokens": 41,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "global-rrf"
+      },
+      {
+        "chunkId": "real-pushdoc:server/src/llm/readme.generate.js:2",
+        "filePath": "server/src/llm/readme.generate.js",
+        "startLine": 63,
+        "endLine": 66,
+        "tokens": 22,
+        "section": null,
+        "bm25Score": 0,
+        "semanticScore": 0,
+        "rrfScore": 0,
+        "reason": "global-rrf"
+      }
+    ],
+    "anchors": {
+      "expectedManifests": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependabot-auto-merge.yml",
+        "client/package.json",
+        "convex-server/package.json",
+        "docker-compose.devlopment-setup.yml",
+        "package.json",
+        "pnpm-workspace.yaml",
+        "server/Dockerfile",
+        "server/docker-compose.api-server.yml",
+        "server/docker-compose.local.yml",
+        "server/package.json"
+      ],
+      "expectedEntryPoints": [
+        "client/src/App.jsx",
+        "client/src/main.jsx",
+        "convex-server/convex/_generated/server.js",
+        "server/src/index.js",
+        "server/src/scripts/set-admin.js"
+      ],
+      "centralByInDegree": [
+        {
+          "filePath": "server/src/utils/logger.js",
+          "inDegree": 19
+        },
+        {
+          "filePath": "client/src/context/auth-context.js",
+          "inDegree": 9
+        },
+        {
+          "filePath": "client/src/lib/api.js",
+          "inDegree": 8
+        },
+        {
+          "filePath": "server/src/schema/user.schema.js",
+          "inDegree": 8
+        },
+        {
+          "filePath": "server/src/services/convex.service.js",
+          "inDegree": 8
+        },
+        {
+          "filePath": "server/src/schema/userLog.schema.js",
+          "inDegree": 6
+        }
+      ],
+      "includedAnchors": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependabot-auto-merge.yml",
+        "client/package.json",
+        "convex-server/package.json",
+        "docker-compose.devlopment-setup.yml",
+        "package.json",
+        "pnpm-workspace.yaml",
+        "server/Dockerfile",
+        "server/docker-compose.api-server.yml",
+        "server/docker-compose.local.yml",
+        "server/package.json",
+        "client/src/App.jsx",
+        "client/src/main.jsx",
+        "convex-server/convex/_generated/server.js",
+        "server/src/index.js",
+        "server/src/scripts/set-admin.js",
+        "server/src/utils/logger.js",
+        "client/src/context/auth-context.js",
+        "client/src/lib/api.js",
+        "server/src/services/convex.service.js"
+      ],
+      "missingAnchors": [
+        "server/src/schema/user.schema.js",
+        "server/src/schema/userLog.schema.js"
+      ]
+    },
+    "tokensUsed": 19993
+  },
+  "gatesPassed": true,
+  "failedGates": [],
+  "sampledClaims": [
+    {
+      "index": 0,
+      "text": "PushDoc software repository."
+    },
+    {
+      "index": 1,
+      "text": "PushDoc provides functionality implemented across 243 repository files."
+    },
+    {
+      "index": 2,
+      "text": "Implements core logic in .agents/skills/12-principles-of-animation/SKILL.md (`.agents/skills/12-principles-of-animation/SKILL.md:1`)"
+    },
+    {
+      "index": 3,
+      "text": "Tech Stack row — Layer: Backend, Technologies: Node.js"
+    },
+    {
+      "index": 4,
+      "text": "Tech Stack row — Layer: Language, Technologies: JavaScript"
+    },
+    {
+      "index": 5,
+      "text": "Installation command: `npm run dev`"
+    },
+    {
+      "index": 6,
+      "text": "`npm run dev` — documented at `package.json:1`"
+    },
+    {
+      "index": 7,
+      "text": "`npm run prepare` — documented at `package.json:1`"
+    },
+    {
+      "index": 8,
+      "text": "`npm run install:all` — documented at `package.json:1`"
+    },
+    {
+      "index": 9,
+      "text": "See the `LICENSE` file for license details."
+    }
+  ],
+  "judgeHallucinationRate": 0,
+  "flaggedClaims": [],
+  "generatedReadme": "<div align=\"center\">\n\n<img src=\"https://capsule-render.vercel.app/api?type=waving&color=0:339933,100:F7DF1E&height=140&section=header\" alt=\"Decorative gradient banner\" width=\"100%\" />\n\n# PushDoc\n\nPushDoc software repository.\n\n![Last Commit](https://img.shields.io/github/last-commit/SudeepKagi/PushDoc?style=flat-square) ![Top Language](https://img.shields.io/github/languages/top/SudeepKagi/PushDoc?style=flat-square) ![License](https://img.shields.io/github/license/SudeepKagi/PushDoc?style=flat-square) ![Build](https://img.shields.io/github/actions/workflow/status/SudeepKagi/PushDoc/ci.yml?style=flat-square)\n\n</div>\n\n## Table of Contents\n\n- [Overview](#overview)\n- [Features](#features)\n- [Tech Stack](#tech-stack)\n- [Installation](#installation)\n- [Usage](#usage)\n- [Project Structure](#project-structure)\n- [License](#license)\n\n## Overview\n\nPushDoc provides functionality implemented across 243 repository files.\n\n## Features\n\n- Implements core logic in .agents/skills/12-principles-of-animation/SKILL.md (`.agents/skills/12-principles-of-animation/SKILL.md:1`)\n\n## Tech Stack\n\n| Layer | Technologies |\n| --- | --- |\n| Backend | ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) |\n| Language | ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |\n\n## Installation\n\n```bash\ngit clone https://github.com/SudeepKagi/PushDoc.git\ncd PushDoc\nnpm run dev\n```\n\n## Usage\n\n- `npm run dev` — documented at `package.json:1`\n- `npm run prepare` — documented at `package.json:1`\n- `npm run install:all` — documented at `package.json:1`\n\n## Project Structure\n\n<details>\n<summary>Directory layout (depth 2)</summary>\n\n```\n├── .agents/skills/12-principles-of-animation/SKILL.md\n├── .agents/skills/apple-design/SKILL.md\n├── .agents/skills/better-ui/SKILL.md\n├── .agents/skills/better-ui/agents/openai.yaml\n├── .agents/skills/better-ui/animations.md\n├── .agents/skills/better-ui/enter-exit.md\n├── .agents/skills/better-ui/icon-transitions.md\n├── .agents/skills/better-ui/icons.md\n├── .agents/skills/better-ui/performance.md\n├── .agents/skills/better-ui/surfaces.md\n├── .agents/skills/emil-design-eng/SKILL.md\n├── .agents/skills/product-social-images/SKILL.md\n├── .agents/skills/the-nuclear-code-review/SKILL.md\n├── .cursor/settings.json\n├── .github/dependabot.yml\n├── .github/workflows/ci.yml\n├── .github/workflows/dependabot-auto-merge.yml\n├── .lintstagedrc.js\n├── LICENSE\n├── client/components.json\n├── client/eslint.config.js\n├── client/jsconfig.json\n├── client/package.json\n├── client/posthog-setup-report.md\n├── client/src/App.jsx\n├── client/src/components/admin/AdminAnalyticsSection.jsx\n├── client/src/components/admin/AdminBroadcastSection.jsx\n├── client/src/components/admin/AdminHero.jsx\n├── client/src/components/admin/AdminUsersSection.jsx\n├── client/src/components/admin/ConfirmBroadcastModal.jsx\n├── client/src/components/admin/CountUpNumber.jsx\n├── client/src/components/admin/EmailComposerModal.jsx\n├── client/src/components/admin/adminUtils.js\n├── client/src/components/animate-ui/icons/activity.jsx\n├── client/src/components/animate-ui/icons/clipboard-check.jsx\n├── client/src/components/animate-ui/icons/disc-3.jsx\n├── client/src/components/animate-ui/icons/hammer.jsx\n├── client/src/components/animate-ui/icons/icon-context.js\n├── client/src/components/animate-ui/icons/icon.jsx\n├── client/src/components/animate-ui/icons/key.jsx\n```\n\n</details>\n\n## License\n\nSee the `LICENSE` file for license details.\n\n<img src=\"https://capsule-render.vercel.app/api?type=waving&color=0:339933,100:F7DF1E&height=100&section=footer\" alt=\"\" width=\"100%\" />\n"
+}

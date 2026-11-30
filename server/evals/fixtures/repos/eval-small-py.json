@@ -1,0 +1,48 @@
+{
+  "fact-sheet": {
+    "projectType": "cli",
+    "stack": [{ "name": "Python", "role": "Language", "evidence": "cli.py:1" }],
+    "entryPoints": [
+      {
+        "command": "python cli.py --csv",
+        "scriptKey": null,
+        "evidence": "cli.py:4"
+      }
+    ],
+    "envVars": [
+      {
+        "name": "METRICS_URL",
+        "defaultValue": "http://localhost:8080",
+        "description": "Metrics endpoint URL",
+        "evidence": "cli.py:3"
+      }
+    ],
+    "apiRoutes": [],
+    "features": [
+      {
+        "description": "Parses CLI arguments including --csv flag",
+        "evidence": "cli.py:6"
+      }
+    ],
+    "mermaidNodes": [],
+    "mermaidEdges": [],
+    "hasLicense": false,
+    "licenseType": null,
+    "hasTests": false,
+    "testRunner": null,
+    "hasCI": false,
+    "ciWorkflowFile": null
+  },
+  "prose-slots": {
+    "tagline": "Python CLI utility for fetching metrics with optional CSV export.",
+    "overview": "Fetches metrics from METRICS_URL and supports CSV export via command-line flags.",
+    "features": [
+      { "index": 0, "text": "Exports metrics using the --csv CLI option" }
+    ],
+    "howItWorks": ""
+  },
+  "eval-judge": {
+    "judgments": [{ "index": 0, "grounded": true, "reason": "Matches cli.py" }]
+  },
+  "eval-legacy": "# small-py-script\n\n## Configuration\n\n| Variable | Default | Description |\n| --- | --- | --- |\n| `FAKE_PY_TOKEN` | — | Ungrounded token |\n\nInspect `scripts/unknown.py`."
+}

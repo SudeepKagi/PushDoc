@@ -1,0 +1,158 @@
+{
+  "repoName": "polka",
+  "arm": "rag",
+  "generatedAt": "2026-11-30T03:43:23.523Z",
+  "projectType": "library",
+  "features": [
+    {
+      "index": 0,
+      "description": "Routes HTTP requests using a router superclass.",
+      "evidence": "packages/polka/index.js:26"
+    },
+    {
+      "index": 1,
+      "description": "Mounts middleware globally or on path prefixes.",
+      "evidence": "packages/polka/index.js:45"
+    },
+    {
+      "index": 2,
+      "description": "Supports mounting Polka applications as sub-apps.",
+      "evidence": "packages/polka/index.js:53"
+    },
+    {
+      "index": 3,
+      "description": "Creates or accepts an HTTP server and listens.",
+      "evidence": "packages/polka/index.js:65"
+    },
+    {
+      "index": 4,
+      "description": "Parses request query strings into req.query.",
+      "evidence": "packages/polka/index.js:89"
+    },
+    {
+      "index": 5,
+      "description": "Provides configurable error and unmatched-route handlers.",
+      "evidence": "packages/polka/index.js:35"
+    }
+  ],
+  "entryPoints": [
+    {
+      "command": "tape tests/*.js | tap-spec",
+      "scriptKey": "test",
+      "evidence": "package.json:11"
+    },
+    {
+      "command": "lerna bootstrap",
+      "scriptKey": "pretest",
+      "evidence": "package.json:9"
+    },
+    {
+      "command": "cp readme.md packages/polka/.",
+      "scriptKey": "prepublish",
+      "evidence": "package.json:10"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Node.js",
+      "role": "HTTP server runtime",
+      "evidence": "packages/polka/index.js:1"
+    },
+    {
+      "name": "Polka",
+      "role": "Composable micro web server",
+      "evidence": "packages/polka/package.json:4"
+    },
+    {
+      "name": "trouter",
+      "role": "Routing dependency",
+      "evidence": "packages/polka/index.js:2"
+    },
+    {
+      "name": "@polka/url",
+      "role": "Request URL parser",
+      "evidence": "packages/polka/index.js:4"
+    },
+    {
+      "name": "Tape",
+      "role": "Test framework",
+      "evidence": "package.json:16"
+    }
+  ],
+  "envVars": [
+    {
+      "name": "PORT",
+      "defaultValue": "3000",
+      "description": "Server listening port in examples",
+      "evidence": "examples/async-json/index.js:5"
+    },
+    {
+      "name": "NODE_ENV",
+      "defaultValue": null,
+      "description": "Selects production or development mode",
+      "evidence": "examples/with-nextjs/index.js:4"
+    },
+    {
+      "name": "RAZZLE_ASSETS_MANIFEST",
+      "defaultValue": null,
+      "description": "Path to the Razzle assets manifest",
+      "evidence": "examples/with-afterjs/src/server.js:6"
+    },
+    {
+      "name": "RAZZLE_PUBLIC_DIR",
+      "defaultValue": null,
+      "description": "Directory for serving Razzle public assets",
+      "evidence": "examples/with-afterjs/src/server.js:7"
+    }
+  ],
+  "apiRoutes": [
+    {
+      "method": "GET",
+      "path": "/:type?",
+      "description": "Fetches JSON data by type",
+      "evidence": "examples/async-json/index.js:13"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "description": "Replies to root requests",
+      "evidence": "examples/sub-app/index.js:12"
+    },
+    {
+      "method": "GET",
+      "path": "/about",
+      "description": "Replies to about requests",
+      "evidence": "examples/sub-app/index.js:13"
+    },
+    {
+      "method": "POST",
+      "path": "/graphql",
+      "description": "Serves GraphQL queries",
+      "evidence": "examples/with-apollo/index.js:38"
+    },
+    {
+      "method": "GET",
+      "path": "/graphiql",
+      "description": "Serves GraphiQL",
+      "evidence": "examples/with-apollo/index.js:41"
+    },
+    {
+      "method": "POST",
+      "path": "/",
+      "description": "Echoes parsed JSON request data",
+      "evidence": "examples/with-body-parser/index.js:7"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "description": "Returns health status",
+      "evidence": "examples/with-serve-static/index.js:10"
+    },
+    {
+      "method": "GET",
+      "path": "/subscribe",
+      "description": "Streams server-sent events",
+      "evidence": "examples/with-server-sent-events/index.js:10"
+    }
+  ]
+}

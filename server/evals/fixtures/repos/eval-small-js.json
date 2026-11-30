@@ -1,0 +1,58 @@
+{
+  "fact-sheet": {
+    "projectType": "library",
+    "stack": [
+      {
+        "name": "JavaScript",
+        "role": "Language",
+        "evidence": "src/retry.js:1"
+      },
+      { "name": "Vitest", "role": "Testing", "evidence": "package.json:5" }
+    ],
+    "entryPoints": [
+      {
+        "command": "npm run test",
+        "scriptKey": "test",
+        "evidence": "package.json:5"
+      },
+      {
+        "command": "npm run lint",
+        "scriptKey": "lint",
+        "evidence": "package.json:5"
+      }
+    ],
+    "envVars": [],
+    "apiRoutes": [],
+    "features": [
+      {
+        "description": "Retries async functions with linear backoff",
+        "evidence": "src/retry.js:1"
+      }
+    ],
+    "mermaidNodes": [],
+    "mermaidEdges": [],
+    "hasLicense": true,
+    "licenseType": "MIT",
+    "hasTests": true,
+    "testRunner": "vitest",
+    "hasCI": false,
+    "ciWorkflowFile": null
+  },
+  "prose-slots": {
+    "tagline": "Lightweight async retry utility with configurable backoff.",
+    "overview": "Provides a zero-dependency retry wrapper for asynchronous JavaScript functions.",
+    "features": [
+      {
+        "index": 0,
+        "text": "Retries async operations with configurable attempts and delay"
+      }
+    ],
+    "howItWorks": ""
+  },
+  "eval-judge": {
+    "judgments": [
+      { "index": 0, "grounded": true, "reason": "Matches src/retry.js" }
+    ]
+  },
+  "eval-legacy": "# small-js-util\n\nA tool for retrying requests.\n\n## Installation\n\nRun `npm run build` and check `src/legacy-missing.js`."
+}

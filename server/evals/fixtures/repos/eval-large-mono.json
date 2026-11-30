@@ -1,0 +1,109 @@
+{
+  "fact-sheet": {
+    "projectType": "api",
+    "stack": [
+      {
+        "name": "Express",
+        "role": "Backend",
+        "evidence": "apps/api/src/index.js:1"
+      },
+      {
+        "name": "Redis",
+        "role": "Database",
+        "evidence": "apps/worker/src/queue.js:1"
+      }
+    ],
+    "entryPoints": [
+      {
+        "command": "pnpm dev",
+        "scriptKey": "dev",
+        "evidence": "package.json:3"
+      },
+      {
+        "command": "pnpm build",
+        "scriptKey": "build",
+        "evidence": "package.json:3"
+      },
+      {
+        "command": "pnpm test",
+        "scriptKey": "test",
+        "evidence": "package.json:3"
+      }
+    ],
+    "envVars": [
+      {
+        "name": "API_PORT",
+        "defaultValue": "3000",
+        "description": "API HTTP port",
+        "evidence": ".env.example:1"
+      },
+      {
+        "name": "QDRANT_URL",
+        "defaultValue": "http://localhost:6333",
+        "description": "Qdrant endpoint",
+        "evidence": ".env.example:2"
+      }
+    ],
+    "apiRoutes": [
+      {
+        "method": "POST",
+        "path": "/repos/:id/index",
+        "description": "Queue repository vector indexing",
+        "evidence": "apps/api/src/index.js:4"
+      }
+    ],
+    "features": [
+      {
+        "description": "Enqueues Qdrant indexing jobs from Express route",
+        "evidence": "apps/api/src/index.js:4"
+      },
+      {
+        "description": "Connects worker to Qdrant collections",
+        "evidence": "apps/worker/src/indexer.js:2"
+      }
+    ],
+    "mermaidNodes": [
+      {
+        "id": "api",
+        "label": "API Server",
+        "filePath": "apps/api/src/index.js"
+      },
+      {
+        "id": "worker",
+        "label": "Index Worker",
+        "filePath": "apps/worker/src/queue.js"
+      }
+    ],
+    "mermaidEdges": [],
+    "hasLicense": false,
+    "licenseType": null,
+    "hasTests": true,
+    "testRunner": "pnpm",
+    "hasCI": true,
+    "ciWorkflowFile": ".github/workflows/ci.yml"
+  },
+  "prose-slots": {
+    "tagline": "Monorepo indexing API and BullMQ worker backed by Qdrant.",
+    "overview": "Splits HTTP ingestion endpoints and background Qdrant vector indexing across monorepo apps.",
+    "features": [
+      { "index": 0, "text": "Accepts indexing requests at /repos/:id/index" },
+      { "index": 1, "text": "Indexes repository vectors into Qdrant" }
+    ],
+    "howItWorks": "API requests enqueue jobs onto BullMQ for asynchronous Qdrant indexing."
+  },
+  "eval-judge": {
+    "judgments": [
+      {
+        "index": 0,
+        "grounded": true,
+        "reason": "Matches apps/api/src/index.js"
+      },
+      {
+        "index": 1,
+        "grounded": true,
+        "reason": "Matches apps/worker/src/indexer.js"
+      }
+    ]
+  },
+  "eval-legacy": "# large-monorepo\n\n## Features\n\n- Uses Pinecone and Kafka\n\nRun `pnpm deploy:prod` and see `apps/billing/stripe.js`."
+}

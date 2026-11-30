@@ -3,6 +3,10 @@ import { decrypt } from "./oauthcontroller.js";
 import ActiveRepo from "../schema/activeRepo.js";
 import crypto from "node:crypto";
 import { cleanUpQueue, readmeQueue } from "../utils/git.worker.js";
+import { enqueueFullIngest } from "../jobs/ingest.queue.js";
+import { qdrantService } from "../rag/qdrant.client.js";
+import { clearRepoGraphData } from "../rag/symbol.graph.js";
+import RepoChunk from "../schema/repoChunk.schema.js";
 import UserLogModel from "../schema/userLog.schema.js";
 import {
   GITHUB_API_BASE,
@@ -96,6 +100,14 @@ export const addRepoActivity = async (req, res) => {
     if (!user || !user.githubAccessToken) {
       return res.status(404).json({ message: "GitHub access token not found" });
     }
+    if (process.env.OWN_REPOS_ONLY === "true" && user.githubUsername) {
+      if (repoOwner.toLowerCase() !== user.githubUsername.toLowerCase()) {
+        return res.status(403).json({
+          message: "Only repositories owned by your account can be activated",
+        });
+      }
+    }
+
     const existedRepo = await ActiveRepo.findOne({
       userId,
       repoId,
@@ -210,15 +222,23 @@ export const addRepoActivity = async (req, res) => {
         );
         const headSha = refRes.data.object.sha;
 
-        await readmeQueue.add("generate-readme", {
-          userId,
-          repoId,
-          repoName,
-          repoFullName,
-          repoOwner,
-          defaultBranch,
-          commitSha: headSha,
-        });
+        await readmeQueue.add(
+          "generate-readme",
+          {
+            userId,
+            repoId,
+            repoName,
+            repoFullName,
+            repoOwner,
+            defaultBranch,
+            commitSha: headSha,
+          },
+          {
+            jobId: `${repoId}:${headSha}`,
+            attempts: 2,
+            backoff: { type: "exponential", delay: 15000 },
+          },
+        );
 
         activeRepo.lastProcessedSha = headSha;
         await activeRepo.save();
@@ -228,6 +248,23 @@ export const addRepoActivity = async (req, res) => {
           detail: err.message,
         });
       }
+    }
+
+    if (process.env.RAG_ENABLED !== "false") {
+      enqueueFullIngest({
+        userId,
+        repoId,
+        repoName,
+        repoFullName,
+        repoOwner,
+        defaultBranch,
+        reason: existedRepo ? "reactivate" : "initial",
+      }).catch((err) => {
+        queueLog.warn("Failed to queue repo ingest (non-fatal)", {
+          repo: repoFullName,
+          detail: err.message,
+        });
+      });
     }
 
     await redis.del("admin_analytics");
@@ -280,11 +317,24 @@ export const deactivateRepoActivity = async (req, res) => {
 
     const response = await ActiveRepo.updateOne(
       { _id: activeRepo._id },
-      { active: false },
+      {
+        active: false,
+        ingestStatus: "pending",
+        ingestSha: null,
+        contextRichnessScore: 0,
+      },
     );
     if (response.matchedCount === 0) {
       return res.status(404).json({ message: "Active repository not found" });
     }
+
+    await Promise.allSettled([
+      qdrantService.deleteCollection(repoId),
+      RepoChunk.deleteMany({ repoId: String(repoId) }),
+      clearRepoGraphData(repoId),
+      redis.del(`bm25:idx:${repoId}`),
+    ]);
+
     await redis.del("admin_analytics");
 
     res
@@ -297,11 +347,73 @@ export const deactivateRepoActivity = async (req, res) => {
   }
 };
 
+const BOT_COMMIT_PATTERNS = [
+  /\[skip ci\]/i,
+  /auto-update readme/i,
+  /pushdoc\/readme/i,
+  /chore:\s*(?:auto-update|cleanup)\s+readme/i,
+];
+
+const ZERO_SHA = "0000000000000000000000000000000000000000";
+const DELIVERY_DEDUPE_TTL_SECONDS = 24 * 60 * 60;
+const REPO_COOLDOWN_SECONDS = 10 * 60;
+
+function isBotPush(payload) {
+  const commitMessage = payload.head_commit?.message || "";
+  if (BOT_COMMIT_PATTERNS.some((pattern) => pattern.test(commitMessage))) {
+    return true;
+  }
+  if (payload.sender?.type === "Bot") return true;
+  const actorNames = [
+    payload.pusher?.name,
+    payload.head_commit?.author?.username,
+    payload.head_commit?.author?.name,
+    payload.head_commit?.committer?.username,
+  ].filter(Boolean);
+  return actorNames.some(
+    (name) => name.endsWith("[bot]") || name.toLowerCase() === "pushdoc",
+  );
+}
+
+function isReadmeOnlyPush(payload) {
+  const commits =
+    Array.isArray(payload.commits) && payload.commits.length > 0
+      ? payload.commits
+      : payload.head_commit
+        ? [payload.head_commit]
+        : [];
+  const files = commits.flatMap((c) => [
+    ...(c.added || []),
+    ...(c.modified || []),
+    ...(c.removed || []),
+  ]);
+  if (files.length === 0) return false;
+  const readmeName = (
+    process.env.README_FILE_NAME || "README.md"
+  ).toLowerCase();
+  return files.every((file) => file.toLowerCase() === readmeName);
+}
+
 export const githubWebhookHandler = async (req, res) => {
   try {
     const isValid = verifyGithubSignature(req);
     if (!isValid) {
       return res.status(401).send("Invalid signature");
+    }
+
+    const deliveryId = req.headers["x-github-delivery"];
+    if (deliveryId && typeof redis.set === "function") {
+      const accepted = await redis.set(
+        `webhook:delivery:${deliveryId}`,
+        "1",
+        "EX",
+        DELIVERY_DEDUPE_TTL_SECONDS,
+        "NX",
+      );
+      if (!accepted) {
+        githubLog.info("Push ignored — duplicate delivery", { deliveryId });
+        return res.status(200).send("Duplicate delivery ignored");
+      }
     }
 
     const event = req.headers["x-github-event"];
@@ -312,9 +424,12 @@ export const githubWebhookHandler = async (req, res) => {
     const payload = JSON.parse(req.body.toString("utf8"));
     const repoId = payload.repository.id;
     const commitSha = payload.after;
-    const commitMessage = payload.head_commit?.message || "";
     const ref = payload.ref; // e.g., "refs/heads/main"
     const branchName = ref.replace("refs/heads/", "");
+
+    if (payload.deleted === true || commitSha === ZERO_SHA) {
+      return res.status(200).send("Branch deletion ignored");
+    }
 
     const activeRepo = await ActiveRepo.findOne({
       repoId,
@@ -335,10 +450,7 @@ export const githubWebhookHandler = async (req, res) => {
       return res.status(200).send("Non-default branch ignored");
     }
 
-    if (
-      commitMessage.includes("[skip ci]") ||
-      commitMessage.includes("auto-update README")
-    ) {
+    if (isBotPush(payload)) {
       githubLog.info("Push ignored — bot commit", {
         repo: activeRepo.repoFullName,
         commit: commitSha,
@@ -346,8 +458,76 @@ export const githubWebhookHandler = async (req, res) => {
       return res.status(200).send("Bot commit ignored");
     }
 
+    if (isReadmeOnlyPush(payload)) {
+      githubLog.info("Push ignored — README-only commit", {
+        repo: activeRepo.repoFullName,
+        commit: commitSha,
+      });
+      return res.status(200).send("README-only push ignored");
+    }
+
     if (activeRepo.lastProcessedSha === commitSha) {
       return res.status(200).send("Already processed");
+    }
+
+    const jobPayload = {
+      userId: activeRepo.userId,
+      repoId: activeRepo.repoId,
+      repoName: activeRepo.repoName,
+      repoFullName: activeRepo.repoFullName,
+      repoOwner: activeRepo.repoOwner,
+      defaultBranch: activeRepo.defaultBranch,
+      commitSha,
+    };
+
+    const jobRetryOpts = {
+      attempts: 2,
+      backoff: { type: "exponential", delay: 15000 },
+    };
+
+    const cooldownKey = `cooldown:repo:${activeRepo.repoId}`;
+    const latestKey = `cooldown:latest:${activeRepo.repoId}`;
+    const windowId = String(Date.now());
+    const acquiredCooldown =
+      typeof redis.set === "function"
+        ? await redis.set(
+            cooldownKey,
+            windowId,
+            "EX",
+            REPO_COOLDOWN_SECONDS,
+            "NX",
+          )
+        : "OK";
+
+    if (!acquiredCooldown) {
+      const activeWindow =
+        (typeof redis.get === "function"
+          ? await redis.get(cooldownKey)
+          : null) || windowId;
+      await redis.set(latestKey, commitSha, "EX", REPO_COOLDOWN_SECONDS + 300);
+      const ttlSec =
+        typeof redis.ttl === "function" ? await redis.ttl(cooldownKey) : 60;
+      const delayMs = Math.max((ttlSec > 0 ? ttlSec : 60) * 1000, 1000);
+
+      await readmeQueue.add(
+        "generate-readme",
+        { ...jobPayload, isCooldownFlush: true },
+        {
+          ...jobRetryOpts,
+          jobId: `cooldown:${activeRepo.repoId}:${activeWindow}`,
+          delay: delayMs,
+        },
+      );
+
+      activeRepo.lastProcessedSha = commitSha;
+      await activeRepo.save();
+
+      githubLog.info("Push deferred — repo cooldown active (latest SHA wins)", {
+        repo: activeRepo.repoFullName,
+        commit: commitSha,
+        delayMs,
+      });
+      return res.status(200).send("Cooldown active — latest commit queued");
     }
 
     githubLog.info("Push event accepted", {
@@ -355,14 +535,9 @@ export const githubWebhookHandler = async (req, res) => {
       commit: commitSha,
     });
 
-    readmeQueue.add("generate-readme", {
-      userId: activeRepo.userId,
-      repoId: activeRepo.repoId,
-      repoName: activeRepo.repoName,
-      repoFullName: activeRepo.repoFullName,
-      repoOwner: activeRepo.repoOwner,
-      defaultBranch: activeRepo.defaultBranch,
-      commitSha: commitSha,
+    await readmeQueue.add("generate-readme", jobPayload, {
+      ...jobRetryOpts,
+      jobId: `${activeRepo.repoId}:${commitSha}`,
     });
 
     activeRepo.lastProcessedSha = commitSha;
@@ -704,5 +879,48 @@ export const cleanUpReadme = async (req, res) => {
     return res
       .status(500)
       .json({ message: "Error cleaning up readme", logId: sharedLogId });
+  }
+};
+
+export const reindexRepo = async (req, res) => {
+  try {
+    const repoId = Number(req.params.repoId ?? req.body?.repoId);
+    const userId = req.userId;
+
+    if (!Number.isFinite(repoId)) {
+      return res.status(400).json({ message: "Valid repoId is required" });
+    }
+
+    const activeRepo = await ActiveRepo.findOne({
+      userId,
+      repoId,
+      active: true,
+    });
+    if (!activeRepo) {
+      return res.status(404).json({ message: "Active repository not found" });
+    }
+
+    await enqueueFullIngest({
+      userId,
+      repoId: activeRepo.repoId,
+      repoName: activeRepo.repoName,
+      repoFullName: activeRepo.repoFullName,
+      repoOwner: activeRepo.repoOwner,
+      defaultBranch: activeRepo.defaultBranch,
+      reason: "manual",
+    });
+
+    return res.status(202).json({
+      message: "Repository reindex queued",
+      repoId: activeRepo.repoId,
+    });
+  } catch (error) {
+    serverLog.error("Reindex request failed", {
+      userId: req.userId,
+      detail: error.message,
+    });
+    return res
+      .status(500)
+      .json({ message: "Error queueing repository reindex" });
   }
 };

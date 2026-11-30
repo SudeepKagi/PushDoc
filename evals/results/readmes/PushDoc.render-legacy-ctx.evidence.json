@@ -1,0 +1,184 @@
+{
+  "repoName": "PushDoc",
+  "arm": "rag",
+  "generatedAt": "2026-11-30T03:57:35.841Z",
+  "projectType": "web-app",
+  "features": [
+    {
+      "index": 0,
+      "description": "Provides routed landing, login, dashboard, profile, logs, and admin pages.",
+      "evidence": "client/src/App.jsx:26"
+    },
+    {
+      "index": 1,
+      "description": "Verifies access tokens and maintains client authentication state.",
+      "evidence": "client/src/context/AuthContext.jsx:16"
+    },
+    {
+      "index": 2,
+      "description": "Fetches and updates onboarding progress, including checklist polling.",
+      "evidence": "client/src/context/OnboardingContext.jsx:31"
+    },
+    {
+      "index": 3,
+      "description": "Stores and retrieves log messages through Convex functions.",
+      "evidence": "convex-server/convex/logs.ts:4"
+    },
+    {
+      "index": 4,
+      "description": "Starts scheduled jobs after connecting to the database.",
+      "evidence": "server/src/index.js:91"
+    }
+  ],
+  "entryPoints": [
+    {
+      "command": "pnpm --filter client dev",
+      "scriptKey": "dev:client",
+      "evidence": "package.json:11"
+    },
+    {
+      "command": "pnpm --filter server dev",
+      "scriptKey": "dev:server",
+      "evidence": "package.json:12"
+    },
+    {
+      "command": "pnpm --filter convex-server exec convex dev",
+      "scriptKey": "dev:convex",
+      "evidence": "package.json:13"
+    },
+    {
+      "command": "vite",
+      "scriptKey": "dev",
+      "evidence": "client/package.json:7"
+    },
+    {
+      "command": "node src/index.js",
+      "scriptKey": "start",
+      "evidence": "server/package.json:10"
+    },
+    {
+      "command": "vitest run",
+      "scriptKey": "test",
+      "evidence": "server/package.json:12"
+    }
+  ],
+  "stack": [
+    {
+      "name": "React",
+      "role": "Client UI",
+      "evidence": "client/package.json:26"
+    },
+    {
+      "name": "Vite",
+      "role": "Client development and build",
+      "evidence": "client/package.json:7"
+    },
+    {
+      "name": "Express",
+      "role": "HTTP server",
+      "evidence": "server/package.json:30"
+    },
+    {
+      "name": "Convex",
+      "role": "Backend functions and client integration",
+      "evidence": "convex-server/package.json:15"
+    },
+    {
+      "name": "MongoDB via Mongoose",
+      "role": "Server data access",
+      "evidence": "server/package.json:33"
+    },
+    {
+      "name": "PostHog",
+      "role": "Client analytics",
+      "evidence": "client/package.json:25"
+    },
+    {
+      "name": "Vitest",
+      "role": "Server test runner",
+      "evidence": "server/package.json:12"
+    }
+  ],
+  "envVars": [
+    {
+      "name": "PORT",
+      "defaultValue": "3000",
+      "description": "Server listen port",
+      "evidence": "server/src/index.js:15"
+    },
+    {
+      "name": "FRONTEND_URL",
+      "defaultValue": null,
+      "description": "Additional allowed browser origin",
+      "evidence": "server/src/index.js:22"
+    },
+    {
+      "name": "NODE_ENV",
+      "defaultValue": "development",
+      "description": "Runtime environment logged at startup",
+      "evidence": "server/src/index.js:110"
+    },
+    {
+      "name": "VITE_CONVEX_URL",
+      "defaultValue": null,
+      "description": "Convex deployment URL",
+      "evidence": "client/src/main.jsx:12"
+    },
+    {
+      "name": "VITE_PUBLIC_POSTHOG_PROJECT_TOKEN",
+      "defaultValue": null,
+      "description": "PostHog project token",
+      "evidence": "client/src/main.jsx:14"
+    },
+    {
+      "name": "VITE_PUBLIC_POSTHOG_HOST",
+      "defaultValue": "https://us.i.posthog.com",
+      "description": "PostHog API host",
+      "evidence": "client/src/main.jsx:48"
+    },
+    {
+      "name": "GITHUB_TOKEN_SECRET",
+      "defaultValue": null,
+      "description": "Vitest environment value",
+      "evidence": "server/vitest.config.js:9"
+    },
+    {
+      "name": "JWT_SECRET",
+      "defaultValue": null,
+      "description": "Vitest environment value",
+      "evidence": "server/vitest.config.js:10"
+    },
+    {
+      "name": "GITHUB_WEBHOOK_SECRET",
+      "defaultValue": null,
+      "description": "Vitest environment value",
+      "evidence": "server/vitest.config.js:11"
+    }
+  ],
+  "apiRoutes": [
+    {
+      "method": "GET",
+      "path": "/",
+      "description": "Returns server availability text",
+      "evidence": "server/src/index.js:56"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "description": "Returns server health and uptime",
+      "evidence": "server/src/index.js:60"
+    },
+    {
+      "method": "GET",
+      "path": "/cleanup",
+      "description": "Enqueues a stale log sweep",
+      "evidence": "server/src/index.js:69"
+    },
+    {
+      "method": "GET",
+      "path": "/api/test",
+      "description": "Returns a Convex test response",
+      "evidence": "convex-server/convex/http.ts:6"
+    }
+  ]
+}

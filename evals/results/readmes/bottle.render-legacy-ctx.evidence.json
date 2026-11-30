@@ -1,0 +1,58 @@
+{
+  "repoName": "bottle",
+  "arm": "rag",
+  "generatedAt": "2026-11-30T03:51:02.781Z",
+  "projectType": "library",
+  "features": [],
+  "entryPoints": [
+    {
+      "command": "bottle",
+      "scriptKey": "bottle",
+      "evidence": "pyproject.toml:53-54"
+    },
+    {
+      "command": "$(VENV)/bin/pytest",
+      "scriptKey": "test",
+      "evidence": "Makefile:4-6"
+    },
+    {
+      "command": "$(VENV)/bin/pytest -q --cov=bottle --cov-report=term --cov-report=html:build/htmlcov",
+      "scriptKey": "coverage",
+      "evidence": "Makefile:8-10"
+    },
+    {
+      "command": "$(VENV)/bin/python -m build",
+      "scriptKey": "build",
+      "evidence": "Makefile:12-14"
+    },
+    {
+      "command": "$(VENV)/bin/sphinx-build -b html docs build/docs/html/;",
+      "scriptKey": "docs",
+      "evidence": "Makefile:16-18"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Python",
+      "role": "Implementation language",
+      "evidence": "pyproject.toml:8"
+    },
+    {
+      "name": "WSGI",
+      "role": "Web application framework interface",
+      "evidence": "pyproject.toml:10"
+    },
+    {
+      "name": "Flit",
+      "role": "Build backend",
+      "evidence": "pyproject.toml:2-3"
+    },
+    {
+      "name": "pytest",
+      "role": "Test runner",
+      "evidence": "pyproject.toml:34-36"
+    }
+  ],
+  "envVars": [],
+  "apiRoutes": []
+}

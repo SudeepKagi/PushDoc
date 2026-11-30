@@ -1,47 +1,4 @@
-// Shared building blocks. Kept inline so every prompt file is self-contained.
-
-const TECH_BADGES = `
-| Technology | Label | Color | logo | logoColor |
-| --- | --- | --- | --- | --- |
-| JavaScript | JavaScript | F7DF1E | javascript | black |
-| TypeScript | TypeScript | 3178C6 | typescript | white |
-| Python | Python | 3776AB | python | white |
-| Node.js | Node.js | 339933 | nodedotjs | white |
-| React | React | 20232A | react | 61DAFB |
-| Next.js | Next.js | 000000 | nextdotjs | white |
-| Vite | Vite | 646CFF | vite | white |
-| Tailwind CSS | Tailwind_CSS | 06B6D4 | tailwindcss | white |
-| Express | Express | 000000 | express | white |
-| FastAPI | FastAPI | 009688 | fastapi | white |
-| Flask | Flask | 000000 | flask | white |
-| Django | Django | 092E20 | django | white |
-| MongoDB | MongoDB | 47A248 | mongodb | white |
-| PostgreSQL | PostgreSQL | 4169E1 | postgresql | white |
-| MySQL | MySQL | 4479A1 | mysql | white |
-| Redis | Redis | DC382D | redis | white |
-| SQLite | SQLite | 003B57 | sqlite | white |
-| Firebase | Firebase | FFCA28 | firebase | black |
-| Supabase | Supabase | 3ECF8E | supabase | white |
-| Prisma | Prisma | 2D3748 | prisma | white |
-| GraphQL | GraphQL | E10098 | graphql | white |
-| Socket.IO | Socket.IO | 010101 | socketdotio | white |
-| Docker | Docker | 2496ED | docker | white |
-| Kubernetes | Kubernetes | 326CE5 | kubernetes | white |
-| GitHub Actions | GitHub_Actions | 2088FF | githubactions | white |
-| Vercel | Vercel | 000000 | vercel | white |
-| Go | Go | 00ADD8 | go | white |
-| Rust | Rust | 000000 | rust | white |
-| Java | Java | ED8B00 | openjdk | white |
-| Spring Boot | Spring_Boot | 6DB33F | springboot | white |
-| Jest | Jest | C21325 | jest | white |
-| Vitest | Vitest | 6E9F18 | vitest | white |
-| Redux | Redux | 764ABC | redux | white |
-| Material UI | Material_UI | 007FFF | mui | white |
-| Gemini | Gemini | 8E75B2 | googlegemini | white |
-| Hugging Face | Hugging_Face | FFD21E | huggingface | black |
-| PyTorch | PyTorch | EE4C2C | pytorch | white |
-| TensorFlow | TensorFlow | FF6F00 | tensorflow | white |
-`.trim();
+import { TECH_BADGES_TABLE as TECH_BADGES } from "../../utils/techBadges.js";
 
 export function buildPatchReadmePrompt(context) {
   const sectionList = context.sections

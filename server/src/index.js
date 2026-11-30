@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import rateLimit from "express-rate-limit";
 import "dotenv/config";
 import authRoutes from "./routes/auth.routes.js";
 import githubRoutes from "./routes/github.routes.js";
@@ -9,6 +10,7 @@ import { recoverInterruptedCleanupLogs } from "./services/logRecovery.service.js
 import { enqueueStaleLogSweep } from "./services/staleLog.queue.js";
 import { startCronJobs } from "./services/cron.service.js";
 import { githubWebhookHandler } from "./controllers/github.controller.js";
+import { startIngestWorker } from "./jobs/ingest.worker.js";
 import { serverLog, requestLogger } from "./utils/logger.js";
 
 const app = express();
@@ -49,9 +51,17 @@ app.use(express.json());
 // One line per finished request, before the routes so every route is covered.
 app.use(requestLogger);
 
-app.use("/auth", authRoutes);
-app.use("/api/github", githubRoutes);
-app.use("/api/email", emailRoutes);
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 120,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { message: "Too many requests — please try again later" },
+});
+
+app.use("/auth", apiLimiter, authRoutes);
+app.use("/api/github", apiLimiter, githubRoutes);
+app.use("/api/email", apiLimiter, emailRoutes);
 
 app.get("/", (req, res) => {
   res.send("Server is up and running ! ");
@@ -110,6 +120,9 @@ connectDB()
             env: process.env.NODE_ENV || "development",
           });
           startCronJobs();
+          if (process.env.SEPARATE_INGEST_WORKER !== "true") {
+            startIngestWorker();
+          }
         });
       });
   })

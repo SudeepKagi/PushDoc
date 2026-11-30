@@ -1,0 +1,66 @@
+{
+  "fact-sheet": {
+    "projectType": "web-app",
+    "stack": [
+      { "name": "React", "role": "Frontend", "evidence": "package.json:4" },
+      { "name": "Vite", "role": "Frontend", "evidence": "package.json:4" }
+    ],
+    "entryPoints": [
+      {
+        "command": "npm run dev",
+        "scriptKey": "dev",
+        "evidence": "package.json:3"
+      },
+      {
+        "command": "npm run build",
+        "scriptKey": "build",
+        "evidence": "package.json:3"
+      },
+      {
+        "command": "npm run test",
+        "scriptKey": "test",
+        "evidence": "package.json:3"
+      }
+    ],
+    "envVars": [
+      {
+        "name": "VITE_API_URL",
+        "defaultValue": "http://localhost:4000",
+        "description": "Backend API URL",
+        "evidence": ".env.example:1"
+      }
+    ],
+    "apiRoutes": [],
+    "features": [
+      {
+        "description": "Displays repository indexing status badge",
+        "evidence": "src/components/StatusBadge.jsx:1"
+      }
+    ],
+    "mermaidNodes": [],
+    "mermaidEdges": [],
+    "hasLicense": false,
+    "licenseType": null,
+    "hasTests": true,
+    "testRunner": "vitest",
+    "hasCI": false,
+    "ciWorkflowFile": null
+  },
+  "prose-slots": {
+    "tagline": "React and Vite dashboard displaying repository status indicators.",
+    "overview": "Frontend web app built with React and Vite to render repository status badges.",
+    "features": [
+      {
+        "index": 0,
+        "text": "Renders live repository status via StatusBadge component"
+      }
+    ],
+    "howItWorks": ""
+  },
+  "eval-judge": {
+    "judgments": [
+      { "index": 0, "grounded": true, "reason": "Matches StatusBadge.jsx" }
+    ]
+  },
+  "eval-legacy": "# medium-react-app\n\nRun `npm run storybook` after editing `src/pages/MissingPage.jsx`."
+}

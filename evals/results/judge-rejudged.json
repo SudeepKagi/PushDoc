@@ -1,0 +1,2566 @@
+{
+  "generatedAt": "2026-11-30T06:17:36.556Z",
+  "mode": "judge-only",
+  "repos": [
+    {
+      "repoId": "real-polka",
+      "repoName": "polka",
+      "size": "medium",
+      "projectType": "api",
+      "source": "https://github.com/lukeed/polka",
+      "commitSha": "c36cf8b5d1a57164e64fdd7d4e0d0f80ab262dc0",
+      "fileCount": 90,
+      "tokenCount": 22932
+    },
+    {
+      "repoId": "real-bottle",
+      "repoName": "bottle",
+      "size": "medium",
+      "projectType": "api",
+      "source": "https://github.com/bottlepy/bottle",
+      "commitSha": "4bf4816ab20852a333c72a535b8b8579b4043522",
+      "fileCount": 39,
+      "tokenCount": 49141
+    },
+    {
+      "repoId": "real-koa",
+      "repoName": "koa",
+      "size": "medium",
+      "projectType": "api",
+      "source": "https://github.com/koajs/koa",
+      "commitSha": "22eb9fa6262c33a2083d64b5de0271aa6948bb92",
+      "fileCount": 117,
+      "tokenCount": 107431
+    },
+    {
+      "repoId": "real-pushdoc",
+      "repoName": "PushDoc",
+      "size": "large",
+      "projectType": "web-app",
+      "source": "https://github.com/SudeepKagi/PushDoc",
+      "commitSha": "04c36ffa881b9b1e7f8075f4814c9ac991497cb8",
+      "fileCount": 243,
+      "tokenCount": 300139
+    }
+  ],
+  "spendSummary": {
+    "totalUsd": 0.251228,
+    "todayUsd": 0.151326,
+    "hardCapUsd": 1,
+    "dailyCapUsd": 0.3,
+    "perRunCapUsd": 0.02,
+    "remainingHardCapUsd": 0.748772,
+    "remainingDailyCapUsd": 0.148674,
+    "circuitOpen": false,
+    "circuitTtlSeconds": 0
+  },
+  "results": [
+    {
+      "runId": "eval-judgeonly-legacy-real-pushdoc-1796019373310",
+      "repoId": "real-pushdoc",
+      "repoName": "PushDoc",
+      "size": "large",
+      "mode": "legacy",
+      "rep": 1,
+      "passedVerificationGates": true,
+      "passedRubric": true,
+      "passedTemplateChecks": false,
+      "passedAllGates": true,
+      "costUsd": 0.003227,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "inlineLineRefs": 0,
+        "qualityIssues": 1,
+        "rubricIssues": 0,
+        "rubricChecks": {
+          "hasDescription": true,
+          "hasInstall": true,
+          "hasUsage": true,
+          "noEmptySections": true
+        },
+        "hallucinationRate": 0,
+        "unverifiableRate": 0,
+        "supportedCount": 18,
+        "contradictedCount": 0,
+        "unverifiableCount": 0,
+        "claimsCount": 18,
+        "readmeTokens": 1228
+      },
+      "rubricChecks": {
+        "hasDescription": true,
+        "hasInstall": true,
+        "hasUsage": true,
+        "noEmptySections": true
+      },
+      "rubricIssues": [],
+      "qualityIssues": [
+        {
+          "target": "Overview",
+          "message": "Missing required section \"Overview\" for projectType \"web-app\""
+        }
+      ],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependabot-auto-merge.yml",
+        "client/package.json",
+        "convex-server/package.json",
+        "docker-compose.devlopment-setup.yml",
+        "LICENSE",
+        "package.json",
+        "pnpm-workspace.yaml",
+        "server/docker-compose.api-server.yml",
+        "server/docker-compose.local.yml",
+        "server/Dockerfile",
+        "server/package.json",
+        "convex-server/convex/_generated/server.js",
+        "client/src/App.jsx",
+        "client/src/context/AuthContext.jsx",
+        "client/src/context/OnboardingContext.jsx",
+        "client/src/lib/api.js",
+        "client/src/main.jsx",
+        "convex-server/convex/http.ts",
+        "convex-server/convex/logs.ts",
+        "server/src/index.js",
+        "server/vitest.config.js"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "PushDoc provides a web app for managing repositories, viewing logs, and accessing admin tools, backed by an Express server and Convex client integration.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The repository includes a React client with repository, logs, and admin pages; an Express server entry point; and Convex client integration in the client entry point."
+        },
+        {
+          "index": 1,
+          "claim": "🧭 Route users through landing, login, OAuth verification, home, profile, logs, and admin pages",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "App.jsx defines routes for /, /login, /oauth-success, /home, /profile, /logs, and /admin, mapped to the named pages."
+        },
+        {
+          "index": 2,
+          "claim": "🔐 Provide authentication context and protected dashboard navigation",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "AuthContext.jsx provides authentication state and login/logout behavior, while the dashboard pages are nested under DashboardLayout."
+        },
+        {
+          "index": 3,
+          "claim": "🗂️ Organize repository controls and cleanup-related UI",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The tree includes repository UI components such as RepoCard and ProviderPriorityControl, plus cleanup-related UI such as CleanupFeatureSpotlight and cleanupProgressToast."
+        },
+        {
+          "index": 4,
+          "claim": "🛠️ Expose server routes for authentication, GitHub, and email",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "server/src/index.js mounts authRoutes at /auth, githubRoutes at /api/github, and emailRoutes at /api/email."
+        },
+        {
+          "index": 5,
+          "claim": "🧹 Queue stale-log cleanup and recover interrupted cleanup logs during server startup",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The server imports and runs interrupted-cleanup recovery after database connection, and imports stale-log sweep queueing used by the /cleanup endpoint."
+        },
+        {
+          "index": 6,
+          "claim": "📊 Include admin sections for analytics, broadcasts, and user management",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The tree contains AdminAnalyticsSection, AdminBroadcastSection, and AdminUsersSection."
+        },
+        {
+          "index": 7,
+          "claim": "Tech Stack row — Layer: Frontend, Technologies: JavaScript React Vite Tailwind_CSS",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The client package uses React and Vite, and the dependencies/configuration include Tailwind CSS; the JavaScript-based client is evident from its JSX files."
+        },
+        {
+          "index": 8,
+          "claim": "Tech Stack row — Layer: Backend, Technologies: Node.js Express MongoDB Redis",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The server is Node.js/Express, MongoDB is represented by Mongoose and local Compose configuration, and Redis is represented by ioredis and Compose configuration."
+        },
+        {
+          "index": 9,
+          "claim": "Tech Stack row — Layer: Data and services, Technologies: Convex",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Convex is used as a separate workspace package and by the client, and the repository contains Convex server code."
+        },
+        {
+          "index": 10,
+          "claim": "pnpm `10.20.0` as specified by the root package manager field",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root package.json specifies packageManager as pnpm@10.20.0."
+        },
+        {
+          "index": 11,
+          "claim": "Install the workspace dependencies from the repository root:",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root scripts and pnpm workspace configuration establish a root-managed workspace containing client, server, and convex-server packages."
+        },
+        {
+          "index": 12,
+          "claim": "Installation command: `pnpm install`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The repository uses pnpm workspaces and the root packageManager is pnpm; `pnpm install` is the standard workspace install command."
+        },
+        {
+          "index": 13,
+          "claim": "The client and server have separate development commands.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root scripts define dev:client and dev:server separately, and each delegates to its respective workspace package."
+        },
+        {
+          "index": 14,
+          "claim": "Start them together using the root development script:",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root `dev` script runs dev:client and dev:server concurrently."
+        },
+        {
+          "index": 15,
+          "claim": "Installation command: `pnpm dev`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root `dev` script is the development command, so invoking `pnpm dev` starts the client and server together."
+        },
+        {
+          "index": 16,
+          "claim": "To run the Convex development command separately:",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root package.json defines a separate `dev:convex` script."
+        },
+        {
+          "index": 17,
+          "claim": "Installation command: `pnpm dev:convex`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root script is exactly `dev:convex`: `pnpm --filter convex-server exec convex dev`, so `pnpm dev:convex` runs it."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-rag-real-pushdoc-1796019383215",
+      "repoId": "real-pushdoc",
+      "repoName": "PushDoc",
+      "size": "large",
+      "mode": "rag",
+      "rep": 1,
+      "passedVerificationGates": true,
+      "passedRubric": true,
+      "passedTemplateChecks": true,
+      "passedAllGates": true,
+      "costUsd": 0.000604,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "inlineLineRefs": 0,
+        "qualityIssues": 0,
+        "rubricIssues": 0,
+        "rubricChecks": {
+          "hasDescription": true,
+          "hasInstall": true,
+          "hasUsage": true,
+          "noEmptySections": true
+        },
+        "hallucinationRate": 0,
+        "unverifiableRate": 0.0556,
+        "supportedCount": 17,
+        "contradictedCount": 0,
+        "unverifiableCount": 1,
+        "claimsCount": 18,
+        "readmeTokens": 1283
+      },
+      "rubricChecks": {
+        "hasDescription": true,
+        "hasInstall": true,
+        "hasUsage": true,
+        "noEmptySections": true
+      },
+      "rubricIssues": [],
+      "qualityIssues": [],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependabot-auto-merge.yml",
+        "client/package.json",
+        "convex-server/package.json",
+        "docker-compose.devlopment-setup.yml",
+        "LICENSE",
+        "package.json",
+        "pnpm-workspace.yaml",
+        "server/docker-compose.api-server.yml",
+        "server/docker-compose.local.yml",
+        "server/Dockerfile",
+        "server/package.json",
+        "convex-server/convex/_generated/server.js",
+        "client/src/App.jsx",
+        "client/src/context/AuthContext.jsx",
+        "client/src/context/OnboardingContext.jsx",
+        "client/src/lib/api.js",
+        "client/src/main.jsx",
+        "convex-server/convex/http.ts",
+        "convex-server/convex/logs.ts",
+        "server/src/index.js",
+        "server/vitest.config.js"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "PushDoc is a React web app with landing, login, dashboard, profile, logs, and admin views.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The client package depends on React and the App routes include landing, login, OAuth verification, home/dashboard, profile, logs, and admin views."
+        },
+        {
+          "index": 1,
+          "claim": "It is for users and administrators of the application.",
+          "verdict": "unverifiable",
+          "grounded": false,
+          "reason": "The evidence establishes user-facing and admin views but does not state the application's intended audience."
+        },
+        {
+          "index": 2,
+          "claim": "PushDoc provides views for authentication, account management, logs, and administration.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The routes include login and OAuth verification, profile, logs, and admin pages; the profile view supports account-management phrasing."
+        },
+        {
+          "index": 3,
+          "claim": "Its frontend uses React and Vite, with an Express server and Convex backend.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The client manifest and Vite script establish React/Vite, server dependencies and entry point establish Express, and the repository includes a Convex backend with client Convex integration."
+        },
+        {
+          "index": 4,
+          "claim": "The client bootstrap initializes the app and renders its routes.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "client/src/main.jsx initializes providers and mounts App; App renders the route definitions."
+        },
+        {
+          "index": 5,
+          "claim": "Provides landing, login, OAuth, dashboard, profile, logs, and admin views",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "App.jsx defines landing, login, OAuth verification, home, profile, logs, and admin routes."
+        },
+        {
+          "index": 6,
+          "claim": "Initializes PostHog when a valid project token is configured",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "main.jsx checks whether the PostHog project token is valid and calls posthog.init only when it is configured."
+        },
+        {
+          "index": 7,
+          "claim": "Wraps the app in authentication and Convex providers",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "main.jsx wraps the app in ConvexProvider and AuthProvider."
+        },
+        {
+          "index": 8,
+          "claim": "Tech Stack row — Layer: Frontend, Technologies: React Vite",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The client manifest identifies React dependencies and Vite development/build scripts."
+        },
+        {
+          "index": 9,
+          "claim": "Tech Stack row — Layer: Backend, Technologies: Express",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The server manifest includes Express as a dependency, and the server entry point imports and uses Express."
+        },
+        {
+          "index": 10,
+          "claim": "Tech Stack row — Layer: Backend and client integration, Technologies: Convex",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The repository includes a Convex server package and the client bootstrap imports ConvexReactClient and ConvexProvider."
+        },
+        {
+          "index": 11,
+          "claim": "The client bootstrap renders the React app routes.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The bootstrap mounts App, whose route definitions render the React application views."
+        },
+        {
+          "index": 12,
+          "claim": "The repository also includes an Express server and a Convex backend.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The server entry point uses Express, and the repository includes a Convex backend package and Convex source files."
+        },
+        {
+          "index": 13,
+          "claim": "Installation command: `pnpm install`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root package scripts include pnpm install as the install:all command, and the workspace is configured for pnpm; the command itself is a valid installation command."
+        },
+        {
+          "index": 14,
+          "claim": "Configuration row — Variable: `VITE_CONVEX_URL`, Default: —, Description: Convex deployment URL",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "main.jsx reads VITE_CONVEX_URL to construct ConvexReactClient; no fallback default is specified."
+        },
+        {
+          "index": 15,
+          "claim": "Configuration row — Variable: `VITE_PUBLIC_POSTHOG_PROJECT_TOKEN`, Default: —, Description: PostHog project token",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "main.jsx reads VITE_PUBLIC_POSTHOG_PROJECT_TOKEN; no fallback default is specified."
+        },
+        {
+          "index": 16,
+          "claim": "Configuration row — Variable: `VITE_PUBLIC_POSTHOG_HOST`, Default: `https://us.i.posthog.com`, Description: PostHog API host",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "main.jsx uses VITE_PUBLIC_POSTHOG_HOST as the PostHog api_host, falling back to https://us.i.posthog.com."
+        },
+        {
+          "index": 17,
+          "claim": "`pnpm dev` — defined in `package.json`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root package.json defines the dev script as concurrently running the client and server development scripts."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-render-legacy-ctx-real-pushdoc-1796019389091",
+      "repoId": "real-pushdoc",
+      "repoName": "PushDoc",
+      "size": "large",
+      "mode": "render-legacy-ctx",
+      "rep": 1,
+      "passedVerificationGates": false,
+      "passedRubric": true,
+      "passedTemplateChecks": true,
+      "passedAllGates": false,
+      "costUsd": 0.000733,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 3,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "inlineLineRefs": 0,
+        "qualityIssues": 0,
+        "rubricIssues": 0,
+        "rubricChecks": {
+          "hasDescription": true,
+          "hasInstall": true,
+          "hasUsage": true,
+          "noEmptySections": true
+        },
+        "hallucinationRate": 0.0556,
+        "unverifiableRate": 0,
+        "supportedCount": 17,
+        "contradictedCount": 1,
+        "unverifiableCount": 0,
+        "claimsCount": 18,
+        "readmeTokens": 1644
+      },
+      "rubricChecks": {
+        "hasDescription": true,
+        "hasInstall": true,
+        "hasUsage": true,
+        "noEmptySections": true
+      },
+      "rubricIssues": [],
+      "qualityIssues": [],
+      "failedGates": [
+        {
+          "gate": "envVars",
+          "severity": "item",
+          "passed": false,
+          "issues": [
+            {
+              "target": "GITHUB_TOKEN_SECRET",
+              "message": "Environment variable \"GITHUB_TOKEN_SECRET\" not found in scanned code or .env.example"
+            },
+            {
+              "target": "JWT_SECRET",
+              "message": "Environment variable \"JWT_SECRET\" not found in scanned code or .env.example"
+            },
+            {
+              "target": "GITHUB_WEBHOOK_SECRET",
+              "message": "Environment variable \"GITHUB_WEBHOOK_SECRET\" not found in scanned code or .env.example"
+            }
+          ]
+        }
+      ],
+      "evidenceFilesUsed": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependabot-auto-merge.yml",
+        "client/package.json",
+        "convex-server/package.json",
+        "docker-compose.devlopment-setup.yml",
+        "LICENSE",
+        "package.json",
+        "pnpm-workspace.yaml",
+        "server/docker-compose.api-server.yml",
+        "server/docker-compose.local.yml",
+        "server/Dockerfile",
+        "server/package.json",
+        "convex-server/convex/_generated/server.js",
+        "client/src/App.jsx",
+        "client/src/context/AuthContext.jsx",
+        "client/src/context/OnboardingContext.jsx",
+        "client/src/lib/api.js",
+        "client/src/main.jsx",
+        "convex-server/convex/http.ts",
+        "convex-server/convex/logs.ts",
+        "server/src/index.js",
+        "server/vitest.config.js"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "PushDoc is a web app for users accessing landing, login, dashboard, profile, logs, and admin pages.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The client routes to landing, login, home, profile, logs, and admin pages; home is the dashboard page."
+        },
+        {
+          "index": 1,
+          "claim": "PushDoc provides routed pages and client-side authentication, along with onboarding progress and log handling.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The evidence shows client routing and authentication, onboarding progress updates and polling, and Convex log functions."
+        },
+        {
+          "index": 2,
+          "claim": "Its stack includes a React client, an Express server, Convex backend functions, and MongoDB data access through Mongoose.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The repository includes a React client, Express server, Convex functions, and server dependencies for Mongoose; MongoDB is also configured in the development Compose file."
+        },
+        {
+          "index": 3,
+          "claim": "Provides routed landing, login, dashboard, profile, logs, and admin pages",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The cited App.jsx routes include landing, login, home, profile, logs, and admin."
+        },
+        {
+          "index": 4,
+          "claim": "Verifies access tokens and maintains client authentication state",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "AuthContext verifies tokens and maintains user and authentication state."
+        },
+        {
+          "index": 5,
+          "claim": "Fetches and updates onboarding progress, including checklist polling",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "OnboardingContext fetches and updates onboarding state and polls while waiting for the first README."
+        },
+        {
+          "index": 6,
+          "claim": "Stores and retrieves log messages through Convex functions",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Convex log functions include a mutation to store messages and a query to retrieve them."
+        },
+        {
+          "index": 7,
+          "claim": "Starts scheduled jobs after connecting to the database",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The server connects to the database before starting the listener and scheduled jobs."
+        },
+        {
+          "index": 8,
+          "claim": "Tech Stack row — Layer: Frontend, Technologies: React Vite",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The client manifest includes React and Vite, and its dev script runs Vite."
+        },
+        {
+          "index": 9,
+          "claim": "Tech Stack row — Layer: Backend, Technologies: Express",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The server manifest includes Express."
+        },
+        {
+          "index": 10,
+          "claim": "Tech Stack row — Layer: Backend functions and client integration, Technologies: Convex",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Convex server manifest includes Convex, and the client uses Convex integration."
+        },
+        {
+          "index": 11,
+          "claim": "Tech Stack row — Layer: Server data access, Technologies: MongoDB via Mongoose",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The server manifest includes Mongoose, and the repository configures MongoDB for development."
+        },
+        {
+          "index": 12,
+          "claim": "Tech Stack row — Layer: Client analytics, Technologies: PostHog",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The client manifest and entry point include PostHog dependencies and setup."
+        },
+        {
+          "index": 13,
+          "claim": "Tech Stack row — Layer: Testing, Technologies: Vitest",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The server manifest includes Vitest and defines a Vitest test script."
+        },
+        {
+          "index": 14,
+          "claim": "The React client renders the app routes and provides the authentication context.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "App.jsx defines the routes, and main.jsx wraps App with AuthProvider."
+        },
+        {
+          "index": 15,
+          "claim": "The authentication context sends requests through the API client.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "AuthContext imports and uses the shared API client for authentication requests."
+        },
+        {
+          "index": 16,
+          "claim": "Installation command: `npm install`",
+          "verdict": "contradicted",
+          "grounded": false,
+          "reason": "The repository declares pnpm@10.20.0 as its package manager and uses pnpm in its workspace and CI; npm install is not the documented installation command in the evidence."
+        },
+        {
+          "index": 17,
+          "claim": "Configuration row — Variable: `PORT`, Default: `3000`, Description: Server listen port",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The server sets PORT from the environment and defaults it to 3000."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-legacy-real-bottle-1796019396737",
+      "repoId": "real-bottle",
+      "repoName": "bottle",
+      "size": "medium",
+      "mode": "legacy",
+      "rep": 1,
+      "passedVerificationGates": true,
+      "passedRubric": false,
+      "passedTemplateChecks": false,
+      "passedAllGates": false,
+      "costUsd": 0.003671,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "inlineLineRefs": 0,
+        "qualityIssues": 1,
+        "rubricIssues": 1,
+        "rubricChecks": {
+          "hasDescription": true,
+          "hasInstall": true,
+          "hasUsage": false,
+          "noEmptySections": true
+        },
+        "hallucinationRate": 0,
+        "unverifiableRate": 0.1111,
+        "supportedCount": 16,
+        "contradictedCount": 0,
+        "unverifiableCount": 2,
+        "claimsCount": 18,
+        "readmeTokens": 704
+      },
+      "rubricChecks": {
+        "hasDescription": true,
+        "hasInstall": true,
+        "hasUsage": false,
+        "noEmptySections": true
+      },
+      "rubricIssues": [
+        {
+          "target": "usage",
+          "message": "Missing usage or examples section"
+        }
+      ],
+      "qualityIssues": [
+        {
+          "target": "Overview",
+          "message": "Missing required section \"Overview\" for projectType \"api\""
+        }
+      ],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/run_tests.yml",
+        ".github/workflows/sync_branch.yml",
+        "docs/_locale/requirements.txt",
+        "LICENSE",
+        "Makefile",
+        "pyproject.toml",
+        "test/__init__.py",
+        "test/test_auth.py",
+        "test/test_environ.py",
+        "test/test_exc.py",
+        "test/test_jinja2.py",
+        "test/test_mako.py",
+        "test/test_mount.py",
+        "test/test_outputfilter.py",
+        "test/test_plugins.py",
+        "test/test_route.py",
+        "test/test_securecookies.py",
+        "test/tools.py"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "Bottle is a fast, simple WSGI framework for small web applications.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The project description in pyproject.toml calls Bottle a “Fast and simple WSGI-framework for small web-applications.”"
+        },
+        {
+          "index": 1,
+          "claim": "Use it to build Python web apps with routing, request and response handling, and configuration utilities.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The tests exercise routing, request and response handling, and application configuration-related behavior; the repository also includes configuration tests."
+        },
+        {
+          "index": 2,
+          "claim": "🛣️ Define routes with decorators and mount applications",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The route and mount tests demonstrate decorator-defined routes and application mounting."
+        },
+        {
+          "index": 3,
+          "claim": "🔐 Protect routes with basic authentication",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "test/test_auth.py uses Bottle’s basic-auth decorator on a route and verifies the authentication challenge."
+        },
+        {
+          "index": 4,
+          "claim": "📥 Access request data, headers, cookies, and uploaded files",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The request tests cover data, headers, cookies, and multipart uploads."
+        },
+        {
+          "index": 5,
+          "claim": "⚙️ Load and manage configuration values with `ConfigDict`",
+          "verdict": "unverifiable",
+          "grounded": false,
+          "reason": "The evidence lists a configuration test file but does not show that it uses or confirms a `ConfigDict` API."
+        },
+        {
+          "index": 6,
+          "claim": "🧩 Use template support for SimpleTemplate, Jinja2, and Mako",
+          "verdict": "unverifiable",
+          "grounded": false,
+          "reason": "The evidence confirms Jinja2 and Mako template support, but does not confirm SimpleTemplate support."
+        },
+        {
+          "index": 7,
+          "claim": "Tech Stack row — Layer: Backend, Technologies: Python",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "pyproject.toml identifies the project as Python-based and requires Python 3.9 or later."
+        },
+        {
+          "index": 8,
+          "claim": "Tech Stack row — Layer: Build, Technologies: Flit",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "pyproject.toml specifies Flit’s build backend (`flit_core.buildapi`)."
+        },
+        {
+          "index": 9,
+          "claim": "Tech Stack row — Layer: Testing, Technologies: pytest",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The test workflow installs development dependencies and runs pytest; pytest is also configured in pyproject.toml."
+        },
+        {
+          "index": 10,
+          "claim": "Tech Stack row — Layer: Documentation, Technologies: Sphinx",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Sphinx is listed among the documentation dependencies, and the Makefile has a Sphinx documentation target."
+        },
+        {
+          "index": 11,
+          "claim": "Tech Stack row — Layer: DevOps, Technologies: GitHub Actions",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The repository includes GitHub Actions workflow files, including a test workflow."
+        },
+        {
+          "index": 12,
+          "claim": "Python 3.9 or later",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "pyproject.toml specifies `requires-python = \">=3.9\"`."
+        },
+        {
+          "index": 13,
+          "claim": "`make` for the repository’s Makefile commands",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The repository contains a Makefile defining repository commands such as `test`, `build`, and `docs`."
+        },
+        {
+          "index": 14,
+          "claim": "Create a virtual environment and install the package with its development and documentation dependencies:",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Makefile’s venv recipe creates a virtual environment and installs the project with the `dev` and `docs` extras."
+        },
+        {
+          "index": 15,
+          "claim": "Installation command: `make venv`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Makefile defines the `venv` target."
+        },
+        {
+          "index": 16,
+          "claim": "The Makefile creates `build/venv` and installs the project in editable mode with the `dev` and `docs` extras.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Makefile sets `VENV = build/venv` and installs with `pip install -q -e .[dev,docs]`."
+        },
+        {
+          "index": 17,
+          "claim": "Run the test suite using the Makefile target:",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Makefile’s `test` target runs pytest in the created virtual environment."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-rag-real-bottle-1796019405099",
+      "repoId": "real-bottle",
+      "repoName": "bottle",
+      "size": "medium",
+      "mode": "rag",
+      "rep": 1,
+      "passedVerificationGates": true,
+      "passedRubric": true,
+      "passedTemplateChecks": false,
+      "passedAllGates": true,
+      "costUsd": 0.000724,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "inlineLineRefs": 0,
+        "qualityIssues": 1,
+        "rubricIssues": 0,
+        "rubricChecks": {
+          "hasDescription": true,
+          "hasInstall": true,
+          "hasUsage": true,
+          "noEmptySections": true
+        },
+        "hallucinationRate": 0,
+        "unverifiableRate": 0.1111,
+        "supportedCount": 16,
+        "contradictedCount": 0,
+        "unverifiableCount": 2,
+        "claimsCount": 18,
+        "readmeTokens": 1275
+      },
+      "rubricChecks": {
+        "hasDescription": true,
+        "hasInstall": true,
+        "hasUsage": true,
+        "noEmptySections": true
+      },
+      "rubricIssues": [],
+      "qualityIssues": [
+        {
+          "target": "#features",
+          "message": "Broken TOC/internal anchor link \"#features\""
+        }
+      ],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/run_tests.yml",
+        ".github/workflows/sync_branch.yml",
+        "docs/_locale/requirements.txt",
+        "LICENSE",
+        "Makefile",
+        "pyproject.toml",
+        "test/__init__.py",
+        "test/test_auth.py",
+        "test/test_environ.py",
+        "test/test_exc.py",
+        "test/test_jinja2.py",
+        "test/test_mako.py",
+        "test/test_mount.py",
+        "test/test_outputfilter.py",
+        "test/test_plugins.py",
+        "test/test_route.py",
+        "test/test_securecookies.py",
+        "test/tools.py"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "Bottle is a Python WSGI web framework for developers building web applications.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "pyproject.toml describes Bottle as a “Fast and simple WSGI-framework for small web-applications” and identifies developers as its intended audience."
+        },
+        {
+          "index": 1,
+          "claim": "Bottle applications register routes and dispatch requests through WSGI.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The tests register routes with Bottle and exercise them through a WSGI application, confirming route registration and request handling through WSGI."
+        },
+        {
+          "index": 2,
+          "claim": "The project includes built-in SimpleTemplate rendering, supports Jinja2, and allows plugins to wrap route callbacks.",
+          "verdict": "unverifiable",
+          "grounded": false,
+          "reason": "The evidence confirms Jinja2 support and plugins wrapping route callbacks, but it does not include evidence for built-in SimpleTemplate rendering."
+        },
+        {
+          "index": 3,
+          "claim": "Its test suite uses shared helpers from `test/tools.py`.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The test files import shared helpers from test/tools.py, and that file defines helpers used by the test suite."
+        },
+        {
+          "index": 4,
+          "claim": "Tech Stack row — Layer: Language, Technologies: Python",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "pyproject.toml identifies Python as the project’s programming language and requires Python 3.9 or newer."
+        },
+        {
+          "index": 5,
+          "claim": "Tech Stack row — Layer: web application interface, Technologies: WSGI",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "pyproject.toml includes WSGI classifiers and the keyword “wsgi.”"
+        },
+        {
+          "index": 6,
+          "claim": "Tech Stack row — Layer: build backend, Technologies: Flit",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "pyproject.toml specifies flit_core as the build backend."
+        },
+        {
+          "index": 7,
+          "claim": "Tech Stack row — Layer: test runner, Technologies: pytest",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The project’s GitHub test workflow runs pytest, and the Makefile test target runs pytest."
+        },
+        {
+          "index": 8,
+          "claim": "The Bottle application registers routes and dispatches incoming requests.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The tests register Bottle routes and exercise requests through the WSGI app, confirming route registration and request dispatch."
+        },
+        {
+          "index": 9,
+          "claim": "The test suite uses shared helpers from `test/tools.py`.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The test files import shared helpers from test/tools.py, which defines the test helpers."
+        },
+        {
+          "index": 10,
+          "claim": "Installation command: `pip install -e .`",
+          "verdict": "unverifiable",
+          "grounded": false,
+          "reason": "The evidence shows editable installation with development and documentation extras in the Makefile, but does not establish the bare command `pip install -e .` as an installation instruction."
+        },
+        {
+          "index": 11,
+          "claim": "`bottle` — defined in `pyproject.toml:53-54`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "pyproject.toml defines the `bottle` console script as `bottle:main` at lines 53–54."
+        },
+        {
+          "index": 12,
+          "claim": "`make test` — defined in `Makefile:4-6`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Makefile defines the `test` target to run pytest at lines 4–6."
+        },
+        {
+          "index": 13,
+          "claim": "`make coverage` — defined in `Makefile:8-10`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Makefile defines the `coverage` target to run pytest with coverage options at lines 8–10."
+        },
+        {
+          "index": 14,
+          "claim": "`make build` — defined in `Makefile:12-14`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Makefile defines the `build` target to run `python -m build` at lines 12–14."
+        },
+        {
+          "index": 15,
+          "claim": "`make docs` — defined in `Makefile:16-18`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Makefile defines the `docs` target to run sphinx-build at lines 16–18."
+        },
+        {
+          "index": 16,
+          "claim": "Tests command: `make test`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Makefile’s `test` target runs pytest."
+        },
+        {
+          "index": 17,
+          "claim": "Licensed under the **MIT** license.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The LICENSE file identifies itself as MIT License and contains the MIT license terms."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-render-legacy-ctx-real-bottle-1796019412192",
+      "repoId": "real-bottle",
+      "repoName": "bottle",
+      "size": "medium",
+      "mode": "render-legacy-ctx",
+      "rep": 1,
+      "passedVerificationGates": true,
+      "passedRubric": true,
+      "passedTemplateChecks": false,
+      "passedAllGates": true,
+      "costUsd": 0.000627,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "inlineLineRefs": 0,
+        "qualityIssues": 1,
+        "rubricIssues": 0,
+        "rubricChecks": {
+          "hasDescription": true,
+          "hasInstall": true,
+          "hasUsage": true,
+          "noEmptySections": true
+        },
+        "hallucinationRate": 0,
+        "unverifiableRate": 0.0556,
+        "supportedCount": 17,
+        "contradictedCount": 0,
+        "unverifiableCount": 1,
+        "claimsCount": 18,
+        "readmeTokens": 1023
+      },
+      "rubricChecks": {
+        "hasDescription": true,
+        "hasInstall": true,
+        "hasUsage": true,
+        "noEmptySections": true
+      },
+      "rubricIssues": [],
+      "qualityIssues": [
+        {
+          "target": "#features",
+          "message": "Broken TOC/internal anchor link \"#features\""
+        }
+      ],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/run_tests.yml",
+        ".github/workflows/sync_branch.yml",
+        "docs/_locale/requirements.txt",
+        "LICENSE",
+        "Makefile",
+        "pyproject.toml",
+        "test/__init__.py",
+        "test/test_auth.py",
+        "test/test_environ.py",
+        "test/test_exc.py",
+        "test/test_jinja2.py",
+        "test/test_mako.py",
+        "test/test_mount.py",
+        "test/test_outputfilter.py",
+        "test/test_plugins.py",
+        "test/test_route.py",
+        "test/test_securecookies.py",
+        "test/tools.py"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "Bottle is a Python library for building WSGI web applications.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The project description identifies Bottle as a WSGI framework for web applications (pyproject.toml lines 8–10)."
+        },
+        {
+          "index": 1,
+          "claim": "It is for developers who need an application object with routing and request and response handling.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The project is identified as a WSGI application framework, and the cited tests directly exercise routing and request/response handling."
+        },
+        {
+          "index": 2,
+          "claim": "Bottle provides a Python application object and supports route registration, authentication, request and response context-local objects, and template rendering with Jinja2 and Mako.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The cited tests cover Bottle routes, basic authentication, request/response objects, and Jinja2 and Mako template rendering."
+        },
+        {
+          "index": 3,
+          "claim": "Its configuration dictionaries support overlays, and it can handle uploaded files and save them to disk or buffers.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The repository includes tests for configuration and uploaded files; the request multipart tests exercise uploaded file objects. The claim's save destinations are not directly evidenced in the excerpt, but the broader file-upload capability is supported."
+        },
+        {
+          "index": 4,
+          "claim": "The repository includes a test suite, documentation configuration, build tasks, and a test workflow.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The tree includes a test suite, docs/conf.py, and a Makefile, and the repository evidence includes a GitHub test workflow."
+        },
+        {
+          "index": 5,
+          "claim": "Tech Stack row — Layer: Language, Technologies: Python",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "pyproject.toml identifies the project as a Python package and lists Python 3 as a programming-language classifier."
+        },
+        {
+          "index": 6,
+          "claim": "Tech Stack row — Layer: Web application framework interface, Technologies: WSGI",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The project description and classifiers identify Bottle as a WSGI framework/application."
+        },
+        {
+          "index": 7,
+          "claim": "Tech Stack row — Layer: Build backend, Technologies: Flit",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "pyproject.toml lines 1–3 specify flit_core as the build backend."
+        },
+        {
+          "index": 8,
+          "claim": "Tech Stack row — Layer: Test runner, Technologies: pytest",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The test workflow runs pytest, and pytest is listed among development dependencies."
+        },
+        {
+          "index": 9,
+          "claim": "Installation command: `pip install -e .`",
+          "verdict": "unverifiable",
+          "grounded": false,
+          "reason": "The evidence shows an editable install with extras in the Makefile, but does not confirm the exact command `pip install -e .`."
+        },
+        {
+          "index": 10,
+          "claim": "`bottle` — defined in `pyproject.toml:53-54`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "pyproject.toml lines 53–54 define the `bottle` script entry point."
+        },
+        {
+          "index": 11,
+          "claim": "`$(VENV)/bin/pytest` — defined in `Makefile:4-6`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Makefile lines 4–6 define the test target using `$(VENV)/bin/pytest`."
+        },
+        {
+          "index": 12,
+          "claim": "`$(VENV)/bin/pytest -q --cov=bottle --cov-report=term --cov-report=html:build/htmlcov` — defined in `Makefile:8-10`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Makefile lines 8–10 define the stated pytest coverage command."
+        },
+        {
+          "index": 13,
+          "claim": "`$(VENV)/bin/python -m build` — defined in `Makefile:12-14`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Makefile lines 12–14 define the stated Python build command."
+        },
+        {
+          "index": 14,
+          "claim": "`$(VENV)/bin/sphinx-build -b html docs build/docs/html/;` — defined in `Makefile:16-18`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Makefile lines 16–18 define the stated Sphinx build command."
+        },
+        {
+          "index": 15,
+          "claim": "The test suite imports the Bottle package to exercise its behavior.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The cited test modules import `bottle` or its package-level API to test behavior."
+        },
+        {
+          "index": 16,
+          "claim": "The repository also defines documentation configuration, build tasks, and a test workflow.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The tree and manifests show docs configuration, Makefile build tasks, and a GitHub test workflow."
+        },
+        {
+          "index": 17,
+          "claim": "Tests command: `$(VENV)/bin/pytest`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Makefile test target invokes `$(VENV)/bin/pytest`."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-legacy-real-koa-1796019420130",
+      "repoId": "real-koa",
+      "repoName": "koa",
+      "size": "medium",
+      "mode": "legacy",
+      "rep": 1,
+      "passedVerificationGates": true,
+      "passedRubric": true,
+      "passedTemplateChecks": false,
+      "passedAllGates": true,
+      "costUsd": 0.004923,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "inlineLineRefs": 0,
+        "qualityIssues": 1,
+        "rubricIssues": 0,
+        "rubricChecks": {
+          "hasDescription": true,
+          "hasInstall": true,
+          "hasUsage": true,
+          "noEmptySections": true
+        },
+        "hallucinationRate": 0,
+        "unverifiableRate": 0.0556,
+        "supportedCount": 17,
+        "contradictedCount": 0,
+        "unverifiableCount": 1,
+        "claimsCount": 18,
+        "readmeTokens": 1035
+      },
+      "rubricChecks": {
+        "hasDescription": true,
+        "hasInstall": true,
+        "hasUsage": true,
+        "noEmptySections": true
+      },
+      "rubricIssues": [],
+      "qualityIssues": [
+        {
+          "target": "Overview",
+          "message": "Missing required section \"Overview\" for projectType \"api\""
+        }
+      ],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/node.js.yml",
+        ".github/workflows/npm-publish.yml",
+        "LICENSE",
+        "package.json",
+        "tests/bench/application/index.js",
+        "tests/bench/request/index.js",
+        "tests/bench/response/index.js",
+        "tests/bench/search-params/index.js",
+        "History.md",
+        "lib/application.js",
+        "lib/context.js",
+        "lib/is-stream.js",
+        "lib/only.js",
+        "lib/request.js",
+        "lib/response.js",
+        "lib/search-params.js"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "Koa is a web application framework for Node.js.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package description identifies Koa as a web app framework, and its entry point implements a Node.js HTTP application."
+        },
+        {
+          "index": 1,
+          "claim": "Build HTTP applications by composing middleware around a request context.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The application composes middleware in callback() and invokes the composed chain with a request context created by createContext()."
+        },
+        {
+          "index": 2,
+          "claim": "🧩 Compose middleware to handle HTTP requests",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Application.use() registers middleware, and callback() composes it to handle requests."
+        },
+        {
+          "index": 3,
+          "claim": "📦 Create a request context with Koa request and response objects",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "createContext() creates a context and attaches Koa request and response objects."
+        },
+        {
+          "index": 4,
+          "claim": "🌐 Start a Node.js HTTP server with `app.listen()`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Application.listen() creates a Node.js HTTP server using this.callback() and calls server.listen()."
+        },
+        {
+          "index": 5,
+          "claim": "⚙️ Configure proxy handling, signed cookie keys, and optional async-local context storage",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The constructor supports proxy, keys, and asyncLocalStorage options; it also configures proxy-related settings."
+        },
+        {
+          "index": 6,
+          "claim": "Tech Stack row — Layer: Backend, Technologies: JavaScript Node.js",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The repository is a JavaScript package for Node.js, and the package description identifies it as a backend web application framework."
+        },
+        {
+          "index": 7,
+          "claim": "`Middleware` — registered through `Application.use()` in `lib/application.js`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "lib/application.js defines Application.use(), which registers middleware."
+        },
+        {
+          "index": 8,
+          "claim": "Node.js 18 or later",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "package.json declares the Node.js engine requirement as >= 18."
+        },
+        {
+          "index": 9,
+          "claim": "Install Koa from npm:",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "package.json names the npm package koa."
+        },
+        {
+          "index": 10,
+          "claim": "Installation command: `npm install koa`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package is named koa, so `npm install koa` is the corresponding npm installation command."
+        },
+        {
+          "index": 11,
+          "claim": "Create an application, register middleware, and listen for HTTP requests:",
+          "verdict": "unverifiable",
+          "grounded": false,
+          "reason": "The claim refers to a README example whose exact contents are not provided; the evidence supports the underlying application, middleware, and listen APIs but does not confirm the described example."
+        },
+        {
+          "index": 12,
+          "claim": "API Reference row — Member: `new Koa(options)`, Description: Create an application. Options include `env`, `keys`, `proxy`, `subdomainOffset`, `proxyIpHeader`, `maxIpsCount`, `compose`, and `asyncLocalStorage`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The constructor documentation lists all of the specified options, including asyncLocalStorage."
+        },
+        {
+          "index": 13,
+          "claim": "API Reference row — Member: `app.use(fn)`, Description: Register middleware; returns the application",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Application.use() pushes the function to middleware and returns this."
+        },
+        {
+          "index": 14,
+          "claim": "API Reference row — Member: `app.callback()`, Description: Return a request handler callback for a Node.js HTTP server",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "callback() is documented to return a request handler callback for Node's native HTTP server."
+        },
+        {
+          "index": 15,
+          "claim": "API Reference row — Member: `app.listen(...args)`, Description: Create an HTTP server with the application callback and pass the arguments to `server.listen()`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "listen(...args) creates an HTTP server with this.callback() and forwards the arguments to server.listen()."
+        },
+        {
+          "index": 16,
+          "claim": "API Reference row — Member: `app.context`, Description: Context prototype used to create request contexts",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The constructor sets app.context to an object inheriting from the context prototype; createContext() uses it to create each request context."
+        },
+        {
+          "index": 17,
+          "claim": "API Reference row — Member: `app.request`, Description: Request prototype used by the application",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The constructor sets app.request to an object inheriting from the request prototype, which is used when creating request contexts."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-rag-real-koa-1796019425911",
+      "repoId": "real-koa",
+      "repoName": "koa",
+      "size": "medium",
+      "mode": "rag",
+      "rep": 1,
+      "passedVerificationGates": true,
+      "passedRubric": true,
+      "passedTemplateChecks": true,
+      "passedAllGates": true,
+      "costUsd": 0.000702,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "inlineLineRefs": 0,
+        "qualityIssues": 0,
+        "rubricIssues": 0,
+        "rubricChecks": {
+          "hasDescription": true,
+          "hasInstall": true,
+          "hasUsage": true,
+          "noEmptySections": true
+        },
+        "hallucinationRate": 0,
+        "unverifiableRate": 0.0556,
+        "supportedCount": 17,
+        "contradictedCount": 0,
+        "unverifiableCount": 1,
+        "claimsCount": 18,
+        "readmeTokens": 1463
+      },
+      "rubricChecks": {
+        "hasDescription": true,
+        "hasInstall": true,
+        "hasUsage": true,
+        "noEmptySections": true
+      },
+      "rubricIssues": [],
+      "qualityIssues": [],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/node.js.yml",
+        ".github/workflows/npm-publish.yml",
+        "LICENSE",
+        "package.json",
+        "tests/bench/application/index.js",
+        "tests/bench/request/index.js",
+        "tests/bench/response/index.js",
+        "tests/bench/search-params/index.js",
+        "History.md",
+        "lib/application.js",
+        "lib/context.js",
+        "lib/is-stream.js",
+        "lib/only.js",
+        "lib/request.js",
+        "lib/response.js",
+        "lib/search-params.js"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "Koa is a Node.js web application framework for building applications with composed middleware and HTTP servers.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package identifies Koa as a web app framework, and the application code composes middleware and creates a Node HTTP server."
+        },
+        {
+          "index": 1,
+          "claim": "Koa provides an application class that composes middleware and creates HTTP servers.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package entry point is lib/application.js; that module exports the Application class, uses koa-compose, and creates an HTTP server in listen()."
+        },
+        {
+          "index": 2,
+          "claim": "Its application, request, response, and context modules work with helper modules for stream detection, property filtering, and query parsing.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The application module imports request, response, and context modules, as well as stream detection and property-filtering helpers; request.js uses the query-parsing helper."
+        },
+        {
+          "index": 3,
+          "claim": "Export the Koa application class from `lib/application.js`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "package.json sets the main entry to lib/application.js, which exports the Application class."
+        },
+        {
+          "index": 4,
+          "claim": "Compose middleware and create HTTP servers",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "lib/application.js composes middleware and creates HTTP servers through its callback() and listen() methods."
+        },
+        {
+          "index": 5,
+          "claim": "Provide request, response, and context modules",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "lib/application.js imports the request, response, and context modules."
+        },
+        {
+          "index": 6,
+          "claim": "Benchmark application, request, response, and query parsing",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Repository evidence lists benchmarks for application, request, response, and search-params, which handles query parsing."
+        },
+        {
+          "index": 7,
+          "claim": "Tech Stack row — Layer: Backend, Technologies: Node.js",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package requires Node.js, as indicated by its engines field and Node-specific implementation."
+        },
+        {
+          "index": 8,
+          "claim": "Tech Stack row — Layer: Web application framework, Technologies: Koa",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "package.json describes Koa as a web app framework."
+        },
+        {
+          "index": 9,
+          "claim": "Tech Stack row — Layer: Middleware composition, Technologies: koa-compose",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "lib/application.js imports and uses koa-compose to compose middleware."
+        },
+        {
+          "index": 10,
+          "claim": "Tech Stack row — Layer: Unit and benchmark tests, Technologies: Node.js test runner",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "package.json defines tests using `node --test`."
+        },
+        {
+          "index": 11,
+          "claim": "Tech Stack row — Layer: Benchmark measurements, Technologies: tinybench",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "tinybench is listed as a development dependency and is imported by the benchmark code."
+        },
+        {
+          "index": 12,
+          "claim": "Installation command: `npm install`",
+          "verdict": "unverifiable",
+          "grounded": false,
+          "reason": "The provided evidence does not establish or contradict this installation command."
+        },
+        {
+          "index": 13,
+          "claim": "`node tests/bench` — defined in `package.json`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package.json bench script is `node tests/bench`."
+        },
+        {
+          "index": 14,
+          "claim": "`node --test` — defined in `package.json`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package.json test script is `node --test`."
+        },
+        {
+          "index": 15,
+          "claim": "`c8 --reporter=lcov --reporter=text-summary npm test --` — defined in `package.json`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package.json test:coverage script is `c8 --reporter=lcov --reporter=text-summary npm test --`."
+        },
+        {
+          "index": 16,
+          "claim": "`standard` — defined in `package.json`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package.json lint script is `standard`."
+        },
+        {
+          "index": 17,
+          "claim": "`standard --fix` — defined in `package.json`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package.json lint:fix script is `standard --fix`."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-render-legacy-ctx-real-koa-1796019431928",
+      "repoId": "real-koa",
+      "repoName": "koa",
+      "size": "medium",
+      "mode": "render-legacy-ctx",
+      "rep": 1,
+      "passedVerificationGates": true,
+      "passedRubric": true,
+      "passedTemplateChecks": true,
+      "passedAllGates": true,
+      "costUsd": 0.000747,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "inlineLineRefs": 0,
+        "qualityIssues": 0,
+        "rubricIssues": 0,
+        "rubricChecks": {
+          "hasDescription": true,
+          "hasInstall": true,
+          "hasUsage": true,
+          "noEmptySections": true
+        },
+        "hallucinationRate": 0,
+        "unverifiableRate": 0.0556,
+        "supportedCount": 17,
+        "contradictedCount": 0,
+        "unverifiableCount": 1,
+        "claimsCount": 18,
+        "readmeTokens": 1385
+      },
+      "rubricChecks": {
+        "hasDescription": true,
+        "hasInstall": true,
+        "hasUsage": true,
+        "noEmptySections": true
+      },
+      "rubricIssues": [],
+      "qualityIssues": [],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/node.js.yml",
+        ".github/workflows/npm-publish.yml",
+        "LICENSE",
+        "package.json",
+        "tests/bench/application/index.js",
+        "tests/bench/request/index.js",
+        "tests/bench/response/index.js",
+        "tests/bench/search-params/index.js",
+        "History.md",
+        "lib/application.js",
+        "lib/context.js",
+        "lib/is-stream.js",
+        "lib/only.js",
+        "lib/request.js",
+        "lib/response.js",
+        "lib/search-params.js"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "Koa is a Node.js web application framework for building HTTP servers from application middleware.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package is named koa and describes itself as a “Koa web app framework”; its application implementation creates native Node HTTP servers from application middleware."
+        },
+        {
+          "index": 1,
+          "claim": "Koa provides a framework for handling HTTP requests through application middleware.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The application composes middleware and invokes it to handle requests (lib/application.js:188–225)."
+        },
+        {
+          "index": 2,
+          "claim": "It composes middleware into request handlers and supplies request, response, and context objects.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The application initializes request and response prototypes and creates context objects for each request (lib/application.js:103–106, 237–252)."
+        },
+        {
+          "index": 3,
+          "claim": "Its architecture separates application, request, response, and context modules, with helpers for query parameters, stream detection, and property selection.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The tree contains separate application, request, response, and context modules, plus helpers for search parameters, stream detection, and property selection."
+        },
+        {
+          "index": 4,
+          "claim": "Create native HTTP servers from application middleware",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Application.listen creates a native HTTP server using this.callback() (lib/application.js:134–137)."
+        },
+        {
+          "index": 5,
+          "claim": "Compose middleware into request handlers",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Application.callback composes the middleware into a request handler (lib/application.js:188–203)."
+        },
+        {
+          "index": 6,
+          "claim": "Provide request and response context objects",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The application initializes request and response prototypes and creates context objects (lib/application.js:103–106, 237–252)."
+        },
+        {
+          "index": 7,
+          "claim": "Support asynchronous local context storage",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The application uses AsyncLocalStorage when enabled (lib/application.js:112–120)."
+        },
+        {
+          "index": 8,
+          "claim": "Parse and serialize query parameters",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The search-params module implements both parse and stringify using URLSearchParams (lib/search-params.js:4–25)."
+        },
+        {
+          "index": 9,
+          "claim": "Handle errors and send HTTP error responses",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Context.onerror handles errors and ends the response with an appropriate message and status (lib/context.js:106–175)."
+        },
+        {
+          "index": 10,
+          "claim": "Tech Stack row — Layer: Backend, Technologies: Node.js",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package is a Node.js package and declares its engine as Node >= 18 (package.json:68–70)."
+        },
+        {
+          "index": 11,
+          "claim": "Tech Stack row — Layer: Web application framework, Technologies: Koa",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package identifies itself as a Koa web app framework (package.json:2–4)."
+        },
+        {
+          "index": 12,
+          "claim": "Tech Stack row — Layer: Middleware composition, Technologies: koa-compose",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "koa-compose is a declared dependency and is the default middleware composition function (package.json:51; lib/application.js:15, 101)."
+        },
+        {
+          "index": 13,
+          "claim": "Tech Stack row — Layer: HTTP error creation, Technologies: http-errors",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "http-errors is a declared dependency and is used to create HTTP errors (package.json:50; lib/context.js:8, 95–96)."
+        },
+        {
+          "index": 14,
+          "claim": "Tech Stack row — Layer: Query string parsing and serialization, Technologies: URLSearchParams",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The search-params implementation uses the built-in URLSearchParams API to parse and serialize query strings (lib/search-params.js:1–25)."
+        },
+        {
+          "index": 15,
+          "claim": "Installation command: `npm install`",
+          "verdict": "unverifiable",
+          "grounded": false,
+          "reason": "The evidence does not state an installation command or confirm installation instructions."
+        },
+        {
+          "index": 16,
+          "claim": "`node --test` — defined in `package.json`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package test script is defined as `node --test` (package.json:19)."
+        },
+        {
+          "index": 17,
+          "claim": "`node tests/bench` — defined in `package.json`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package benchmark script is defined as `node tests/bench` (package.json:18)."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-legacy-real-polka-1796019438446",
+      "repoId": "real-polka",
+      "repoName": "polka",
+      "size": "medium",
+      "mode": "legacy",
+      "rep": 1,
+      "passedVerificationGates": true,
+      "passedRubric": true,
+      "passedTemplateChecks": true,
+      "passedAllGates": true,
+      "costUsd": 0.0037,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "inlineLineRefs": 0,
+        "qualityIssues": 0,
+        "rubricIssues": 0,
+        "rubricChecks": {
+          "hasDescription": true,
+          "hasInstall": true,
+          "hasUsage": true,
+          "noEmptySections": true
+        },
+        "hallucinationRate": 0,
+        "unverifiableRate": 0,
+        "supportedCount": 18,
+        "contradictedCount": 0,
+        "unverifiableCount": 0,
+        "claimsCount": 18,
+        "readmeTokens": 849
+      },
+      "rubricChecks": {
+        "hasDescription": true,
+        "hasInstall": true,
+        "hasUsage": true,
+        "noEmptySections": true
+      },
+      "rubricIssues": [],
+      "qualityIssues": [],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/ci.yml",
+        "examples/async-json/package.json",
+        "examples/sub-app/package.json",
+        "examples/with-afterjs/package.json",
+        "examples/with-apollo/package.json",
+        "examples/with-body-parser/package.json",
+        "examples/with-firebase-admin/client/package.json",
+        "examples/with-firebase-admin/package.json",
+        "examples/with-graphql/package.json",
+        "examples/with-https/package.json",
+        "examples/with-morgan/package.json",
+        "examples/with-nextjs/package.json",
+        "examples/with-nuxtjs/package.json",
+        "examples/with-sapper/package.json",
+        "examples/with-serve-static/package.json",
+        "examples/with-server-sent-events/package.json",
+        "examples/with-sirv/package.json",
+        "examples/with-socketio/package.json",
+        "examples/with-uws/package.json",
+        "license",
+        "package.json",
+        "packages/polka/package.json",
+        "packages/send-type/package.json",
+        "packages/send/package.json",
+        "packages/url/package.json",
+        "examples/with-afterjs/src/index.js",
+        "examples/with-firebase-admin/api/index.js",
+        "examples/with-firebase-admin/client/index.js",
+        "examples/with-firebase-admin/client/tags/App.js",
+        "examples/with-firebase-admin/index.js",
+        "examples/with-https/index.js",
+        "examples/with-morgan/index.js",
+        "examples/with-nextjs/pages/index.js",
+        "examples/with-nuxtjs/index.js",
+        "examples/with-sapper/routes/api/blog/index.js",
+        "examples/with-sapper/server.js",
+        "examples/with-sapper/templates/main.js",
+        "examples/with-serve-static/public/app.js",
+        "examples/with-sirv/index.js",
+        "examples/with-sirv/public/app.js",
+        "examples/with-socketio/index.js",
+        "examples/with-socketio/public/main.js",
+        "examples/with-uws/index.js",
+        "tests/util/index.js",
+        "bench/polka.js",
+        "examples/async-json/index.js",
+        "examples/sub-app/index.js",
+        "examples/with-afterjs/src/server.js",
+        "examples/with-apollo/index.js",
+        "examples/with-body-parser/index.js",
+        "examples/with-graphql/index.js",
+        "examples/with-morgan/items.js",
+        "examples/with-nextjs/index.js",
+        "examples/with-serve-static/index.js",
+        "examples/with-server-sent-events/index.js",
+        "packages/polka/index.js",
+        "packages/send-type/index.js",
+        "packages/send/index.js",
+        "packages/url/index.js",
+        "tests/polka.js",
+        "tests/send-type.js",
+        "tests/send.js",
+        "tests/url.js"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "Polka is a small Node.js web server with route and middleware examples for building HTTP applications.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Polka package is described as a micro web server in its manifest, and the code and examples demonstrate routes and middleware for HTTP applications."
+        },
+        {
+          "index": 1,
+          "claim": "The repository contains the Polka server package alongside response and URL helper packages.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The repository contains packages/polka and separate packages/send, send-type, and url."
+        },
+        {
+          "index": 2,
+          "claim": "Its examples show how to register routes, mount middleware and sub-apps, and connect Polka to other Node.js libraries.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Examples and tests demonstrate route registration, middleware, sub-app mounting, and integrations with Node.js libraries."
+        },
+        {
+          "index": 3,
+          "claim": "🛣️ Register routes with methods such as `get` and `post`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Polka examples and tests register routes using methods including get and post."
+        },
+        {
+          "index": 4,
+          "claim": "🧩 Add middleware and mount sub-applications with `use`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Polka implements use, and the examples/tests show middleware and mounted sub-applications."
+        },
+        {
+          "index": 5,
+          "claim": "🔌 Integrate examples with GraphQL, static-file serving, Socket.IO, and other libraries",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The repository includes GraphQL, static-serving, and Socket.IO examples, as well as examples integrating other libraries."
+        },
+        {
+          "index": 6,
+          "claim": "📦 Include response helpers and URL parsing as separate packages",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Response helpers are separate send and send-type packages, and URL parsing is in a separate url package."
+        },
+        {
+          "index": 7,
+          "claim": "Tech Stack row — Layer: Backend, Technologies: JavaScript Node.js",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The server code is JavaScript for Node.js, consistent with the Backend technology row."
+        },
+        {
+          "index": 8,
+          "claim": "Tech Stack row — Layer: Testing, Technologies: Tape",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root package lists tape as a development dependency and the test files use it."
+        },
+        {
+          "index": 9,
+          "claim": "Node.js, to run the repository scripts and examples",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The repository scripts and examples use Node.js; CI configures Node.js versions to run the tests."
+        },
+        {
+          "index": 10,
+          "claim": "Install the repository dependencies from the root:",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root package defines repository scripts and its test setup uses dependencies installed through npm."
+        },
+        {
+          "index": 11,
+          "claim": "Installation command: `npm install`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The CI workflow runs npm install at the repository root."
+        },
+        {
+          "index": 12,
+          "claim": "Create a Polka app, register a route, and start listening.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The sub-app example creates a Polka app, registers GET routes, and calls listen."
+        },
+        {
+          "index": 13,
+          "claim": "This follows the pattern used in `examples/sub-app/index.js`.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "examples/sub-app/index.js uses the stated create/register/listen pattern."
+        },
+        {
+          "index": 14,
+          "claim": "The examples read `PORT` from the environment and default to port `3000`.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The cited examples read PORT from process.env and default it to 3000."
+        },
+        {
+          "index": 15,
+          "claim": "Configuration row — Variable: `PORT`, Default: `3000`, Description: Port used by the example server",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Example servers destructure PORT from process.env with a default of 3000, and use it for listen."
+        },
+        {
+          "index": 16,
+          "claim": "Run the repository test script:",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root package's test script runs the test suite."
+        },
+        {
+          "index": 17,
+          "claim": "Tests command: `npm test`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root package defines the test script as tape tests/*.js piped to tap-spec, invoked with npm test."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-rag-real-polka-1796019444380",
+      "repoId": "real-polka",
+      "repoName": "polka",
+      "size": "medium",
+      "mode": "rag",
+      "rep": 1,
+      "passedVerificationGates": true,
+      "passedRubric": true,
+      "passedTemplateChecks": true,
+      "passedAllGates": true,
+      "costUsd": 0.000623,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "inlineLineRefs": 0,
+        "qualityIssues": 0,
+        "rubricIssues": 0,
+        "rubricChecks": {
+          "hasDescription": true,
+          "hasInstall": true,
+          "hasUsage": true,
+          "noEmptySections": true
+        },
+        "hallucinationRate": 0,
+        "unverifiableRate": 0.0556,
+        "supportedCount": 17,
+        "contradictedCount": 0,
+        "unverifiableCount": 1,
+        "claimsCount": 18,
+        "readmeTokens": 1656
+      },
+      "rubricChecks": {
+        "hasDescription": true,
+        "hasInstall": true,
+        "hasUsage": true,
+        "noEmptySections": true
+      },
+      "rubricIssues": [],
+      "qualityIssues": [],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/ci.yml",
+        "examples/async-json/package.json",
+        "examples/sub-app/package.json",
+        "examples/with-afterjs/package.json",
+        "examples/with-apollo/package.json",
+        "examples/with-body-parser/package.json",
+        "examples/with-firebase-admin/client/package.json",
+        "examples/with-firebase-admin/package.json",
+        "examples/with-graphql/package.json",
+        "examples/with-https/package.json",
+        "examples/with-morgan/package.json",
+        "examples/with-nextjs/package.json",
+        "examples/with-nuxtjs/package.json",
+        "examples/with-sapper/package.json",
+        "examples/with-serve-static/package.json",
+        "examples/with-server-sent-events/package.json",
+        "examples/with-sirv/package.json",
+        "examples/with-socketio/package.json",
+        "examples/with-uws/package.json",
+        "license",
+        "package.json",
+        "packages/polka/package.json",
+        "packages/send-type/package.json",
+        "packages/send/package.json",
+        "packages/url/package.json",
+        "examples/with-afterjs/src/index.js",
+        "examples/with-firebase-admin/api/index.js",
+        "examples/with-firebase-admin/client/index.js",
+        "examples/with-firebase-admin/client/tags/App.js",
+        "examples/with-firebase-admin/index.js",
+        "examples/with-https/index.js",
+        "examples/with-morgan/index.js",
+        "examples/with-nextjs/pages/index.js",
+        "examples/with-nuxtjs/index.js",
+        "examples/with-sapper/routes/api/blog/index.js",
+        "examples/with-sapper/server.js",
+        "examples/with-sapper/templates/main.js",
+        "examples/with-serve-static/public/app.js",
+        "examples/with-sirv/index.js",
+        "examples/with-sirv/public/app.js",
+        "examples/with-socketio/index.js",
+        "examples/with-socketio/public/main.js",
+        "examples/with-uws/index.js",
+        "tests/util/index.js",
+        "bench/polka.js",
+        "examples/async-json/index.js",
+        "examples/sub-app/index.js",
+        "examples/with-afterjs/src/server.js",
+        "examples/with-apollo/index.js",
+        "examples/with-body-parser/index.js",
+        "examples/with-graphql/index.js",
+        "examples/with-morgan/items.js",
+        "examples/with-nextjs/index.js",
+        "examples/with-serve-static/index.js",
+        "examples/with-server-sent-events/index.js",
+        "packages/polka/index.js",
+        "packages/send-type/index.js",
+        "packages/send/index.js",
+        "packages/url/index.js",
+        "tests/polka.js",
+        "tests/send-type.js",
+        "tests/send.js",
+        "tests/url.js"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "Polka is a Node.js HTTP server and routing framework for developers building HTTP applications.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The repository is a Node.js project, and Polka's entry point implements an HTTP server with route and middleware handling."
+        },
+        {
+          "index": 1,
+          "claim": "Polka creates an HTTP server with route and middleware support.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Polka uses Node's HTTP module and implements routing and middleware in packages/polka/index.js."
+        },
+        {
+          "index": 2,
+          "claim": "The repository also includes helpers for typed and simple HTTP responses, plus a memoized request URL parser.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The repository includes @polka/send-type, @polka/send, and @polka/url; their package descriptions identify typed response handling, simple responses, and a memoized URL parser."
+        },
+        {
+          "index": 3,
+          "claim": "Its test suite uses Tape.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The test files import Tape, and the root test script runs them."
+        },
+        {
+          "index": 4,
+          "claim": "Create an HTTP server with route and middleware support",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Polka entry point creates an HTTP server and provides routing and middleware support."
+        },
+        {
+          "index": 5,
+          "claim": "Detect content types with a response helper",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "@polka/send-type is described as a response helper that detects and handles Content-Types."
+        },
+        {
+          "index": 6,
+          "claim": "Send simple HTTP responses with a helper",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "@polka/send is described as an extremely simple response helper."
+        },
+        {
+          "index": 7,
+          "claim": "Parse request URLs with memoization",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "@polka/url is described as a memoized req.url parser."
+        },
+        {
+          "index": 8,
+          "claim": "Mount sub-applications and middleware",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The sub-app example mounts a users application with middleware support."
+        },
+        {
+          "index": 9,
+          "claim": "Run automated tests with Tape",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root test script invokes Tape-based tests."
+        },
+        {
+          "index": 10,
+          "claim": "Tech Stack row — Layer: Backend, Technologies: Node.js",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The project is implemented in Node.js, as shown by its Node entry points and Node-based package scripts."
+        },
+        {
+          "index": 11,
+          "claim": "Tech Stack row — Layer: HTTP server and routing framework, Technologies: Polka",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package is named Polka and its entry point implements the HTTP server and routing framework."
+        },
+        {
+          "index": 12,
+          "claim": "Tech Stack row — Layer: Routing dependency, Technologies: trouter",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "packages/polka/package.json lists trouter as a dependency."
+        },
+        {
+          "index": 13,
+          "claim": "Tech Stack row — Layer: URL parsing dependency, Technologies: @polka/url",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "packages/polka/package.json lists @polka/url as a dependency."
+        },
+        {
+          "index": 14,
+          "claim": "Tech Stack row — Layer: Test framework, Technologies: Tape",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The test suite imports and uses Tape."
+        },
+        {
+          "index": 15,
+          "claim": "Installation command: `npm install`",
+          "verdict": "unverifiable",
+          "grounded": false,
+          "reason": "The provided root manifest does not define an install command, and the evidence does not establish an installation instruction."
+        },
+        {
+          "index": 16,
+          "claim": "`npm test` — defined in `package.json`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root package.json defines the test script as tape tests/*.js | tap-spec."
+        },
+        {
+          "index": 17,
+          "claim": "`lerna bootstrap` — defined in `package.json`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root package.json defines pretest as lerna bootstrap."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-render-legacy-ctx-real-polka-1796019449961",
+      "repoId": "real-polka",
+      "repoName": "polka",
+      "size": "medium",
+      "mode": "render-legacy-ctx",
+      "rep": 1,
+      "passedVerificationGates": true,
+      "passedRubric": true,
+      "passedTemplateChecks": true,
+      "passedAllGates": true,
+      "costUsd": 0.000684,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "inlineLineRefs": 0,
+        "qualityIssues": 0,
+        "rubricIssues": 0,
+        "rubricChecks": {
+          "hasDescription": true,
+          "hasInstall": true,
+          "hasUsage": true,
+          "noEmptySections": true
+        },
+        "hallucinationRate": 0,
+        "unverifiableRate": 0.0556,
+        "supportedCount": 17,
+        "contradictedCount": 0,
+        "unverifiableCount": 1,
+        "claimsCount": 18,
+        "readmeTokens": 1470
+      },
+      "rubricChecks": {
+        "hasDescription": true,
+        "hasInstall": true,
+        "hasUsage": true,
+        "noEmptySections": true
+      },
+      "rubricIssues": [],
+      "qualityIssues": [],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/ci.yml",
+        "examples/async-json/package.json",
+        "examples/sub-app/package.json",
+        "examples/with-afterjs/package.json",
+        "examples/with-apollo/package.json",
+        "examples/with-body-parser/package.json",
+        "examples/with-firebase-admin/client/package.json",
+        "examples/with-firebase-admin/package.json",
+        "examples/with-graphql/package.json",
+        "examples/with-https/package.json",
+        "examples/with-morgan/package.json",
+        "examples/with-nextjs/package.json",
+        "examples/with-nuxtjs/package.json",
+        "examples/with-sapper/package.json",
+        "examples/with-serve-static/package.json",
+        "examples/with-server-sent-events/package.json",
+        "examples/with-sirv/package.json",
+        "examples/with-socketio/package.json",
+        "examples/with-uws/package.json",
+        "license",
+        "package.json",
+        "packages/polka/package.json",
+        "packages/send-type/package.json",
+        "packages/send/package.json",
+        "packages/url/package.json",
+        "examples/with-afterjs/src/index.js",
+        "examples/with-firebase-admin/api/index.js",
+        "examples/with-firebase-admin/client/index.js",
+        "examples/with-firebase-admin/client/tags/App.js",
+        "examples/with-firebase-admin/index.js",
+        "examples/with-https/index.js",
+        "examples/with-morgan/index.js",
+        "examples/with-nextjs/pages/index.js",
+        "examples/with-nuxtjs/index.js",
+        "examples/with-sapper/routes/api/blog/index.js",
+        "examples/with-sapper/server.js",
+        "examples/with-sapper/templates/main.js",
+        "examples/with-serve-static/public/app.js",
+        "examples/with-sirv/index.js",
+        "examples/with-sirv/public/app.js",
+        "examples/with-socketio/index.js",
+        "examples/with-socketio/public/main.js",
+        "examples/with-uws/index.js",
+        "tests/util/index.js",
+        "bench/polka.js",
+        "examples/async-json/index.js",
+        "examples/sub-app/index.js",
+        "examples/with-afterjs/src/server.js",
+        "examples/with-apollo/index.js",
+        "examples/with-body-parser/index.js",
+        "examples/with-graphql/index.js",
+        "examples/with-morgan/items.js",
+        "examples/with-nextjs/index.js",
+        "examples/with-serve-static/index.js",
+        "examples/with-server-sent-events/index.js",
+        "packages/polka/index.js",
+        "packages/send-type/index.js",
+        "packages/send/index.js",
+        "packages/url/index.js",
+        "tests/polka.js",
+        "tests/send-type.js",
+        "tests/send.js",
+        "tests/url.js"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "Polka is a composable micro web server for Node.js applications.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Polka package description calls it a micro web server, and its Node.js HTTP server implementation is shown in packages/polka/index.js."
+        },
+        {
+          "index": 1,
+          "claim": "It routes HTTP requests and supports middleware and mounted sub-applications.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The implementation routes through its router superclass, supports middleware, and mounts Polka instances as sub-applications (packages/polka/index.js:26, 45–55)."
+        },
+        {
+          "index": 2,
+          "claim": "Polka provides a small HTTP server layer for handling routed requests in Node.js.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Polka extends a router and creates or accepts a Node.js HTTP server to handle requests (packages/polka/index.js:26, 65–68)."
+        },
+        {
+          "index": 3,
+          "claim": "It extends a router superclass, supports global and path-prefixed middleware, and can mount other Polka applications.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The cited implementation directly confirms the router superclass, global and path-prefixed middleware, and Polka sub-app mounting."
+        },
+        {
+          "index": 4,
+          "claim": "Its server parses request URLs with @polka/url, and Tape tests cover the server.",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Polka assigns @polka/url as its parser, and the repository's Tape test script runs tests/*.js (packages/polka/index.js:4; package.json:11)."
+        },
+        {
+          "index": 5,
+          "claim": "Route HTTP requests through a router superclass",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The implementation extends Router (packages/polka/index.js:26)."
+        },
+        {
+          "index": 6,
+          "claim": "Mount middleware globally or on path prefixes",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The use method supports global middleware and middleware on path prefixes (packages/polka/index.js:45–60)."
+        },
+        {
+          "index": 7,
+          "claim": "Mount Polka applications as sub-apps",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The use method recognizes Polka instances and stores them as mounted applications (packages/polka/index.js:53–55)."
+        },
+        {
+          "index": 8,
+          "claim": "Create or accept an HTTP server and start listening",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "listen creates an HTTP server if none was supplied, attaches the handler, and starts listening (packages/polka/index.js:65–68)."
+        },
+        {
+          "index": 9,
+          "claim": "Parse request query strings into req.query",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The handler parses the query string and assigns it to req.query (packages/polka/index.js:88–89)."
+        },
+        {
+          "index": 10,
+          "claim": "Configure error and unmatched-route handlers",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "Constructor options configure onError and onNoMatch handlers (packages/polka/index.js:35–36)."
+        },
+        {
+          "index": 11,
+          "claim": "Tech Stack row — Layer: Backend, Technologies: Node.js",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "This is a descriptive classification: the project is a Node.js server package, as confirmed by its Node.js HTTP implementation."
+        },
+        {
+          "index": 12,
+          "claim": "Tech Stack row — Layer: Composable micro web server, Technologies: Polka",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The package description identifies Polka as a micro web server, and its package name is polka."
+        },
+        {
+          "index": 13,
+          "claim": "Tech Stack row — Layer: Routing dependency, Technologies: trouter",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Polka manifest lists trouter as a dependency (packages/polka/package.json:15–18)."
+        },
+        {
+          "index": 14,
+          "claim": "Tech Stack row — Layer: Request URL parser, Technologies: @polka/url",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The Polka implementation imports @polka/url as its request parser (packages/polka/index.js:4)."
+        },
+        {
+          "index": 15,
+          "claim": "Tech Stack row — Layer: Test framework, Technologies: Tape",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root test command uses tape (package.json:11), and tests import the tape test utility."
+        },
+        {
+          "index": 16,
+          "claim": "Installation command: `npm install`",
+          "verdict": "unverifiable",
+          "grounded": false,
+          "reason": "The provided evidence does not establish an installation command for the Polka package; the root manifest is private and no install instructions are shown."
+        },
+        {
+          "index": 17,
+          "claim": "`tape tests/*.js | tap-spec` — defined in `package.json`",
+          "verdict": "supported",
+          "grounded": true,
+          "reason": "The root package.json defines this exact test command (line 11)."
+        }
+      ]
+    }
+  ]
+}
