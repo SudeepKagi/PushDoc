@@ -1,0 +1,222 @@
+{
+  "generatedAt": "2026-11-28T10:53:02.074Z",
+  "offline": true,
+  "repo": {
+    "repoId": "eval-large-mono",
+    "repoName": "large-monorepo",
+    "size": "large",
+    "totalFiles": 6,
+    "totalTokens": 229
+  },
+  "retrievalQueries": [
+    "feat: add Qdrant vector indexer and BullMQ worker apps/worker/src/indexer.js indexer.js"
+  ],
+  "hasCommitDiff": true,
+  "retrievedFiles": [
+    {
+      "chunkId": "eval-large-mono:apps/worker/src/indexer.js:0",
+      "filePath": "apps/worker/src/indexer.js",
+      "startLine": 1,
+      "endLine": 5,
+      "tokens": 52,
+      "bm25Score": 5.6551,
+      "reason": "changed-file"
+    },
+    {
+      "chunkId": "eval-large-mono:apps/api/src/index.js:0",
+      "filePath": "apps/api/src/index.js",
+      "startLine": 1,
+      "endLine": 8,
+      "tokens": 72,
+      "bm25Score": 2.7131,
+      "reason": "bm25-hit"
+    },
+    {
+      "chunkId": "eval-large-mono:apps/worker/src/queue.js:0",
+      "filePath": "apps/worker/src/queue.js",
+      "startLine": 1,
+      "endLine": 5,
+      "tokens": 43,
+      "bm25Score": 5.09,
+      "reason": "bm25-hit"
+    },
+    {
+      "chunkId": "eval-large-mono:.env.example:0",
+      "filePath": ".env.example",
+      "startLine": 1,
+      "endLine": 3,
+      "tokens": 12,
+      "bm25Score": 1.3516,
+      "reason": "bm25-hit"
+    },
+    {
+      "chunkId": "eval-large-mono:package.json:0",
+      "filePath": "package.json",
+      "startLine": 1,
+      "endLine": 8,
+      "tokens": 34,
+      "bm25Score": 0,
+      "reason": "fallback-order"
+    },
+    {
+      "chunkId": "eval-large-mono:.github/workflows/ci.yml:0",
+      "filePath": ".github/workflows/ci.yml",
+      "startLine": 1,
+      "endLine": 6,
+      "tokens": 16,
+      "bm25Score": 0,
+      "reason": "fallback-order"
+    }
+  ],
+  "droppedFiles": [],
+  "budget": {
+    "maxTokens": 20000,
+    "usedTokens": 229,
+    "remainingTokens": 19771
+  },
+  "anchors": {
+    "expectedManifests": [
+      "package.json",
+      ".github/workflows/ci.yml",
+      ".env.example"
+    ],
+    "expectedEntryPoints": [
+      "apps/api/src/index.js",
+      "apps/worker/src/queue.js",
+      "apps/worker/src/indexer.js"
+    ],
+    "includedAnchors": [
+      "package.json",
+      ".github/workflows/ci.yml",
+      ".env.example",
+      "apps/api/src/index.js",
+      "apps/worker/src/queue.js",
+      "apps/worker/src/indexer.js"
+    ],
+    "missingAnchors": []
+  },
+  "fullModeWithoutCommitDiff": {
+    "retrievalQueries": ["project architecture installation usage api"],
+    "retrievedFiles": [
+      {
+        "chunkId": "eval-large-mono:apps/api/src/index.js:0",
+        "filePath": "apps/api/src/index.js",
+        "startLine": 1,
+        "endLine": 8,
+        "tokens": 72,
+        "bm25Score": 1.2176,
+        "reason": "bm25-hit"
+      },
+      {
+        "chunkId": "eval-large-mono:.env.example:0",
+        "filePath": ".env.example",
+        "startLine": 1,
+        "endLine": 3,
+        "tokens": 12,
+        "bm25Score": 1.3516,
+        "reason": "bm25-hit"
+      },
+      {
+        "chunkId": "eval-large-mono:package.json:0",
+        "filePath": "package.json",
+        "startLine": 1,
+        "endLine": 8,
+        "tokens": 34,
+        "bm25Score": 0,
+        "reason": "fallback-order"
+      },
+      {
+        "chunkId": "eval-large-mono:.github/workflows/ci.yml:0",
+        "filePath": ".github/workflows/ci.yml",
+        "startLine": 1,
+        "endLine": 6,
+        "tokens": 16,
+        "bm25Score": 0,
+        "reason": "fallback-order"
+      },
+      {
+        "chunkId": "eval-large-mono:apps/worker/src/queue.js:0",
+        "filePath": "apps/worker/src/queue.js",
+        "startLine": 1,
+        "endLine": 5,
+        "tokens": 43,
+        "bm25Score": 0,
+        "reason": "fallback-order"
+      },
+      {
+        "chunkId": "eval-large-mono:apps/worker/src/indexer.js:0",
+        "filePath": "apps/worker/src/indexer.js",
+        "startLine": 1,
+        "endLine": 5,
+        "tokens": 52,
+        "bm25Score": 0,
+        "reason": "fallback-order"
+      }
+    ],
+    "anchors": {
+      "expectedManifests": [
+        "package.json",
+        ".github/workflows/ci.yml",
+        ".env.example"
+      ],
+      "expectedEntryPoints": [
+        "apps/api/src/index.js",
+        "apps/worker/src/queue.js",
+        "apps/worker/src/indexer.js"
+      ],
+      "includedAnchors": [
+        "package.json",
+        ".github/workflows/ci.yml",
+        ".env.example",
+        "apps/api/src/index.js",
+        "apps/worker/src/queue.js",
+        "apps/worker/src/indexer.js"
+      ],
+      "missingAnchors": []
+    },
+    "tokensUsed": 229
+  },
+  "gatesPassed": true,
+  "failedGates": [],
+  "sampledClaims": [
+    {
+      "index": 0,
+      "text": "Monorepo indexing API and BullMQ worker backed by Qdrant."
+    },
+    {
+      "index": 1,
+      "text": "Splits HTTP ingestion endpoints and background Qdrant vector indexing across monorepo apps."
+    },
+    {
+      "index": 2,
+      "text": "Accepts indexing requests at /repos/:id/index (`apps/api/src/index.js:4`)"
+    },
+    {
+      "index": 3,
+      "text": "Indexes repository vectors into Qdrant (`apps/worker/src/indexer.js:2`)"
+    },
+    {
+      "index": 4,
+      "text": "API requests enqueue jobs onto BullMQ for asynchronous Qdrant indexing."
+    },
+    {
+      "index": 5,
+      "text": "Review and configure the environment variables below as needed before starting."
+    },
+    {
+      "index": 6,
+      "text": "`pnpm dev` — documented at `package.json:3`"
+    },
+    {
+      "index": 7,
+      "text": "`pnpm build` — documented at `package.json:3`"
+    },
+    {
+      "index": 8,
+      "text": "`pnpm test` — documented at `package.json:3`"
+    }
+  ],
+  "judgeHallucinationRate": 0,
+  "flaggedClaims": [],
+  "generatedReadme": "<div align=\"center\">\n\n<img src=\"https://capsule-render.vercel.app/api?type=waving&color=0:000000,100:DC382D&height=140&section=header\" alt=\"Decorative gradient banner\" width=\"100%\" />\n\n# large-monorepo\n\nMonorepo indexing API and BullMQ worker backed by Qdrant.\n\n![Last Commit](https://img.shields.io/github/last-commit/eval-org/large-monorepo?style=flat-square) ![Top Language](https://img.shields.io/github/languages/top/eval-org/large-monorepo?style=flat-square) ![Build](https://img.shields.io/github/actions/workflow/status/eval-org/large-monorepo/ci.yml?style=flat-square)\n\n</div>\n\n## Table of Contents\n\n- [Overview](#overview)\n- [Features](#features)\n- [Tech Stack](#tech-stack)\n- [Architecture](#architecture)\n- [Installation](#installation)\n- [Configuration](#configuration)\n- [API Reference](#api-reference)\n- [Usage](#usage)\n- [Project Structure](#project-structure)\n- [Tests](#tests)\n\n## Overview\n\nSplits HTTP ingestion endpoints and background Qdrant vector indexing across monorepo apps.\n\n## Features\n\n- Accepts indexing requests at /repos/:id/index (`apps/api/src/index.js:4`)\n- Indexes repository vectors into Qdrant (`apps/worker/src/indexer.js:2`)\n\n## Tech Stack\n\n| Layer | Technologies |\n| --- | --- |\n| Backend | ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white) |\n| Database | ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) |\n\n## Architecture\n\nAPI requests enqueue jobs onto BullMQ for asynchronous Qdrant indexing.\n\n```mermaid\nflowchart LR\n  apps_api[\"API Server\"]\n  apps_worker[\"Index Worker\"]\n  apps_api -->|\"imports\"| apps_worker\n```\n\n- `apps_api` — `apps/api`\n- `apps_worker` — `apps/worker`\n\n## Installation\n\n```bash\ngit clone https://github.com/eval-org/large-monorepo.git\ncd large-monorepo\npnpm dev\n```\n\n## Configuration\n\n> [!IMPORTANT]\n> Review and configure the environment variables below as needed before starting.\n\n<details>\n<summary>Environment variables (2)</summary>\n\n| Variable | Default | Description |\n| --- | --- | --- |\n| `API_PORT` | `3000` | API HTTP port |\n| `QDRANT_URL` | `http://localhost:6333` | Qdrant endpoint |\n\n</details>\n\n## API Reference\n\n<details>\n<summary>Endpoints (1)</summary>\n\n| Method | Path | Description |\n| --- | --- | --- |\n| `POST` | `/repos/:id/index` | Queue repository vector indexing |\n\n</details>\n\n## Usage\n\n- `pnpm dev` — documented at `package.json:3`\n- `pnpm build` — documented at `package.json:3`\n- `pnpm test` — documented at `package.json:3`\n\n## Project Structure\n\n<details>\n<summary>Directory layout (depth 2)</summary>\n\n```\n├── package.json\n├── .github/workflows/ci.yml\n├── apps/api/src/index.js\n├── apps/worker/src/queue.js\n├── apps/worker/src/indexer.js\n├── .env.example\n```\n\n</details>\n\n## Tests\n\n```bash\npnpm test\n```\n\n<img src=\"https://capsule-render.vercel.app/api?type=waving&color=0:000000,100:DC382D&height=100&section=footer\" alt=\"\" width=\"100%\" />\n"
+}

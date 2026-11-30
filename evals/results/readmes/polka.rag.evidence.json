@@ -1,0 +1,185 @@
+{
+  "repoName": "polka",
+  "arm": "rag",
+  "generatedAt": "2026-11-30T03:43:10.560Z",
+  "projectType": "library",
+  "features": [
+    {
+      "index": 0,
+      "description": "Creates an HTTP server with route and middleware support.",
+      "evidence": "packages/polka/index.js:1"
+    },
+    {
+      "index": 1,
+      "description": "Includes a response helper that detects content types.",
+      "evidence": "packages/send-type/package.json:4"
+    },
+    {
+      "index": 2,
+      "description": "Includes a simple HTTP response helper.",
+      "evidence": "packages/send/package.json:4"
+    },
+    {
+      "index": 3,
+      "description": "Includes a memoized request URL parser.",
+      "evidence": "packages/url/package.json:4"
+    },
+    {
+      "index": 4,
+      "description": "Supports mounting sub-applications and middleware.",
+      "evidence": "examples/sub-app/index.js:14"
+    },
+    {
+      "index": 5,
+      "description": "Includes automated tests using Tape.",
+      "evidence": "package.json:11"
+    }
+  ],
+  "entryPoints": [
+    {
+      "command": "npm test",
+      "scriptKey": "test",
+      "evidence": "package.json:11"
+    },
+    {
+      "command": "lerna bootstrap",
+      "scriptKey": "pretest",
+      "evidence": "package.json:9"
+    },
+    {
+      "command": "node index",
+      "scriptKey": "start",
+      "evidence": "examples/async-json/package.json:3"
+    },
+    {
+      "command": "node index.js",
+      "scriptKey": "dev",
+      "evidence": "examples/with-nextjs/package.json:3"
+    },
+    {
+      "command": "next build",
+      "scriptKey": "build",
+      "evidence": "examples/with-nextjs/package.json:4"
+    },
+    {
+      "command": "razzle start",
+      "scriptKey": "start",
+      "evidence": "examples/with-afterjs/package.json:3"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Node.js",
+      "role": "JavaScript runtime",
+      "evidence": "packages/polka/index.js:1"
+    },
+    {
+      "name": "Polka",
+      "role": "HTTP server and routing framework",
+      "evidence": "packages/polka/package.json:4"
+    },
+    {
+      "name": "trouter",
+      "role": "Routing dependency",
+      "evidence": "packages/polka/package.json:17"
+    },
+    {
+      "name": "@polka/url",
+      "role": "URL parsing dependency",
+      "evidence": "packages/polka/package.json:16"
+    },
+    {
+      "name": "Tape",
+      "role": "Test framework",
+      "evidence": "package.json:17"
+    }
+  ],
+  "envVars": [
+    {
+      "name": "PORT",
+      "defaultValue": "3000",
+      "description": "HTTP server listen port.",
+      "evidence": "examples/async-json/index.js:5"
+    },
+    {
+      "name": "NODE_ENV",
+      "defaultValue": null,
+      "description": "Selects the Next.js runtime mode.",
+      "evidence": "examples/with-nextjs/index.js:4"
+    },
+    {
+      "name": "RAZZLE_ASSETS_MANIFEST",
+      "defaultValue": null,
+      "description": "Path to the Razzle assets manifest.",
+      "evidence": "examples/with-afterjs/src/server.js:6"
+    },
+    {
+      "name": "RAZZLE_PUBLIC_DIR",
+      "defaultValue": null,
+      "description": "Public assets directory.",
+      "evidence": "examples/with-afterjs/src/server.js:7"
+    }
+  ],
+  "apiRoutes": [
+    {
+      "method": "GET",
+      "path": "/:type?",
+      "description": "Fetches a selected Hacker News API feed.",
+      "evidence": "examples/async-json/index.js:13"
+    },
+    {
+      "method": "POST",
+      "path": "/graphql",
+      "description": "Serves GraphQL requests through Apollo.",
+      "evidence": "examples/with-apollo/index.js:38"
+    },
+    {
+      "method": "GET",
+      "path": "/graphiql",
+      "description": "Serves the GraphiQL interface.",
+      "evidence": "examples/with-apollo/index.js:41"
+    },
+    {
+      "method": "POST",
+      "path": "/",
+      "description": "Runs a GraphQL query from the request body.",
+      "evidence": "examples/with-graphql/index.js:34"
+    },
+    {
+      "method": "POST",
+      "path": "/",
+      "description": "Echoes parsed JSON request bodies.",
+      "evidence": "examples/with-body-parser/index.js:7"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "description": "Returns a health-check response.",
+      "evidence": "examples/with-serve-static/index.js:10"
+    },
+    {
+      "method": "GET",
+      "path": "/subscribe",
+      "description": "Streams server-sent events.",
+      "evidence": "examples/with-server-sent-events/index.js:10"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "description": "Returns the item collection.",
+      "evidence": "examples/with-morgan/items.js:5"
+    },
+    {
+      "method": "POST",
+      "path": "/",
+      "description": "Creates an item.",
+      "evidence": "examples/with-morgan/items.js:8"
+    },
+    {
+      "method": "GET",
+      "path": "/:id",
+      "description": "Returns an item by identifier.",
+      "evidence": "examples/with-morgan/items.js:11"
+    }
+  ]
+}

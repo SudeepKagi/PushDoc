@@ -1,0 +1,102 @@
+{
+  "repoName": "koa",
+  "arm": "rag",
+  "generatedAt": "2026-11-30T03:53:35.209Z",
+  "projectType": "library",
+  "features": [
+    {
+      "index": 0,
+      "description": "Exports the Koa application class from lib/application.js.",
+      "evidence": "package.json:5"
+    },
+    {
+      "index": 1,
+      "description": "Composes middleware and creates HTTP servers.",
+      "evidence": "lib/application.js:15"
+    },
+    {
+      "index": 2,
+      "description": "Provides request, response, and context modules.",
+      "evidence": "lib/application.js:19"
+    },
+    {
+      "index": 3,
+      "description": "Includes benchmarks for application, request, response, and query parsing.",
+      "evidence": "tests/bench/index.js:11"
+    }
+  ],
+  "entryPoints": [
+    {
+      "command": "node tests/bench",
+      "scriptKey": "bench",
+      "evidence": "package.json:18"
+    },
+    {
+      "command": "node --test",
+      "scriptKey": "test",
+      "evidence": "package.json:19"
+    },
+    {
+      "command": "c8 --reporter=lcov --reporter=text-summary npm test --",
+      "scriptKey": "test:coverage",
+      "evidence": "package.json:20"
+    },
+    {
+      "command": "standard",
+      "scriptKey": "lint",
+      "evidence": "package.json:21"
+    },
+    {
+      "command": "standard --fix",
+      "scriptKey": "lint:fix",
+      "evidence": "package.json:22"
+    },
+    {
+      "command": "gen-esm-wrapper . ./dist/koa.mjs",
+      "scriptKey": "build",
+      "evidence": "package.json:25"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Node.js",
+      "role": "JavaScript runtime and built-in HTTP server",
+      "evidence": "lib/application.js:11"
+    },
+    {
+      "name": "Koa",
+      "role": "Web application framework",
+      "evidence": "package.json:4"
+    },
+    {
+      "name": "koa-compose",
+      "role": "Middleware composition",
+      "evidence": "lib/application.js:15"
+    },
+    {
+      "name": "Node.js test runner",
+      "role": "Unit and benchmark tests",
+      "evidence": "package.json:19"
+    },
+    {
+      "name": "tinybench",
+      "role": "Benchmark measurements",
+      "evidence": "tests/utils/http.js:46"
+    }
+  ],
+  "envVars": [
+    {
+      "name": "GITHUB_ACTIONS",
+      "defaultValue": null,
+      "description": "Determines whether benchmark settings use CI profiles.",
+      "evidence": "tests/utils/http.js:14"
+    },
+    {
+      "name": "GITHUB_EVENT_NAME",
+      "defaultValue": null,
+      "description": "Selects pull-request benchmark settings.",
+      "evidence": "tests/utils/http.js:14"
+    }
+  ],
+  "apiRoutes": []
+}

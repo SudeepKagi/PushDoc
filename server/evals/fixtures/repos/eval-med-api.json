@@ -1,0 +1,96 @@
+{
+  "fact-sheet": {
+    "projectType": "api",
+    "stack": [
+      { "name": "Express", "role": "Backend", "evidence": "src/server.js:1" },
+      {
+        "name": "Redis",
+        "role": "Database",
+        "evidence": "src/services/orders.service.js:1"
+      }
+    ],
+    "entryPoints": [
+      {
+        "command": "npm run dev",
+        "scriptKey": "dev",
+        "evidence": "package.json:3"
+      },
+      {
+        "command": "npm run test",
+        "scriptKey": "test",
+        "evidence": "package.json:3"
+      }
+    ],
+    "envVars": [
+      {
+        "name": "PORT",
+        "defaultValue": "4000",
+        "description": "HTTP server port",
+        "evidence": "src/server.js:5"
+      },
+      {
+        "name": "REDIS_URL",
+        "defaultValue": "redis://localhost:6379",
+        "description": "Redis connection URI",
+        "evidence": "src/services/orders.service.js:2"
+      },
+      {
+        "name": "JWT_SECRET",
+        "defaultValue": null,
+        "description": "Auth secret",
+        "evidence": ".env.example:3"
+      }
+    ],
+    "apiRoutes": [
+      {
+        "method": "GET",
+        "path": "/v1/orders/:id",
+        "description": "Fetch cached order by ID",
+        "evidence": "src/routes/orders.js:4"
+      }
+    ],
+    "features": [
+      {
+        "description": "Serves cached order lookups via Redis",
+        "evidence": "src/services/orders.service.js:3"
+      }
+    ],
+    "mermaidNodes": [
+      { "id": "server", "label": "Express App", "filePath": "src/server.js" },
+      {
+        "id": "routes",
+        "label": "Orders Router",
+        "filePath": "src/routes/orders.js"
+      },
+      {
+        "id": "services",
+        "label": "Orders Service",
+        "filePath": "src/services/orders.service.js"
+      }
+    ],
+    "mermaidEdges": [],
+    "hasLicense": false,
+    "licenseType": null,
+    "hasTests": true,
+    "testRunner": "vitest",
+    "hasCI": false,
+    "ciWorkflowFile": null
+  },
+  "prose-slots": {
+    "tagline": "Express order API with Redis read-through caching.",
+    "overview": "Routes /v1/orders requests through Express to a Redis-backed order lookup service.",
+    "features": [
+      {
+        "index": 0,
+        "text": "Retrieves orders from Redis cache before falling back"
+      }
+    ],
+    "howItWorks": "Express dispatches /v1/orders/:id requests to the orders router and service."
+  },
+  "eval-judge": {
+    "judgments": [
+      { "index": 0, "grounded": true, "reason": "Matches orders service" }
+    ]
+  },
+  "eval-legacy": "# medium-node-api\n\nRun `npm run migrate` and configure `MONGO_URI` in `src/db/missing.js`."
+}

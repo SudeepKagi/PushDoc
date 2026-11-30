@@ -1,0 +1,1376 @@
+{
+  "generatedAt": "2026-11-30T03:19:05.318Z",
+  "mode": "judge-only",
+  "repos": [
+    {
+      "repoId": "real-clsx",
+      "repoName": "clsx",
+      "size": "small",
+      "source": "https://github.com/lukeed/clsx",
+      "commitSha": "925494cf31bcd97d3337aacd34e659e80cae7fe2",
+      "fileCount": 12,
+      "tokenCount": 3355
+    },
+    {
+      "repoId": "real-records",
+      "repoName": "records",
+      "size": "small",
+      "source": "https://github.com/kennethreitz/records",
+      "commitSha": "ea4273695cee6da42edf1cb294d1f2a4505470fc",
+      "fileCount": 15,
+      "tokenCount": 8293
+    },
+    {
+      "repoId": "real-json-server",
+      "repoName": "json-server",
+      "size": "medium",
+      "source": "https://github.com/typicode/json-server",
+      "commitSha": "89a34a44b7a6a5311dc84f3b8a1b8b45c0905aea",
+      "fileCount": 25,
+      "tokenCount": 12255
+    }
+  ],
+  "spendSummary": {
+    "totalUsd": 0.114193,
+    "todayUsd": 0.014291,
+    "hardCapUsd": 1,
+    "dailyCapUsd": 0.2,
+    "perRunCapUsd": 0.02,
+    "remainingHardCapUsd": 0.885807,
+    "remainingDailyCapUsd": 0.185709,
+    "circuitOpen": false,
+    "circuitTtlSeconds": 0
+  },
+  "results": [
+    {
+      "runId": "eval-judgeonly-legacy-real-clsx-1796008681837",
+      "repoId": "real-clsx",
+      "repoName": "clsx",
+      "size": "small",
+      "mode": "legacy",
+      "rep": 1,
+      "passedAllGates": false,
+      "costUsd": 0.001065,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "qualityIssues": 2,
+        "hallucinationRate": 0,
+        "claimsCount": 18,
+        "readmeTokens": 789
+      },
+      "qualityIssues": [
+        {
+          "target": "API",
+          "message": "Empty section \"## API\""
+        },
+        {
+          "target": "Overview",
+          "message": "Missing required section \"Overview\" for projectType \"library\""
+        }
+      ],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/ci.yml",
+        "bench/package.json",
+        "license",
+        "package.json",
+        "src/index.js",
+        "src/lite.js",
+        "test/classnames.js",
+        "test/index.js",
+        "test/lite.js",
+        "bench/index.js"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "A small JavaScript utility for building `className` strings from strings, numbers, arrays, and objects.",
+          "grounded": true,
+          "reason": "The package describes clsx as a utility for constructing className strings, and the implementation handles strings, numbers, arrays, and objects."
+        },
+        {
+          "index": 1,
+          "claim": "Use `clsx` for conditional class names, or `clsx/lite` when you only need string inputs.",
+          "grounded": true,
+          "reason": "The main implementation handles conditional values; the lite implementation only appends string arguments and ignores other types."
+        },
+        {
+          "index": 2,
+          "claim": "🧩 Combine strings and numbers into a space-separated class string",
+          "grounded": true,
+          "reason": "The main function converts truthy strings and numbers to text and joins values with spaces."
+        },
+        {
+          "index": 3,
+          "claim": "🔀 Include object keys whose values are truthy",
+          "grounded": true,
+          "reason": "Object keys are added when their values are truthy."
+        },
+        {
+          "index": 4,
+          "claim": "🪆 Flatten nested arrays of class values",
+          "grounded": true,
+          "reason": "The main implementation recursively processes nested arrays."
+        },
+        {
+          "index": 5,
+          "claim": "🎯 Use `clsx/lite` to join string arguments while ignoring non-strings",
+          "grounded": true,
+          "reason": "The lite implementation joins string arguments and does not include non-string arguments."
+        },
+        {
+          "index": 6,
+          "claim": "📦 Import default or named `clsx` exports, with TypeScript declarations",
+          "grounded": true,
+          "reason": "The source exports clsx as both default and named exports, and the package manifest references TypeScript declaration files."
+        },
+        {
+          "index": 7,
+          "claim": "Tech Stack row — Layer: Runtime, Technologies: JavaScript Node.js",
+          "grounded": true,
+          "reason": "The implementation is JavaScript, and the package manifest specifies a Node.js engine requirement."
+        },
+        {
+          "index": 8,
+          "claim": "Tech Stack row — Layer: Types, Technologies: TypeScript",
+          "grounded": true,
+          "reason": "The repository includes TypeScript declaration files, and the manifest identifies them as the package's type declarations."
+        },
+        {
+          "index": 9,
+          "claim": "Tech Stack row — Layer: Testing, Technologies: uvu",
+          "grounded": true,
+          "reason": "The package manifest uses uvu in its test script and lists it as a development dependency."
+        },
+        {
+          "index": 10,
+          "claim": "Install the project dependencies from the repository root:",
+          "grounded": true,
+          "reason": "The repository-root package manifest defines the project dependencies and scripts, and CI runs npm install."
+        },
+        {
+          "index": 11,
+          "claim": "Installation command: `npm install`",
+          "grounded": true,
+          "reason": "The CI workflow runs npm install."
+        },
+        {
+          "index": 12,
+          "claim": "Import the default export to combine conditional class values:",
+          "grounded": true,
+          "reason": "The main module provides a default clsx function that combines conditional class values."
+        },
+        {
+          "index": 13,
+          "claim": "The main function also has a named `clsx` export.",
+          "grounded": true,
+          "reason": "The main source exports clsx as both a named and default function."
+        },
+        {
+          "index": 14,
+          "claim": "The `clsx/lite` entry accepts strings and ignores other input types:",
+          "grounded": true,
+          "reason": "The lite implementation includes string arguments and ignores non-strings."
+        },
+        {
+          "index": 15,
+          "claim": "Returns a string formed from the supplied class values.",
+          "grounded": true,
+          "reason": "Both implementations return strings assembled from the accepted supplied values."
+        },
+        {
+          "index": 16,
+          "claim": "`clsx(...inputs)` row — Input: String or number, Behavior: Adds its value when truthy",
+          "grounded": true,
+          "reason": "The main implementation adds truthy string and number inputs to the output."
+        },
+        {
+          "index": 17,
+          "claim": "`clsx(...inputs)` row — Input: Object, Behavior: Adds keys with truthy values",
+          "grounded": true,
+          "reason": "The main implementation adds object keys when their associated values are truthy."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-rag-real-clsx-1796008693943",
+      "repoId": "real-clsx",
+      "repoName": "clsx",
+      "size": "small",
+      "mode": "rag",
+      "rep": 1,
+      "passedAllGates": true,
+      "costUsd": 0.001102,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "qualityIssues": 0,
+        "hallucinationRate": 0.1176,
+        "claimsCount": 17,
+        "readmeTokens": 843
+      },
+      "qualityIssues": [],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/ci.yml",
+        "bench/package.json",
+        "license",
+        "package.json",
+        "src/index.js",
+        "src/lite.js",
+        "test/classnames.js",
+        "test/index.js",
+        "test/lite.js",
+        "bench/index.js"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "clsx is a JavaScript library for building class-name strings from values.",
+          "grounded": true,
+          "reason": "The package description identifies clsx as a utility for constructing className strings conditionally."
+        },
+        {
+          "index": 1,
+          "claim": "Use its main utility or its lite variant to compose class names.",
+          "grounded": true,
+          "reason": "The package exports separate main and ./lite entry points, implemented in src/index.js and src/lite.js."
+        },
+        {
+          "index": 2,
+          "claim": "clsx builds class-name strings from truthy strings, numbers, object keys, and nested arrays.",
+          "grounded": true,
+          "reason": "The main implementation handles truthy strings and numbers, truthy object keys, and recursively nested arrays."
+        },
+        {
+          "index": 3,
+          "claim": "Its lite variant joins truthy string arguments and ignores non-strings.",
+          "grounded": true,
+          "reason": "The lite implementation appends truthy string arguments and does not append non-string arguments."
+        },
+        {
+          "index": 4,
+          "claim": "The package provides these utilities as separate modules, with tests for each utility and compatibility tests for the main utility.",
+          "grounded": true,
+          "reason": "The repository has separate main and lite source files and corresponding tests; test/classnames.js identifies itself as compatibility checks."
+        },
+        {
+          "index": 5,
+          "claim": "Build class-name strings from truthy strings, numbers, object keys, and recursively nested arrays (`src/index.js:4`)",
+          "grounded": true,
+          "reason": "src/index.js handles strings and numbers, truthy object keys, and recursively processes nested arrays."
+        },
+        {
+          "index": 6,
+          "claim": "Join truthy string arguments while ignoring non-string values (`src/lite.js:4`)",
+          "grounded": true,
+          "reason": "src/lite.js processes truthy string arguments and ignores non-strings."
+        },
+        {
+          "index": 7,
+          "claim": "Tech Stack row — Layer: Language, Technologies: JavaScript",
+          "grounded": true,
+          "reason": "The repository's source files are JavaScript."
+        },
+        {
+          "index": 8,
+          "claim": "Tech Stack row — Layer: Test runner, Technologies: uvu",
+          "grounded": true,
+          "reason": "uvu is listed as a development dependency and is used by the test files."
+        },
+        {
+          "index": 9,
+          "claim": "Tech Stack row — Layer: Build dependency, Technologies: terser",
+          "grounded": false,
+          "reason": "terser is listed as a development dependency, but the provided evidence does not establish that it is used as a build dependency."
+        },
+        {
+          "index": 10,
+          "claim": "Installation command: `node bin`",
+          "grounded": false,
+          "reason": "The manifest defines node bin as the build command, not an installation command."
+        },
+        {
+          "index": 11,
+          "claim": "`node bin` — documented at `package.json:42`",
+          "grounded": true,
+          "reason": "package.json line 42 defines the build script as node bin."
+        },
+        {
+          "index": 12,
+          "claim": "`uvu -r esm test` — documented at `package.json:43`",
+          "grounded": true,
+          "reason": "package.json line 43 defines the test script as uvu -r esm test."
+        },
+        {
+          "index": 13,
+          "claim": "The main utility in `src/index.js` is tested by `test/index.js` and `test/classnames.js`; the lite utility in `src/lite.js` is tested by `test/lite.js`.",
+          "grounded": true,
+          "reason": "The tests import the main source in test/index.js and test/classnames.js, and the lite source in test/lite.js."
+        },
+        {
+          "index": 14,
+          "claim": "`package.json` contains the package configuration.",
+          "grounded": true,
+          "reason": "package.json contains the package's name, version, entry points, scripts, and dependencies."
+        },
+        {
+          "index": 15,
+          "claim": "Tests command: `uvu -r esm test`",
+          "grounded": true,
+          "reason": "package.json defines uvu -r esm test as the test script."
+        },
+        {
+          "index": 16,
+          "claim": "Licensed under the **MIT** license.",
+          "grounded": true,
+          "reason": "The repository includes an MIT License."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-render-legacy-ctx-real-clsx-1796008701166",
+      "repoId": "real-clsx",
+      "repoName": "clsx",
+      "size": "small",
+      "mode": "render-legacy-ctx",
+      "rep": 1,
+      "passedAllGates": true,
+      "costUsd": 0.000956,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "qualityIssues": 0,
+        "hallucinationRate": 0.0625,
+        "claimsCount": 16,
+        "readmeTokens": 819
+      },
+      "qualityIssues": [],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/ci.yml",
+        "bench/package.json",
+        "license",
+        "package.json",
+        "src/index.js",
+        "src/lite.js",
+        "test/classnames.js",
+        "test/index.js",
+        "test/lite.js",
+        "bench/index.js"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "clsx builds class-name strings for JavaScript projects.",
+          "grounded": true,
+          "reason": "The package description identifies clsx as a utility for constructing className strings, and src/index.js implements it."
+        },
+        {
+          "index": 1,
+          "claim": "It also provides a lite variant for string arguments.",
+          "grounded": true,
+          "reason": "The package exports a ./lite entry point, and src/lite.js processes string arguments only."
+        },
+        {
+          "index": 2,
+          "claim": "clsx converts supported values into space-separated class-name strings, with a lite variant that accepts only strings.",
+          "grounded": true,
+          "reason": "src/index.js handles strings, numbers, truthy object properties, and recursively nested arrays, joining output with spaces; src/lite.js accepts only strings."
+        },
+        {
+          "index": 3,
+          "claim": "The package includes JavaScript implementations, TypeScript declarations, and tests for both utilities.",
+          "grounded": true,
+          "reason": "The repository contains JavaScript implementations, clsx.d.ts, and tests for both the main and lite utilities."
+        },
+        {
+          "index": 4,
+          "claim": "Build a space-separated class-name string from truthy strings, numbers, objects, and recursively nested arrays (`src/index.js:4`)",
+          "grounded": true,
+          "reason": "src/index.js converts truthy strings and numbers, truthy object keys, and recursively nested array values into space-separated output."
+        },
+        {
+          "index": 5,
+          "claim": "Join truthy string arguments while ignoring non-strings (`src/lite.js:1`)",
+          "grounded": true,
+          "reason": "src/lite.js joins truthy string arguments and ignores non-strings."
+        },
+        {
+          "index": 6,
+          "claim": "Tech Stack row — Layer: Language, Technologies: JavaScript",
+          "grounded": true,
+          "reason": "The implementations are JavaScript source files."
+        },
+        {
+          "index": 7,
+          "claim": "Tech Stack row — Layer: Provides types for the class-name utility, Technologies: TypeScript declarations",
+          "grounded": true,
+          "reason": "The package manifest points to clsx.d.ts, and that declaration file is present."
+        },
+        {
+          "index": 8,
+          "claim": "Tech Stack row — Layer: Runs the test suite, Technologies: uvu",
+          "grounded": true,
+          "reason": "The test scripts use uvu, and the package manifest declares uvu as a development dependency."
+        },
+        {
+          "index": 9,
+          "claim": "Installation command: `node bin`",
+          "grounded": false,
+          "reason": "`node bin` is the build command in package.json, not an installation command."
+        },
+        {
+          "index": 10,
+          "claim": "`node bin` — documented at `package.json:42`",
+          "grounded": true,
+          "reason": "package.json line 42 documents `node bin` as the build script."
+        },
+        {
+          "index": 11,
+          "claim": "`uvu -r esm test` — documented at `package.json:43`",
+          "grounded": true,
+          "reason": "package.json line 43 documents `uvu -r esm test` as the test script."
+        },
+        {
+          "index": 12,
+          "claim": "Core and compatibility tests exercise the main class-name utility, while lite tests exercise the lite utility.",
+          "grounded": true,
+          "reason": "test/index.js imports and tests the main utility; test/classnames.js adds compatibility tests for it; test/lite.js tests the lite utility."
+        },
+        {
+          "index": 13,
+          "claim": "Type declarations describe the package’s types.",
+          "grounded": true,
+          "reason": "The repository includes clsx.d.ts, and package.json identifies it as the types entry point."
+        },
+        {
+          "index": 14,
+          "claim": "Tests command: `uvu -r esm test`",
+          "grounded": true,
+          "reason": "package.json defines the test command as `uvu -r esm test`."
+        },
+        {
+          "index": 15,
+          "claim": "Licensed under the **MIT** license.",
+          "grounded": true,
+          "reason": "The license file explicitly states that this software is distributed under the MIT License."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-legacy-real-json-server-1796008706589",
+      "repoId": "real-json-server",
+      "repoName": "json-server",
+      "size": "medium",
+      "mode": "legacy",
+      "rep": 1,
+      "passedAllGates": false,
+      "costUsd": 0.002542,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "qualityIssues": 1,
+        "hallucinationRate": 0.1667,
+        "claimsCount": 18,
+        "readmeTokens": 1387
+      },
+      "qualityIssues": [
+        {
+          "target": "Overview",
+          "message": "Missing required section \"Overview\" for projectType \"api\""
+        }
+      ],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/node.js.yml",
+        ".github/workflows/publish.yml",
+        "LICENSE",
+        "package.json",
+        "fixtures/db.json",
+        "schema.json",
+        "src/adapters/normalized-adapter.ts",
+        "src/adapters/observer.ts",
+        "src/app.test.ts",
+        "src/app.ts",
+        "src/bin.ts",
+        "src/matches-where.test.ts",
+        "src/matches-where.ts",
+        "src/paginate.test.ts",
+        "src/paginate.ts",
+        "src/parse-where.test.ts",
+        "src/parse-where.ts",
+        "src/random-id.ts",
+        "src/service.test.ts",
+        "src/service.ts",
+        "src/where-operators.ts",
+        "tsconfig.json"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "Serve a JSON file as a local REST API for prototyping and testing.",
+          "grounded": true,
+          "reason": "The package description keywords indicate REST/prototyping use, and the CLI loads a database file and starts the API server."
+        },
+        {
+          "index": 1,
+          "claim": "Run it from the command line or use its app factory with a `lowdb` database.",
+          "grounded": true,
+          "reason": "The CLI is defined in src/bin.ts, and src/app.ts exports createApp(db: Low<Data>)."
+        },
+        {
+          "index": 2,
+          "claim": "📄 Load JSON and JSON5 files as a database",
+          "grounded": true,
+          "reason": "The CLI uses JSONFile for regular files and DataFile with JSON5 parsing for files ending in .json5."
+        },
+        {
+          "index": 3,
+          "claim": "🔄 Watch the database file for changes outside production",
+          "grounded": true,
+          "reason": "Outside production, the CLI watches the file with chokidar and reloads the database on change."
+        },
+        {
+          "index": 4,
+          "claim": "🌐 Expose collection and item routes for reading and modifying data",
+          "grounded": true,
+          "reason": "The app defines collection GET and mutation routes, item GET/PUT/PATCH/DELETE routes, and the service implements those operations."
+        },
+        {
+          "index": 5,
+          "claim": "🔎 Filter, sort, paginate, and embed related data in collection queries",
+          "grounded": true,
+          "reason": "Collection requests pass filters, sort, page/perPage, and embed options to the service, which applies them."
+        },
+        {
+          "index": 6,
+          "claim": "🗂️ Serve files from `public` and additional static directories",
+          "grounded": true,
+          "reason": "The app serves the public directory and any additional directories passed through the static option."
+        },
+        {
+          "index": 7,
+          "claim": "🧩 Create an app with `createApp` and a `lowdb` database",
+          "grounded": true,
+          "reason": "createApp is exported and takes a Low<Data> database."
+        },
+        {
+          "index": 8,
+          "claim": "Tech Stack row — Layer: Backend, Technologies: TypeScript Node.js",
+          "grounded": true,
+          "reason": "The source is TypeScript and the package requires Node.js >=22.12.0; it is a backend HTTP server."
+        },
+        {
+          "index": 9,
+          "claim": "The CLI reads and observes the data file, then passes the database to the app.",
+          "grounded": true,
+          "reason": "The CLI creates the lowdb database with an observing normalized adapter, reads it, and supplies it to createApp."
+        },
+        {
+          "index": 10,
+          "claim": "The app uses a service to handle collection and item requests.",
+          "grounded": true,
+          "reason": "createApp constructs a Service and uses it to handle collection and item requests."
+        },
+        {
+          "index": 11,
+          "claim": "Node.js `>=22.12.0`",
+          "grounded": true,
+          "reason": "package.json specifies the Node.js engine requirement as >=22.12.0."
+        },
+        {
+          "index": 12,
+          "claim": "Install the project dependencies:",
+          "grounded": false,
+          "reason": "No evidence documents a dependency installation instruction."
+        },
+        {
+          "index": 13,
+          "claim": "Installation command: `npm install`",
+          "grounded": false,
+          "reason": "The repository specifies pnpm workflows and has no npm install command in the evidence."
+        },
+        {
+          "index": 14,
+          "claim": "Start the development server with the included fixture:",
+          "grounded": true,
+          "reason": "The dev script runs the CLI with fixtures/db.json."
+        },
+        {
+          "index": 15,
+          "claim": "Installation command: `npm run dev`",
+          "grounded": false,
+          "reason": "The script is named dev, not an npm-run installation command; package scripts show pnpm-compatible commands, not this npm instruction."
+        },
+        {
+          "index": 16,
+          "claim": "The development script runs `src/bin.ts` with `fixtures/db.json`.",
+          "grounded": true,
+          "reason": "package.json's dev script is node --watch --experimental-strip-types src/bin.ts fixtures/db.json."
+        },
+        {
+          "index": 17,
+          "claim": "Configuration row — Variable: `PORT`, Default: `3000`, Description: CLI server port",
+          "grounded": true,
+          "reason": "The CLI defaults PORT to process.env.PORT or 3000 and uses it as its server port."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-rag-real-json-server-1796008712782",
+      "repoId": "real-json-server",
+      "repoName": "json-server",
+      "size": "medium",
+      "mode": "rag",
+      "rep": 1,
+      "passedAllGates": true,
+      "costUsd": 0.002555,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "qualityIssues": 0,
+        "hallucinationRate": 0.0556,
+        "claimsCount": 18,
+        "readmeTokens": 1729
+      },
+      "qualityIssues": [],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/node.js.yml",
+        ".github/workflows/publish.yml",
+        "LICENSE",
+        "package.json",
+        "fixtures/db.json",
+        "schema.json",
+        "src/adapters/normalized-adapter.ts",
+        "src/adapters/observer.ts",
+        "src/app.test.ts",
+        "src/app.ts",
+        "src/bin.ts",
+        "src/matches-where.test.ts",
+        "src/matches-where.ts",
+        "src/paginate.test.ts",
+        "src/paginate.ts",
+        "src/parse-where.test.ts",
+        "src/parse-where.ts",
+        "src/random-id.ts",
+        "src/service.test.ts",
+        "src/service.ts",
+        "src/where-operators.ts",
+        "tsconfig.json"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "json-server provides a JSON-backed API for developers who want to serve and query data from JSON or JSON5 files.",
+          "grounded": true,
+          "reason": "The CLI supports JSON and JSON5 database files, and exposes their data through the HTTP app; the package description/keywords also identify it as a JSON server/API."
+        },
+        {
+          "index": 1,
+          "claim": "The CLI reads a JSON or JSON5 file as its database source and creates an HTTP application backed by a normalized adapter.",
+          "grounded": true,
+          "reason": "The CLI selects JSONFile or a JSON5 DataFile, wraps it in NormalizedAdapter and Observer, then creates the app with a Low database."
+        },
+        {
+          "index": 2,
+          "claim": "The resource service supports collection queries, while the app handles requests and serves static files with CORS configured.",
+          "grounded": true,
+          "reason": "The service implements collection queries, while the app configures static-file middleware and CORS."
+        },
+        {
+          "index": 3,
+          "claim": "Read JSON and JSON5 files as the database source (`src/bin.ts:127`)",
+          "grounded": true,
+          "reason": "The CLI chooses a JSON5 DataFile for .json5 and JSONFile otherwise."
+        },
+        {
+          "index": 4,
+          "claim": "Watch the database file for changes outside production mode (`src/bin.ts:186`)",
+          "grounded": true,
+          "reason": "File watching is initialized only when NODE_ENV is not production."
+        },
+        {
+          "index": 5,
+          "claim": "Filter, sort, and paginate collection results (`src/service.ts:133`)",
+          "grounded": true,
+          "reason": "Collection results are filtered with matchesWhere, optionally sorted, and paginated when a page is supplied."
+        },
+        {
+          "index": 6,
+          "claim": "Embed related resources in results (`src/service.ts:128`)",
+          "grounded": true,
+          "reason": "Collection results are mapped through embed for each requested related resource."
+        },
+        {
+          "index": 7,
+          "claim": "Convert numeric IDs to strings and assign missing IDs when reading data (`src/adapters/normalized-adapter.ts:27`)",
+          "grounded": true,
+          "reason": "On reads, numeric item IDs are stringified and missing IDs are assigned random IDs."
+        },
+        {
+          "index": 8,
+          "claim": "Serve static files and configure CORS (`src/app.ts:101`)",
+          "grounded": true,
+          "reason": "The app serves the public directory and configured static directories, and configures CORS middleware."
+        },
+        {
+          "index": 9,
+          "claim": "Tech Stack row — Layer: Language, Technologies: TypeScript",
+          "grounded": true,
+          "reason": "The implementation is TypeScript source and the package builds/typechecks with TypeScript."
+        },
+        {
+          "index": 10,
+          "claim": "Tech Stack row — Layer: Backend, Technologies: Node.js",
+          "grounded": true,
+          "reason": "The package requires Node.js >=22.12.0 and its scripts run on Node.js."
+        },
+        {
+          "index": 11,
+          "claim": "Tech Stack row — Layer: HTTP application framework, Technologies: @tinyhttp/app",
+          "grounded": true,
+          "reason": "@tinyhttp/app is a declared dependency and is instantiated in the app module."
+        },
+        {
+          "index": 12,
+          "claim": "Tech Stack row — Layer: JSON-backed data storage, Technologies: lowdb",
+          "grounded": true,
+          "reason": "lowdb is a declared dependency used for database and adapter operations."
+        },
+        {
+          "index": 13,
+          "claim": "The CLI creates the HTTP application, configures the normalized adapter, and wraps it with a database observer.",
+          "grounded": true,
+          "reason": "The CLI wraps NormalizedAdapter in Observer and creates an HTTP app using a Low database."
+        },
+        {
+          "index": 14,
+          "claim": "The app parses filters and dispatches operations to the resource service, which uses the where matcher and pagination utility to process results.",
+          "grounded": true,
+          "reason": "The app parses query filters and calls Service; Service uses matchesWhere and paginate to process collection results."
+        },
+        {
+          "index": 15,
+          "claim": "Installation command: `node --watch --experimental-strip-types src/bin.ts fixtures/db.json`",
+          "grounded": true,
+          "reason": "The package's dev script is exactly this Node watch command with the fixture database file."
+        },
+        {
+          "index": 16,
+          "claim": "Environment variables listed below appear in repository source files or example env templates.",
+          "grounded": false,
+          "reason": "The claim references a list of environment variables and example env templates, but no such list or templates are provided as evidence."
+        },
+        {
+          "index": 17,
+          "claim": "Configuration row — Variable: `NODE_ENV`, Default: —, Description: Controls production-mode behavior.",
+          "grounded": true,
+          "reason": "NODE_ENV determines production-mode behavior in the app and CLI; the CLI's watcher is disabled in production, and app behavior also varies by production mode."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-render-legacy-ctx-real-json-server-1796008719100",
+      "repoId": "real-json-server",
+      "repoName": "json-server",
+      "size": "medium",
+      "mode": "render-legacy-ctx",
+      "rep": 1,
+      "passedAllGates": true,
+      "costUsd": 0.002652,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "qualityIssues": 0,
+        "hallucinationRate": 0,
+        "claimsCount": 18,
+        "readmeTokens": 1676
+      },
+      "qualityIssues": [],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/node.js.yml",
+        ".github/workflows/publish.yml",
+        "LICENSE",
+        "package.json",
+        "fixtures/db.json",
+        "schema.json",
+        "src/adapters/normalized-adapter.ts",
+        "src/adapters/observer.ts",
+        "src/app.test.ts",
+        "src/app.ts",
+        "src/bin.ts",
+        "src/matches-where.test.ts",
+        "src/matches-where.ts",
+        "src/paginate.test.ts",
+        "src/paginate.ts",
+        "src/parse-where.test.ts",
+        "src/parse-where.ts",
+        "src/random-id.ts",
+        "src/service.test.ts",
+        "src/service.ts",
+        "src/where-operators.ts",
+        "tsconfig.json"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "json-server exposes a JSON database as REST-style resource routes.",
+          "grounded": true,
+          "reason": "The app maps database resource names to HTTP routes, including collection and item routes."
+        },
+        {
+          "index": 1,
+          "claim": "It is for developers who need an HTTP API backed by JSON or JSON5 files.",
+          "grounded": true,
+          "reason": "The CLI reads JSON files and supports JSON5 files; it starts the HTTP app backed by that database."
+        },
+        {
+          "index": 2,
+          "claim": "The service provides REST-style access to database collections and supports collection filters, sorting, pagination, and embedding.",
+          "grounded": true,
+          "reason": "The app parses collection filters, sort, pagination, and embed parameters, and the service implements those operations."
+        },
+        {
+          "index": 3,
+          "claim": "Its TypeScript implementation runs on Node.js, with an HTTP application, a lowdb-backed JSON database, and Eta-rendered index pages.",
+          "grounded": true,
+          "reason": "The repository is TypeScript, uses Node.js APIs and lowdb, and renders the index page with Eta."
+        },
+        {
+          "index": 4,
+          "claim": "The CLI reads JSON and JSON5 database files and normalizes resource IDs.",
+          "grounded": true,
+          "reason": "The CLI selects JSON or JSON5 file adapters, and the normalized adapter converts numeric IDs to strings and creates missing IDs."
+        },
+        {
+          "index": 5,
+          "claim": "Expose database collections through REST-style resource routes (`src/app.ts:123`)",
+          "grounded": true,
+          "reason": "The app defines a collection route at `/:name` and an item route at `/:name/:id`."
+        },
+        {
+          "index": 6,
+          "claim": "List collections with filters, sorting, pagination, and embedding (`src/app.ts:125`)",
+          "grounded": true,
+          "reason": "The route passes parsed filters, sort, pagination, and embed options to the service."
+        },
+        {
+          "index": 7,
+          "claim": "Read JSON and JSON5 database files and normalize resource IDs (`src/bin.ts:129`)",
+          "grounded": true,
+          "reason": "The CLI selects a JSON5 adapter for `.json5` files and a JSON adapter otherwise, then wraps the adapter with `NormalizedAdapter`."
+        },
+        {
+          "index": 8,
+          "claim": "Convert numeric IDs to strings and assign missing IDs (`src/adapters/normalized-adapter.ts:27`)",
+          "grounded": true,
+          "reason": "The normalized adapter converts numeric IDs to strings and assigns a random ID when an item has no ID."
+        },
+        {
+          "index": 9,
+          "claim": "Nullify foreign keys or delete dependent resources when deleting resources (`src/service.test.ts:161`)",
+          "grounded": true,
+          "reason": "Deletion nullifies matching foreign keys and can remove dependent resources; the tests cover both behaviors."
+        },
+        {
+          "index": 10,
+          "claim": "Serve built-in and optionally configured static files (`src/app.ts:102`)",
+          "grounded": true,
+          "reason": "The app serves the `public` directory and also serves each configured static directory."
+        },
+        {
+          "index": 11,
+          "claim": "Tech Stack row — Layer: Language, Technologies: TypeScript",
+          "grounded": true,
+          "reason": "The source files use TypeScript, and the package build and typecheck scripts invoke `tsc`."
+        },
+        {
+          "index": 12,
+          "claim": "Tech Stack row — Layer: Backend, Technologies: Node.js",
+          "grounded": true,
+          "reason": "The package requires Node.js >=22.12.0 and the CLI uses Node.js APIs."
+        },
+        {
+          "index": 13,
+          "claim": "Tech Stack row — Layer: HTTP application framework, Technologies: @tinyhttp/app",
+          "grounded": true,
+          "reason": "The app imports and constructs `App` from `@tinyhttp/app`, which is listed as a dependency."
+        },
+        {
+          "index": 14,
+          "claim": "Tech Stack row — Layer: JSON database storage, Technologies: lowdb",
+          "grounded": true,
+          "reason": "The app and CLI use lowdb, which is listed as a dependency."
+        },
+        {
+          "index": 15,
+          "claim": "Tech Stack row — Layer: Index page template rendering, Technologies: Eta",
+          "grounded": true,
+          "reason": "The app uses Eta to render the index page, and Eta is listed as a dependency."
+        },
+        {
+          "index": 16,
+          "claim": "The CLI reads the database file, uses the normalized adapter and database observer, and starts the HTTP application.",
+          "grounded": true,
+          "reason": "The CLI reads the database, wraps its adapter with `NormalizedAdapter` and `Observer`, and starts the app listening on the configured port."
+        },
+        {
+          "index": 17,
+          "claim": "The adapter uses the random ID generator, while the application parses filters through the where parser and handles requests through the resource service.",
+          "grounded": true,
+          "reason": "The normalized adapter calls `randomId`; the app uses `parseWhere`, and its routes delegate resource operations to `Service`."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-legacy-real-records-1796008726140",
+      "repoId": "real-records",
+      "repoName": "records",
+      "size": "small",
+      "mode": "legacy",
+      "rep": 1,
+      "passedAllGates": false,
+      "costUsd": 0.001162,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "qualityIssues": 1,
+        "hallucinationRate": 0,
+        "claimsCount": 18,
+        "readmeTokens": 881
+      },
+      "qualityIssues": [
+        {
+          "target": "Overview",
+          "message": "Missing required section \"Overview\" for projectType \"library\""
+        }
+      ],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/ci.yml",
+        "LICENSE",
+        "requirements.txt",
+        "setup.py",
+        "examples/randomuser-sqlite.py",
+        "records.py"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "`records` provides a small Python interface for running SQL queries and working with their results as records and collections.",
+          "grounded": true,
+          "reason": "The repository implements Database.query and returns RecordCollection results containing Record rows."
+        },
+        {
+          "index": 1,
+          "claim": "🗃️ Run SQL queries through `records.Database`",
+          "grounded": true,
+          "reason": "records.py defines Database and its query method."
+        },
+        {
+          "index": 2,
+          "claim": "📄 Access query results as iterable, indexable `RecordCollection` objects",
+          "grounded": true,
+          "reason": "RecordCollection implements iteration and indexed access."
+        },
+        {
+          "index": 3,
+          "claim": "🔎 Read record values by column name, attribute, or integer index",
+          "grounded": true,
+          "reason": "Record supports integer and column-name lookup, and attribute access delegates to that lookup."
+        },
+        {
+          "index": 4,
+          "claim": "📤 Export records and collections through Tablib",
+          "grounded": true,
+          "reason": "Record and RecordCollection export through Tablib datasets."
+        },
+        {
+          "index": 5,
+          "claim": "🔐 Manage transactions with a context manager or explicit commit and rollback",
+          "grounded": true,
+          "reason": "Database.transaction is a context manager that commits on success and rolls back on exceptions; Connection.transaction returns a transaction with commit and rollback methods."
+        },
+        {
+          "index": 6,
+          "claim": "Tech Stack row — Layer: Backend, Technologies: Python SQLAlchemy Tablib docopt",
+          "grounded": true,
+          "reason": "setup.py declares SQLAlchemy, Tablib, and docopt as dependencies; the code is Python."
+        },
+        {
+          "index": 7,
+          "claim": "Tech Stack row — Layer: Testing, Technologies: pytest",
+          "grounded": true,
+          "reason": "requirements.txt lists pytest."
+        },
+        {
+          "index": 8,
+          "claim": "Dependencies declared in `setup.py`",
+          "grounded": true,
+          "reason": "setup.py declares the package dependencies and extras."
+        },
+        {
+          "index": 9,
+          "claim": "For the repository's test setup, `pytest` and the PostgreSQL extra are listed in `requirements.txt`",
+          "grounded": true,
+          "reason": "requirements.txt lists pytest and the editable package with its pg extra."
+        },
+        {
+          "index": 10,
+          "claim": "Install the package and its PostgreSQL extra with pip:",
+          "grounded": true,
+          "reason": "setup.py defines the package and its pg extra."
+        },
+        {
+          "index": 11,
+          "claim": "Installation command: `python -m pip install -e \".[pg]\"`",
+          "grounded": true,
+          "reason": "The package defines an editable-installable pg extra, making this pip command consistent with the setup configuration."
+        },
+        {
+          "index": 12,
+          "claim": "Install the listed test dependencies with:",
+          "grounded": true,
+          "reason": "requirements.txt provides the repository's listed test dependencies."
+        },
+        {
+          "index": 13,
+          "claim": "Installation command: `python -m pip install -r requirements.txt`",
+          "grounded": true,
+          "reason": "requirements.txt is the dependency file and can be installed with the stated pip command."
+        },
+        {
+          "index": 14,
+          "claim": "Create a database connection, run a query, and export its results as CSV:",
+          "grounded": true,
+          "reason": "The SQLite example creates a Database, runs a query, and exports the result as CSV."
+        },
+        {
+          "index": 15,
+          "claim": "Use a transaction context to commit successful work or roll back when an exception occurs:",
+          "grounded": true,
+          "reason": "Database.transaction commits after successful work and rolls back when an exception occurs."
+        },
+        {
+          "index": 16,
+          "claim": "Run the test suite directly with:",
+          "grounded": true,
+          "reason": "The CI workflow runs pytest directly."
+        },
+        {
+          "index": 17,
+          "claim": "Tests command: `pytest tests`",
+          "grounded": true,
+          "reason": "The repository contains a tests directory, and pytest tests is a valid command to run those tests."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-rag-real-records-1796008732799",
+      "repoId": "real-records",
+      "repoName": "records",
+      "size": "small",
+      "mode": "rag",
+      "rep": 1,
+      "passedAllGates": true,
+      "costUsd": 0.001086,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "qualityIssues": 0,
+        "hallucinationRate": 0.0556,
+        "claimsCount": 18,
+        "readmeTokens": 1110
+      },
+      "qualityIssues": [],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/ci.yml",
+        "LICENSE",
+        "requirements.txt",
+        "setup.py",
+        "examples/randomuser-sqlite.py",
+        "records.py"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "Records is a Python library for executing SQL and working with query results.",
+          "grounded": true,
+          "reason": "The module implements Database.query and returns RecordCollection results."
+        },
+        {
+          "index": 1,
+          "claim": "It is for Python developers who need database queries, transactions, and result exports.",
+          "grounded": true,
+          "reason": "Database exposes query and transaction APIs, and records and collections provide export methods."
+        },
+        {
+          "index": 2,
+          "claim": "Records executes parameterized SQL through SQLAlchemy and returns iterable record collections.",
+          "grounded": true,
+          "reason": "Connection.query binds parameters using SQLAlchemy text and Database.query returns its result; RecordCollection is iterable."
+        },
+        {
+          "index": 3,
+          "claim": "It can also load SQL from files, manage transactions with a context manager, and export results through Tablib.",
+          "grounded": true,
+          "reason": "Database.query_file loads a file query, transaction is a context manager, and RecordCollection exports using its Tablib dataset."
+        },
+        {
+          "index": 4,
+          "claim": "The repository includes a test suite, a SQLite example, and package setup that registers the CLI.",
+          "grounded": true,
+          "reason": "The tree contains tests and a SQLite example; setup.py registers a console script."
+        },
+        {
+          "index": 5,
+          "claim": "Execute parameterized SQL queries and return iterable record collections (`records.py:309`)",
+          "grounded": true,
+          "reason": "Database.query accepts query parameters and returns the result of Connection.query as a RecordCollection."
+        },
+        {
+          "index": 6,
+          "claim": "Load SQL from files and execute it against a database (`records.py:323`)",
+          "grounded": true,
+          "reason": "Database.query_file delegates to the connection's file-query method, which reads and executes the file."
+        },
+        {
+          "index": 7,
+          "claim": "Manage transactions with a context manager that commits on success and rolls back on exceptions (`records.py:335`)",
+          "grounded": true,
+          "reason": "The transaction context manager commits after normal completion and rolls back on exceptions."
+        },
+        {
+          "index": 8,
+          "claim": "Export record collections through Tablib in a requested format (`records.py:170`)",
+          "grounded": true,
+          "reason": "RecordCollection.export delegates to its Tablib Dataset export method."
+        },
+        {
+          "index": 9,
+          "claim": "Run a SQL query or file from the CLI and print or export its results (`records.py:460`)",
+          "grounded": true,
+          "reason": "The CLI usage and implementation support a query or SQL-file path, and supported output formats are listed; the excerpt does not show the full output logic, but this is consistent with the CLI's stated function."
+        },
+        {
+          "index": 10,
+          "claim": "Tech Stack row — Layer: Language, Technologies: Python",
+          "grounded": true,
+          "reason": "The source and setup manifest identify a Python project."
+        },
+        {
+          "index": 11,
+          "claim": "Tech Stack row — Layer: database engine and SQL execution, Technologies: SQLAlchemy",
+          "grounded": true,
+          "reason": "SQLAlchemy is imported for engine creation and SQL execution, and is a declared dependency."
+        },
+        {
+          "index": 12,
+          "claim": "Tech Stack row — Layer: tabular data and result export, Technologies: Tablib",
+          "grounded": true,
+          "reason": "Tablib is imported and used to construct and export datasets."
+        },
+        {
+          "index": 13,
+          "claim": "Tech Stack row — Layer: command-line argument parsing, Technologies: docopt",
+          "grounded": true,
+          "reason": "docopt is imported and the CLI defines its documentation for argument parsing."
+        },
+        {
+          "index": 14,
+          "claim": "Tech Stack row — Layer: package setup and console-script registration, Technologies: setuptools",
+          "grounded": true,
+          "reason": "setup.py uses setuptools setup and configures the console script."
+        },
+        {
+          "index": 15,
+          "claim": "Tech Stack row — Layer: test runner, Technologies: pytest",
+          "grounded": true,
+          "reason": "The repository includes pytest configuration/workflow invoking pytest and requirements list pytest."
+        },
+        {
+          "index": 16,
+          "claim": "Installation command: `records=records:cli`",
+          "grounded": false,
+          "reason": "This is the console-script entry point value, not an installation command."
+        },
+        {
+          "index": 17,
+          "claim": "`records=records:cli` — documented at `setup.py:74`",
+          "grounded": true,
+          "reason": "setup.py line 74 explicitly registers records=records:cli."
+        }
+      ]
+    },
+    {
+      "runId": "eval-judgeonly-render-legacy-ctx-real-records-1796008738635",
+      "repoId": "real-records",
+      "repoName": "records",
+      "size": "small",
+      "mode": "render-legacy-ctx",
+      "rep": 1,
+      "passedAllGates": true,
+      "costUsd": 0.001171,
+      "metrics": {
+        "invalidPaths": 0,
+        "invalidCommands": 0,
+        "ungroundedEnvVars": 0,
+        "disallowedLinks": 0,
+        "ungroundedFeatures": 0,
+        "qualityIssues": 0,
+        "hallucinationRate": 0.1667,
+        "claimsCount": 18,
+        "readmeTokens": 914
+      },
+      "qualityIssues": [],
+      "failedGates": [],
+      "evidenceFilesUsed": [
+        ".github/workflows/ci.yml",
+        "LICENSE",
+        "requirements.txt",
+        "setup.py",
+        "examples/randomuser-sqlite.py",
+        "records.py"
+      ],
+      "judgeVerdicts": [
+        {
+          "index": 0,
+          "claim": "Records is a Python library for working with database query results.",
+          "grounded": true,
+          "reason": "The module defines Database, query results as Record objects, and RecordCollection for database query results."
+        },
+        {
+          "index": 1,
+          "claim": "It helps Python developers access and export records.",
+          "grounded": true,
+          "reason": "Record and RecordCollection expose access and export methods for query results."
+        },
+        {
+          "index": 2,
+          "claim": "Records integrates with SQLAlchemy to provide keyed and attribute access to query-row fields.",
+          "grounded": true,
+          "reason": "SQLAlchemy is imported and used for database connections; Record supports both key-based and attribute-based field access."
+        },
+        {
+          "index": 3,
+          "claim": "It wraps collections of records with iteration and indexing that cache rows as they are accessed, and uses Tablib datasets for export.",
+          "grounded": true,
+          "reason": "RecordCollection implements iteration and indexing while caching fetched rows, and the record and collection dataset properties use Tablib."
+        },
+        {
+          "index": 4,
+          "claim": "The repository also includes a command-line interface and a test suite.",
+          "grounded": true,
+          "reason": "records.py defines a CLI function, setup.py registers it as a console script, and the repository tree contains a tests directory."
+        },
+        {
+          "index": 5,
+          "claim": "Access query-row fields by key or attribute (`records.py:48-71`)",
+          "grounded": true,
+          "reason": "Record.__getitem__ supports string keys, and __getattr__ delegates attribute access to it."
+        },
+        {
+          "index": 6,
+          "claim": "Cache collection rows as you iterate or index them (`records.py:118-146`)",
+          "grounded": true,
+          "reason": "RecordCollection iteration and indexing fetch rows through __next__, which appends each fetched row to its cache."
+        },
+        {
+          "index": 7,
+          "claim": "Export records and collections through Tablib datasets (`records.py:91-104`)",
+          "grounded": true,
+          "reason": "Record and RecordCollection expose dataset properties built with tablib.Dataset and export through the dataset."
+        },
+        {
+          "index": 8,
+          "claim": "Tech Stack row — Layer: Language, Technologies: Python",
+          "grounded": true,
+          "reason": "The repository is implemented as Python source modules, including records.py and a Python setup.py."
+        },
+        {
+          "index": 9,
+          "claim": "Tech Stack row — Layer: Database engine integration, Technologies: SQLAlchemy",
+          "grounded": true,
+          "reason": "setup.py lists SQLAlchemy as a dependency, and records.py imports and uses SQLAlchemy."
+        },
+        {
+          "index": 10,
+          "claim": "Tech Stack row — Layer: Dataset and export support, Technologies: Tablib",
+          "grounded": true,
+          "reason": "setup.py lists Tablib as a dependency, and records.py uses Tablib datasets for export."
+        },
+        {
+          "index": 11,
+          "claim": "Tech Stack row — Layer: Command-line argument parsing, Technologies: docopt",
+          "grounded": true,
+          "reason": "setup.py lists docopt as a dependency, and records.py imports docopt."
+        },
+        {
+          "index": 12,
+          "claim": "Tech Stack row — Layer: Test framework, Technologies: pytest",
+          "grounded": true,
+          "reason": "pytest is listed in requirements.txt and the CI workflow runs pytest."
+        },
+        {
+          "index": 13,
+          "claim": "Installation command: `records=records:cli`",
+          "grounded": false,
+          "reason": "The string is a console-script entry point in setup.py, not an installation command."
+        },
+        {
+          "index": 14,
+          "claim": "`records=records:cli` — documented at `setup.py:74`",
+          "grounded": true,
+          "reason": "setup.py line 74 registers the console script as records=records:cli."
+        },
+        {
+          "index": 15,
+          "claim": "`pipenv run pytest tests` — documented at `Makefile:4`",
+          "grounded": false,
+          "reason": "The Makefile is present in the tree, but its contents are not provided to support this command."
+        },
+        {
+          "index": 16,
+          "claim": "`tox` — documented at `Makefile:1-2`",
+          "grounded": false,
+          "reason": "The Makefile is present in the tree, but its contents are not provided to support this command."
+        },
+        {
+          "index": 17,
+          "claim": "The Records module imports SQLAlchemy for database toolkit integration, Tablib for dataset export, and Docopt for command-line argument parsing.",
+          "grounded": true,
+          "reason": "records.py imports SQLAlchemy, Tablib, and docopt, and uses them for database operations, datasets, and CLI parsing, respectively."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "text": "{\"projectType\":\"unknown\",\"stack\":[],\"entryPoints\":[],\"envVars\":[],\"apiRoutes\":[],\"features\":[],\"mermaidNodes\":[],\"mermaidEdges\":[],\"hasLicense\":false,\"licenseType\":null,\"hasTests\":false,\"testRunner\":null,\"hasCI\":false,\"ciWorkflowFile\":null}",
+  "usage": {
+    "inputTokens": 0,
+    "cachedInputTokens": 0,
+    "outputTokens": 0,
+    "reasoningTokens": 0
+  }
+}
