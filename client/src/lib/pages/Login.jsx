@@ -46,26 +46,30 @@ const PIPELINE = [
   {
     step: "02",
     label: "Webhook",
-    detail: "GitHub delivers the event. No polling interval to wait out.",
-    id: "POST /webhooks/github",
+    detail:
+      "GitHub delivers the signed event. Bot and README-only pushes are filtered.",
+    id: "POST /api/github/webhookhandler",
   },
   {
     step: "03",
-    label: "Fetch",
-    detail: "The current snapshot, including every file the push touched.",
-    id: "src/, package.json",
+    label: "Retrieve",
+    detail:
+      "Hybrid retrieval selects vector chunks, BM25 hits, manifests, and symbol neighbors.",
+    id: "vector + bm25 + exact + 1-hop graph",
   },
   {
     step: "04",
-    label: "Analyze",
-    detail: "New repository: read in full. Update: only what changed.",
-    id: "src/index.ts, src/middleware/auth.ts",
+    label: "Verify",
+    detail:
+      "Fact-sheet-first rendering verified by deterministic path, script, and Mermaid gates.",
+    id: "fact-sheet -> render -> gates",
   },
   {
     step: "05",
-    label: "Commit",
-    detail: "The README is written back. You never write documentation.",
-    id: "chore: update README via PushDoc",
+    label: "Deliver",
+    detail:
+      "Verified README updates open as a pull request on branch pushdoc/readme.",
+    id: "branch pushdoc/readme · [skip ci]",
   },
 ];
 
@@ -73,7 +77,7 @@ const PIPELINE = [
    lane, same value lane, so they compare straight down the column. */
 const ACCESS = [
   { label: "Scope requested", value: "repo" },
-  { label: "File written", value: "README.md" },
+  { label: "File written", value: "README.md (PR via pushdoc/readme)" },
   { label: "Revocation", value: "github.com/settings/applications" },
 ];
 

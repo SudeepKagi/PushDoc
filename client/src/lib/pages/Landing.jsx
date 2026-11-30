@@ -26,6 +26,8 @@ import {
   SkipForward,
   Network,
   GitBranch,
+  ShieldCheck,
+  Database,
   Menu,
   X,
 } from "lucide-react";
@@ -51,27 +53,27 @@ const NAV_LINKS = [
 ];
 
 const MODES = [
-  { id: "direct", label: "Direct", Icon: FileText },
   { id: "pr", label: "Pull Request", Icon: GitPullRequest },
+  { id: "direct", label: "Direct", Icon: FileText },
 ];
 
 const STEPS = [
   {
     Icon: Unplug,
     title: "Connect Repo",
-    desc: "Link your GitHub repository once",
+    desc: "Link your GitHub repository and index its codebase once",
     iconClass: "bg-indigo-50 text-indigo-600 border-indigo-200",
   },
   {
     Icon: Activity,
     title: "Push Code",
-    desc: "Just code & commit as usual",
+    desc: "Push as usual — hybrid retrieval gathers changed & graph context",
     iconClass: "bg-indigo-50 text-indigo-600 border-indigo-200",
   },
   {
     Icon: ClipboardCheck,
-    title: "README Updates",
-    desc: "Docs sync automatically instantly",
+    title: "Verified PR",
+    desc: "Fact-sheet render passes gates and opens a PR to pushdoc/readme",
     iconClass: "bg-amber-50 text-amber-600 border-amber-200",
   },
 ];
@@ -102,7 +104,7 @@ const RUN_STATUS_STYLES = {
 
 const RUNS = [
   {
-    action: "Full README Rewrite",
+    action: "Fact-Sheet Full Synthesis",
     repo: "pushdoc/server",
     time: "2m ago",
     status: "success",
@@ -114,13 +116,13 @@ const RUNS = [
     status: "success",
   },
   {
-    action: "README Cleanup",
+    action: "Hybrid Reindex + Gates",
     repo: "pushdoc/docs",
     time: "28m ago",
     status: "ongoing",
   },
   {
-    action: "Full README Rewrite",
+    action: "PR Opened on pushdoc/readme",
     repo: "pushdoc/convex-server",
     time: "1h ago",
     status: "skipped",
@@ -131,32 +133,32 @@ const FAQ_QUESTIONS = [
   {
     question: "How does PushDoc keep my README up to date?",
     answer:
-      "Connect a repository once, then keep working as usual. PushDoc listens for GitHub pushes, reviews the changed code, and updates the relevant README sections when your documentation needs to change.",
+      "Connect a repository once, then keep working as usual. PushDoc indexes your codebase, uses hybrid retrieval (semantic vectors, BM25, exact manifests, and 1-hop symbol graphs), builds a cited fact sheet, verifies every path and script through deterministic gates, and opens an update PR. Repositories not yet indexed fall back smoothly while background ingestion runs.",
   },
   {
     question: "Will it rewrite my whole README every time?",
     answer:
-      "No. PushDoc is designed to update the sections affected by your changes, so the rest of your README stays intact instead of being replaced by a fresh generic document.",
+      "No. When your repository already has a structured README, PushDoc runs targeted section patching so manual sections stay intact instead of being rewritten from scratch.",
   },
   {
     question: "Does PushDoc support monorepos?",
     answer:
-      "Yes. You can connect monorepos and let PushDoc work with the documentation structure already used by your projects.",
+      "Yes. Hybrid retrieval combines section-aware queries, manifest anchors, and 1-hop dependency neighbors so large and multi-package repositories stay grounded within context bounds.",
   },
   {
     question: "What access does PushDoc need?",
     answer:
-      "PushDoc uses scoped GitHub OAuth access to connect the repositories you choose. Access tokens are encrypted, and the service is built to keep secrets and internal configuration out of generated documentation.",
+      "PushDoc uses scoped GitHub OAuth access to connect the repositories you choose. Access tokens are encrypted, secrets are redacted before indexing, and deterministic gates keep credentials out of generated documentation.",
   },
   {
     question: "Can I review documentation changes before publishing?",
     answer:
-      "Yes. Documentation updates can be created as Pull Requests, giving your existing repository workflow a clear place to review what changed before merging.",
+      "Yes. Documentation updates are delivered as Pull Requests from pushdoc/readme branches (default in production PR mode), giving your team a clear diff and check pass before merging.",
   },
   {
-    question: "How much does PushDoc cost?",
+    question: "How is usage governed?",
     answer:
-      "PushDoc is currently available to get started with at no cost. Connect a repository and see how continuous documentation fits into your workflow.",
+      "PushDoc is open-source software (AGPL-3.0) with strict per-run, per-repo, and daily budget guardrails plus webhook cooldowns enforced on the backend—no paid plans or hidden billing tiers.",
   },
 ];
 
@@ -337,7 +339,7 @@ export default function Landing() {
   const { scrollY } = useScroll();
   const [navVisible, setNavVisible] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [selectedMode, setSelectedMode] = useState("direct");
+  const [selectedMode, setSelectedMode] = useState("pr");
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -541,8 +543,11 @@ export default function Landing() {
                 <Sparkles size={15} className="shrink-0 text-sky-200" />
                 <span className="h-4 w-px shrink-0 bg-white/30" />
                 <span className="truncate">
-                  Synced on every push
-                  <span className="hidden sm:inline"> — no manual edits</span>
+                  RAG v2 · Verification gates on every push
+                  <span className="hidden sm:inline">
+                    {" "}
+                    · PRs to pushdoc/readme
+                  </span>
                 </span>
                 <ChevronRight size={15} className="shrink-0 opacity-70" />
               </a>
@@ -661,24 +666,24 @@ export default function Landing() {
                   </div>
                   <div className="space-y-1 rounded-xl border border-slate-800 bg-slate-950/80 p-4">
                     <div className="text-xs text-slate-400">
-                      Detection Strategy
+                      Generation Mode
                     </div>
                     <div className="text-xs font-semibold text-emerald-400">
-                      Section Patch Mode
+                      Fact-Sheet + Gates
                     </div>
                     <div className="text-[11px] text-slate-400">
-                      Preserved 5 manual sections
+                      Grounded in repository evidence
                     </div>
                   </div>
                   <div className="space-y-1 rounded-xl border border-slate-800 bg-slate-950/80 p-4">
                     <div className="text-xs text-slate-400">
-                      Model Orchestrator
+                      Retrieval &amp; Guards
                     </div>
                     <div className="text-xs font-semibold text-sky-400">
-                      Gemini 3.1 Flash Lite
+                      Hybrid RRF + Budget Gate
                     </div>
                     <div className="text-[11px] text-slate-400">
-                      Sarvam AI standby fallback
+                      Vector, BM25, manifests &amp; 1-hop graph
                     </div>
                   </div>
                 </div>
@@ -688,16 +693,20 @@ export default function Landing() {
                     // Convex WebSocket Event Stream
                   </div>
                   <div className="text-emerald-400">
-                    [info] Webhook payload accepted for SudeepKagi/PushDoc
+                    [info] Webhook verified &amp; budget gate reserved for
+                    SudeepKagi/PushDoc
                   </div>
                   <div>
-                    [info] AST analyzer detected 1 modified route file in
-                    client/src/lib/pages/
+                    [info] Hybrid retrieval merged Vector + BM25 + exact + 1-hop
+                    graph context
                   </div>
-                  <div>[info] Synthesizing updated documentation diff...</div>
+                  <div>
+                    [info] Fact sheet extracted; deterministic verification
+                    gates passed
+                  </div>
                   <div className="text-indigo-400">
-                    [success] README committed directly to main (validation:
-                    98/100)
+                    [success] Pull request opened on branch pushdoc/readme [skip
+                    ci]
                   </div>
                 </div>
               </div>
@@ -761,24 +770,28 @@ export default function Landing() {
             One webhook. Docs that write themselves.
           </div>
           <div className="max-w-2xl text-sm text-slate-600 sm:text-base">
-            Every feature below runs off the same GitHub push webhook: provider
-            fallback, smart generation modes, and live job logs all stay in sync
-            automatically.
+            Every feature below runs off the same GitHub push webhook: hybrid
+            retrieval, fact-sheet synthesis, verification gates, pull-request
+            delivery, and live job logs stay in sync automatically.
           </div>
         </div>
 
         <div className={SECTION_X}>
           <div className="mb-4 grid min-w-full grid-cols-1 gap-4 divide-neutral-200 rounded-2xl bg-white sm:gap-0 sm:divide-x sm:divide-y sm:border sm:border-neutral-200 lg:grid-cols-2">
-            {/* Card 1: ModelCard */}
+            {/* Card 1: Retrieval & Verification Card */}
             <div className="h-110 w-full overflow-hidden rounded-2xl border border-neutral-200 p-5 sm:rounded-none sm:border-0 sm:p-6">
               <div className="text-md flex items-center gap-2 font-semibold text-slate-900">
                 <BrainIcon className="size-4 text-indigo-600" />
-                Provider Priority &amp; Fallback
+                Hybrid Retrieval &amp; Verification Gates
               </div>
               <div className="pt-2 text-sm leading-relaxed font-normal text-slate-500">
-                Gemini runs first with automatic key rotation across multiple
-                API keys. If it's rate-limited or down, Sarvam AI steps in so
-                your README run never stalls.
+                Indexed repositories fuse vector search, BM25, manifests, and
+                1-hop symbol graphs into a bounded context, generate from a
+                cited fact sheet, verify paths and scripts, and open a PR to{" "}
+                <span className="font-mono text-xs text-slate-700">
+                  pushdoc/readme
+                </span>
+                .
               </div>
               <div className="mx-auto min-h-[73%] w-[calc(100%-10px)] pt-5">
                 <div className="relative mx-auto mt-12 h-64 max-w-lg">
@@ -792,10 +805,10 @@ export default function Landing() {
                     <div className="flex items-center gap-2 pt-6 pl-2">
                       <FolderIcon className="size-4 text-slate-500" />
                       <p className="text-sm font-medium text-neutral-700">
-                        Provider Priority
+                        RAG v2 Pipeline
                       </p>
                       <div className="rounded-md bg-neutral-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-600">
-                        3 keys
+                        4 signals
                       </div>
                     </div>
 
@@ -804,65 +817,48 @@ export default function Landing() {
                     <div className="flex flex-col gap-2 pt-3">
                       <div className="flex items-center justify-between px-2">
                         <div className="flex items-center gap-2 text-xs font-medium">
-                          <svg
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="#4285F4"
-                          >
-                            <path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" />
-                          </svg>
-                          <span>Gemini</span>
+                          <Database className="size-4 text-indigo-600" />
+                          <span>Hybrid Retrieval</span>
                         </div>
                         <div className="rounded-md border border-emerald-400 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-600">
-                          Available
+                          Vector + BM25 + Graph
                         </div>
                       </div>
 
                       <div className="flex items-center justify-between px-2">
                         <div className="flex items-center gap-2 text-xs font-medium">
-                          <img
-                            src="/sarvam.svg"
-                            height={16}
-                            width={16}
-                            alt="Sarvam"
-                            className="h-4 w-4"
-                          />
-                          <span>Sarvam</span>
+                          <FileText className="size-4 text-amber-600" />
+                          <span>Fact-Sheet First</span>
                         </div>
                         <div className="rounded-md border border-amber-400 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-600">
-                          Fallback
+                          Sidecar Citations
                         </div>
                       </div>
 
                       <div className="flex items-center justify-between px-2">
                         <div className="flex items-center gap-2 text-xs font-medium">
-                          <img
-                            src="/groq.svg"
-                            height={16}
-                            width={16}
-                            alt="Groq"
-                            className="h-4 w-4 rounded-xs"
-                          />
-                          <span>Groq</span>
+                          <ShieldCheck className="size-4 text-emerald-600" />
+                          <span>Verification Gates</span>
                         </div>
-                        <div className="rounded-md border border-neutral-300 bg-neutral-100 px-2 py-0.5 text-[11px] text-neutral-500">
-                          Upcoming
+                        <div className="rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700">
+                          Paths &amp; Scripts
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="absolute -top-6 -right-4 w-36 rounded-md border border-neutral-200 bg-white p-2.5 shadow-md">
+                  <div className="absolute -top-6 -right-4 w-40 rounded-md border border-neutral-200 bg-white p-2.5 shadow-md">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="font-semibold text-slate-800">
-                        Gemini
+                        PR Delivery
                       </span>
-                      <span className="font-mono text-slate-400">Key #2</span>
+                      <span className="font-mono text-slate-400">
+                        [skip ci]
+                      </span>
                     </div>
                     <div className="mt-1.5">
-                      <span className="rounded-xs border border-indigo-400 bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700">
-                        Active
+                      <span className="rounded-xs border border-indigo-400 bg-indigo-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-indigo-700">
+                        pushdoc/readme
                       </span>
                     </div>
                   </div>
@@ -936,15 +932,19 @@ export default function Landing() {
                 One Webhook, Smart Generation
               </div>
               <div className="pt-2 text-sm leading-relaxed font-normal text-slate-500">
-                A push webhook decides the mode: full rewrite, targeted section
-                patch, or a background cleanup pass all run through the same
-                BullMQ pipeline.
+                A push webhook dispatches background ingest, fact-sheet
+                generation, targeted section patches, or cleanup — all checked
+                by verification gates before raising a PR to{" "}
+                <span className="font-mono text-xs text-slate-700">
+                  pushdoc/readme
+                </span>
+                .
               </div>
               <div className="mx-auto min-h-[73%] w-[calc(100%-10px)] pt-5">
                 <div className="flex flex-col gap-3 px-1 py-6 sm:hidden">
                   <div className="flex items-center gap-3 rounded-lg border border-neutral-200 bg-white p-3 shadow-xs">
                     <FileText size={16} className="text-indigo-600" />
-                    <span className="text-sm">Full Rewrite</span>
+                    <span className="text-sm">Fact-Sheet Synthesis</span>
                   </div>
                   <div className="flex items-center gap-3 rounded-lg border border-neutral-200 bg-white p-3 shadow-xs">
                     <GitPullRequest size={16} className="text-amber-500" />
@@ -952,7 +952,7 @@ export default function Landing() {
                   </div>
                   <div className="flex items-center gap-3 rounded-lg border border-neutral-200 bg-white p-3 shadow-xs">
                     <Network size={16} className="text-indigo-400" />
-                    <span className="text-sm">Cleanup Worker</span>
+                    <span className="text-sm">Ingest &amp; Gates</span>
                   </div>
                 </div>
 
@@ -966,7 +966,7 @@ export default function Landing() {
 
                   <div className="absolute top-14 left-4 flex items-center gap-2 text-xs font-medium text-slate-700">
                     <FileText size={15} className="text-indigo-600" />
-                    Full Rewrite
+                    Fact-Sheet Synthesis
                   </div>
                   <div className="absolute top-26 left-4 flex items-center gap-2 text-xs font-medium text-slate-700">
                     <GitPullRequest size={15} className="text-amber-500" />
@@ -974,7 +974,7 @@ export default function Landing() {
                   </div>
                   <div className="absolute top-38 left-4 flex items-center gap-2 text-xs font-medium text-slate-700">
                     <Network size={15} className="text-indigo-400" />
-                    Cleanup Worker
+                    Ingest &amp; Gates
                   </div>
 
                   <PulseBorderIcon className="top-22 left-[68%]" />
@@ -1117,14 +1117,28 @@ export default function Landing() {
               </div>
               <div>
                 <h4 className="mb-4 text-xs font-semibold tracking-wider text-slate-900 uppercase">
-                  Legal
+                  Open Source
                 </h4>
                 <ul className="space-y-3 text-sm">
                   <li>
-                    <span className="text-slate-400">Privacy Policy</span>
+                    <a
+                      href="https://github.com/SudeepKagi/PushDoc/blob/main/LICENSE"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-600 transition-colors hover:text-indigo-600"
+                    >
+                      AGPL-3.0 License
+                    </a>
                   </li>
                   <li>
-                    <span className="text-slate-400">Terms of Service</span>
+                    <a
+                      href="https://github.com/SudeepKagi/PushDoc#readme"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-600 transition-colors hover:text-indigo-600"
+                    >
+                      Documentation
+                    </a>
                   </li>
                 </ul>
               </div>
@@ -1133,7 +1147,7 @@ export default function Landing() {
 
           <div className="flex flex-col items-center justify-between gap-4 border-t border-slate-100 pt-8 text-xs text-slate-500 md:flex-row">
             <div>
-              © {new Date().getFullYear()} PushDoc Inc. All rights reserved.
+              © {new Date().getFullYear()} PushDoc · Licensed under AGPL-3.0.
             </div>
 
             <div className="flex items-center gap-6">

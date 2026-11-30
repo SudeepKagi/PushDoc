@@ -48,7 +48,8 @@ const COMMIT_OPTIONS = [
     key: "pull-request",
     label: "Pull Request",
     icon: GitPullRequest,
-    description: "Open a pull request you review first.",
+    description:
+      "Open a pull request on branch pushdoc/readme for review before merging.",
   },
 ];
 
@@ -64,8 +65,8 @@ const MORE_TO_TRY = [
     body: "Tap the brush on any repository card.",
   },
   {
-    title: "Set your AI order",
-    body: "AI Priority in the toolbar picks which model writes first.",
+    title: "Legacy fallback order",
+    body: "Legacy Fallback in the toolbar sets the model order used before a repo finishes indexing.",
   },
   {
     title: "Email alerts",

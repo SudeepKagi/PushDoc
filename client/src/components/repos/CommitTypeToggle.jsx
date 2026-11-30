@@ -23,8 +23,8 @@ const CommitTypeToggle = () => {
       const savedType = await saveCommitType(nextType);
       toast.success(
         savedType === "pull-request"
-          ? "README updates will be raised as pull requests"
-          : "README updates will be committed directly",
+          ? "README updates will open pull requests on branch pushdoc/readme"
+          : "README updates will be committed directly when PR mode is off",
       );
       onboarding?.refresh();
     } catch (error) {

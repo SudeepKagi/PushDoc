@@ -6,6 +6,7 @@ import {
   Unlock,
   ExternalLink,
   BrushCleaning,
+  Database,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useQuery } from "convex/react";
@@ -13,6 +14,7 @@ import { api, ENDPOINTS } from "@/lib/api";
 import { convexApi } from "@/lib/convexApi";
 import { usePostHog } from "@posthog/react";
 import { ThinkingOrb } from "@/components/ui/thinking-orb";
+import RepoDetailModal from "./RepoDetailModal";
 
 // The worker's terminal messages, matched so the toast can settle instead of
 // guessing on a timer. Kept in sync with cleanupHandler in git.worker.js.
@@ -57,6 +59,11 @@ const RepoCard = ({
   const posthog = usePostHog();
   const [isActive, setIsActive] = useState(repo.activated);
   const [loading, setLoading] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
+  const [ingestStatusOverride, setIngestStatusOverride] = useState(null);
+  const [isReindexing, setIsReindexing] = useState(false);
+  const [reindexError, setReindexError] = useState(null);
+  const [reindexSuccess, setReindexSuccess] = useState(null);
   const [isEnqueueingCleanup, setIsEnqueueingCleanup] = useState(false);
   const [cleanupLogId, setCleanupLogId] = useState(null);
   const settledCleanupRef = useRef(null);
@@ -77,6 +84,37 @@ const RepoCard = ({
   const ownerLabel =
     repo.owner || repo.full_name?.split("/")?.[0] || "Repository";
   const branchLabel = repo.default_branch || "main";
+  const effectiveIngestStatus =
+    ingestStatusOverride ?? repo.ingestStatus ?? null;
+
+  const handleReindex = async () => {
+    if (!isActive || isReindexing || effectiveIngestStatus === "ingesting") {
+      return;
+    }
+
+    setIsReindexing(true);
+    setReindexError(null);
+    setReindexSuccess(null);
+
+    try {
+      const res = await api.post(ENDPOINTS.REINDEX_REPO(repo.id));
+      const msg = res.data?.message || "Repository reindex queued";
+      setIngestStatusOverride("ingesting");
+      setReindexSuccess(msg);
+      toast.success(msg);
+      posthog?.capture("repo_reindex_queued", {
+        repo_name: repo.name,
+        repo_full_name: repo.full_name,
+      });
+    } catch (err) {
+      const msg =
+        err.response?.data?.message || "Failed to queue repository reindex";
+      setReindexError(msg);
+      toast.error(msg);
+    } finally {
+      setIsReindexing(false);
+    }
+  };
 
   const handleCardClick = () => {
     const githubUrl = `https://github.com/${repo.full_name}`;
@@ -330,6 +368,31 @@ const RepoCard = ({
             </span>
           </div>
 
+          {!isPreview && (
+            <div
+              className="mt-0.5 flex w-full items-center gap-2 pr-12"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setReindexError(null);
+                  setShowDetails(true);
+                }}
+                aria-label={`View index details and reindex options for ${repo.name}`}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50/90 px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition-colors hover:border-blue-200 hover:bg-blue-50/70 hover:text-blue-700"
+              >
+                <Database size={12} />
+                <span>Details</span>
+                {effectiveIngestStatus && (
+                  <span className="rounded-md bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-500 capitalize">
+                    {effectiveIngestStatus}
+                  </span>
+                )}
+              </button>
+            </div>
+          )}
+
           {/* Anchored to the card's own padding (p-4 / sm:p-6) — right-5/bottom-5
               matched neither breakpoint, so it sat 4px off at every width. */}
           <div
@@ -375,14 +438,29 @@ const RepoCard = ({
     // Hover elevation is a CSS transition on the card class, not a framer
     // `whileHover` — JS-driven box-shadow forces a style recalc per frame on
     // every card in the grid.
-    <motion.div
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: reduceMotion ? 0.15 : 0.3, ease: "easeOut" }}
-      className={cardClassName}
-    >
-      {cardContent}
-    </motion.div>
+    <>
+      <motion.div
+        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: reduceMotion ? 0.15 : 0.3, ease: "easeOut" }}
+        className={cardClassName}
+      >
+        {cardContent}
+      </motion.div>
+      <RepoDetailModal
+        open={showDetails}
+        onClose={() => setShowDetails(false)}
+        repo={repo}
+        isActive={isActive}
+        ingestStatus={effectiveIngestStatus}
+        lastIngestedAt={repo.lastIngestedAt}
+        contextRichnessScore={repo.contextRichnessScore}
+        isReindexing={isReindexing}
+        reindexError={reindexError}
+        reindexSuccess={reindexSuccess}
+        onReindex={handleReindex}
+      />
+    </>
   );
 };
 
