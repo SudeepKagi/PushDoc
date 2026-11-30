@@ -27,6 +27,19 @@ const activeRepoSchema = new Schema(
 
     sectionHashes: { type: Schema.Types.Mixed, default: {} },
     lastSectionHashesUpdatedAt: { type: Date, default: null },
+
+    // RAG v2 indexing and budget fields (additive, safe for existing docs)
+    ingestStatus: {
+      type: String,
+      enum: ["pending", "ingesting", "ready", "failed"],
+      default: "pending",
+    },
+    ingestSha: { type: String, default: null },
+    qdrantCollection: { type: String, default: null },
+    contextRichnessScore: { type: Number, default: 0 },
+    lastIngestedAt: { type: Date, default: null },
+    ragEnabled: { type: Boolean, default: true },
+    generationsToday: { type: Number, default: 0 },
   },
   { timestamps: true },
 );
