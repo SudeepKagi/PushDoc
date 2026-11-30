@@ -28,6 +28,23 @@ vi.mock("../../utils/git.worker.js", () => ({
   cleanUpQueue: { add: (...args) => cleanUpQueueAdd(...args) },
 }));
 
+const enqueueFullIngest = vi.fn().mockResolvedValue({});
+vi.mock("../../jobs/ingest.queue.js", () => ({
+  enqueueFullIngest: (...args) => enqueueFullIngest(...args),
+}));
+
+vi.mock("../../rag/qdrant.client.js", () => ({
+  qdrantService: { deleteCollection: vi.fn().mockResolvedValue(true) },
+}));
+
+vi.mock("../../rag/symbol.graph.js", () => ({
+  clearRepoGraphData: vi.fn().mockResolvedValue(undefined),
+}));
+
+vi.mock("../../schema/repoChunk.schema.js", () => ({
+  default: { deleteMany: vi.fn().mockResolvedValue({ deletedCount: 0 }) },
+}));
+
 const githubGet = vi.fn();
 const githubPost = vi.fn();
 const githubDelete = vi.fn();
@@ -39,8 +56,17 @@ vi.mock("../../utils/githubApiClient.js", () => ({
 }));
 
 const redisDel = vi.fn();
+const redisGet = vi.fn();
+const redisSet = vi.fn().mockResolvedValue("OK");
+const redisTtl = vi.fn().mockResolvedValue(300);
 vi.mock("../../utils/redis.js", () => ({
-  redis: { del: (...args) => redisDel(...args), get: vi.fn(), set: vi.fn() },
+  redis: {
+    del: (...args) => redisDel(...args),
+    get: (...args) => redisGet(...args),
+    set: (...args) => redisSet(...args),
+    ttl: (...args) => redisTtl(...args),
+  },
+  ingestConnection: {},
 }));
 
 const decrypt = vi.fn(() => "decrypted-token");
@@ -207,6 +233,11 @@ describe("githubWebhookHandler", () => {
   beforeEach(() => {
     activeRepoFindOne.mockReset();
     readmeQueueAdd.mockReset();
+    redisGet.mockReset();
+    redisSet.mockReset();
+    redisSet.mockResolvedValue("OK");
+    redisTtl.mockReset();
+    redisTtl.mockResolvedValue(300);
   });
 
   function pushRequest(payload, headers = {}) {
@@ -225,6 +256,16 @@ describe("githubWebhookHandler", () => {
     const res = mockRes();
     await githubWebhookHandler({ body: Buffer.from("{}"), headers: {} }, res);
     expect(res.status).toHaveBeenCalledWith(401);
+  });
+
+  it("ignores duplicate delivery IDs", async () => {
+    redisSet.mockResolvedValueOnce(null);
+    const req = pushRequest({}, { "x-github-delivery": "deliv-1" });
+    const res = mockRes();
+    await githubWebhookHandler(req, res);
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.send).toHaveBeenCalledWith("Duplicate delivery ignored");
+    expect(readmeQueueAdd).not.toHaveBeenCalled();
   });
 
   it("ignores non-push events", async () => {
@@ -273,6 +314,40 @@ describe("githubWebhookHandler", () => {
     expect(res.send).toHaveBeenCalledWith("Bot commit ignored");
   });
 
+  it("ignores a bot pusher account or pushdoc/readme marker", async () => {
+    activeRepoFindOne.mockResolvedValue({ defaultBranch: "main" });
+    const req = pushRequest({
+      repository: { id: 1 },
+      after: "sha1",
+      ref: "refs/heads/main",
+      sender: { type: "Bot" },
+      head_commit: { message: "docs update" },
+    });
+    const res = mockRes();
+    await githubWebhookHandler(req, res);
+    expect(res.send).toHaveBeenCalledWith("Bot commit ignored");
+    expect(readmeQueueAdd).not.toHaveBeenCalled();
+  });
+
+  it("ignores a README-only push", async () => {
+    activeRepoFindOne.mockResolvedValue({ defaultBranch: "main" });
+    const req = pushRequest({
+      repository: { id: 1 },
+      after: "sha2",
+      ref: "refs/heads/main",
+      head_commit: {
+        message: "docs: tweak typo",
+        added: [],
+        modified: ["README.md"],
+        removed: [],
+      },
+    });
+    const res = mockRes();
+    await githubWebhookHandler(req, res);
+    expect(res.send).toHaveBeenCalledWith("README-only push ignored");
+    expect(readmeQueueAdd).not.toHaveBeenCalled();
+  });
+
   it("skips a commit that was already processed", async () => {
     activeRepoFindOne.mockResolvedValue({
       defaultBranch: "main",
@@ -313,9 +388,57 @@ describe("githubWebhookHandler", () => {
     expect(readmeQueueAdd).toHaveBeenCalledWith(
       "generate-readme",
       expect.objectContaining({ commitSha: "new-sha", repoId: 1 }),
+      expect.objectContaining({
+        jobId: "1:new-sha",
+        attempts: 2,
+      }),
     );
     expect(activeRepo.lastProcessedSha).toBe("new-sha");
     expect(activeRepo.save).toHaveBeenCalled();
     expect(res.send).toHaveBeenCalledWith("Webhook processed");
+  });
+
+  it("defers rapid pushes during the 10-min cooldown and records latest SHA", async () => {
+    const activeRepo = {
+      userId: "u1",
+      repoId: 1,
+      repoName: "a",
+      repoFullName: "o/a",
+      repoOwner: "o",
+      defaultBranch: "main",
+      lastProcessedSha: "sha1",
+      save: vi.fn().mockResolvedValue(undefined),
+    };
+    activeRepoFindOne.mockResolvedValue(activeRepo);
+    redisSet.mockResolvedValueOnce(null).mockResolvedValueOnce("OK");
+    redisGet.mockResolvedValueOnce("win-123");
+    redisTtl.mockResolvedValueOnce(400);
+
+    const req = pushRequest({
+      repository: { id: 1 },
+      after: "sha2",
+      ref: "refs/heads/main",
+    });
+    const res = mockRes();
+    await githubWebhookHandler(req, res);
+
+    expect(redisSet).toHaveBeenCalledWith(
+      "cooldown:latest:1",
+      "sha2",
+      "EX",
+      900,
+    );
+    expect(readmeQueueAdd).toHaveBeenCalledWith(
+      "generate-readme",
+      expect.objectContaining({ commitSha: "sha2", isCooldownFlush: true }),
+      expect.objectContaining({
+        jobId: "cooldown:1:win-123",
+        delay: 400000,
+        attempts: 2,
+      }),
+    );
+    expect(res.send).toHaveBeenCalledWith(
+      "Cooldown active — latest commit queued",
+    );
   });
 });

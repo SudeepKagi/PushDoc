@@ -19,6 +19,9 @@ export const TAGS = {
   EMAIL: "email",
   CONVEX: "convex",
   REDIS: "redis",
+  RAG: "rag",
+  BUDGET: "budget",
+  EVAL: "eval",
 };
 
 // Anything that is not part of the message itself is printed as key=value at
@@ -103,6 +106,9 @@ export const authLog = taggedLogger(TAGS.AUTH);
 export const emailLog = taggedLogger(TAGS.EMAIL);
 export const convexLog = taggedLogger(TAGS.CONVEX);
 export const redisLog = taggedLogger(TAGS.REDIS);
+export const ragLog = taggedLogger(TAGS.RAG);
+export const budgetLog = taggedLogger(TAGS.BUDGET);
+export const evalLog = taggedLogger(TAGS.EVAL);
 
 // AI lines always carry the provider that served the call, so a fallback run
 // reads as ai:Gemini failing and ai:Sarvam succeeding rather than one blur.

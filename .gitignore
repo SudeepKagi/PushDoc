@@ -3,6 +3,8 @@
 .env*
 .env.*
 *.env
+!.env.example
+!**/.env.example
 logs
 .pnpm-store
 *.log
@@ -36,3 +38,13 @@ CLAUDE.md
 .env-share
 LLM_FLOW.md
 scratch/
+PLACEMENT_TRACKER.md
+evals/repos/
+evals/.cache/
+**/embeddings.json
+.devmate/
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+
