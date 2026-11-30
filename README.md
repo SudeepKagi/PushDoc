@@ -230,6 +230,23 @@ docker run -p 3000:3000 --env-file server/.env pushdoc-server
 
 </details>
 
+## RAG v2 results
+
+Retrieval/vector benefit not demonstrated; eval ran without live vector search.
+
+Evaluated in `evals/results/judge-rejudged.md` across **4 repositories** (`polka`, `bottle`, `koa`, `PushDoc`), **1 README per repository per arm** (**72 claims per arm**), using line-numbered evidence up to 30K tokens:
+
+| Arm                   | Verification gates passed | Template-agnostic rubric passed | Contradicted claims (72/arm) | End-to-end cost / README |
+| --------------------- | ------------------------- | ------------------------------- | ---------------------------- | ------------------------ |
+| **RAG v2** (`rag`)    | `4/4`                     | `4/4`                           | `0.0%` (`0.0%–0.0%`)         | `$0.00366`               |
+| **Render-Legacy-Ctx** | `3/4`                     | `4/4`                           | `1.4%` (`0.0%–5.6%`)         | `$0.00340`               |
+| **Legacy**            | `4/4`                     | `3/4`                           | `0.0%` (`0.0%–0.0%`)         | `$0.00304`               |
+
+- _(The separate cached 30K `--judge-only` re-evaluation pass cost `$0.00066` (`RAG v2`), `$0.00070` (`Render-Legacy-Ctx`), and `$0.00388` (`Legacy`) per README.)_
+- **Safety features:**
+  - Redis-backed atomic budget governor (`$1.00` total hard cap, `$0.20`/day production cap, `$0.02`/run cap, max `3` generations per repo per day, `600s` repo cooldown, and circuit breaker pausing for `900s` after `3` consecutive failures).
+  - PR-only delivery toggle (`FORCE_PR_MODE`), HMAC-SHA256 webhook verification, bot-commit (`[skip ci]`) and loop-breaker guards, `<data untrusted="true">` prompt isolation, output/secret sanitization, deterministic verification gates (paths, scripts, env vars, links, Mermaid syntax), and kill switches (`LLM_ENABLED`, `RAG_ENABLED`, `DRY_RUN`, `FIXTURE_MODE`).
+
 ## Roadmap
 
 - [x] Full rewrites and section patches on every push
