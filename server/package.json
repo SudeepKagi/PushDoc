@@ -21,7 +21,7 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@ai-sdk/google": "^4.0.50",
+    "@ai-sdk/google": "^4.0.132",
     "@qdrant/js-client-rest": "^1.20.0",
     "ai": "^7.0.77",
     "axios": "^1.13.2",
@@ -37,7 +37,7 @@
     "node-cron": "^4.6.0",
     "openai": "^7.65.0",
     "resend": "^6.9.4",
-    "sarvamai": "1.1.8-alpha.5",
+    "sarvamai": "1.1.23",
     "winston": "^3.19.0"
   },
   "devDependencies": {
